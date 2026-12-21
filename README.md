@@ -1,328 +1,128 @@
 <div align="center">
 
-<img src="avatar/previews/avatar_three_quarter_wave.png" alt="Farrukh's custom Blender avatar waving" width="150" />
+# REDSHIFT · Farrukh Ahmad
 
-# Farrukh · Redshift
+**Game Developer & Full Stack Developer**
 
-[Start here](START-HERE.md) for setup, the new avatar and chat options.
+[Recruiter snapshot](https://farrukh-ahmad-dev.vercel.app/#Recruiter) · [Play in 3D](https://farrukh-ahmad-dev.vercel.app/play) · [Guided tour](https://farrukh-ahmad-dev.vercel.app/tour) · [REDSHIFT Lab](https://farrukh-ahmad-dev.vercel.app/#studio)
 
-### A portfolio you don't scroll — you *play*.
+[![REDSHIFT widescreen showreel poster](public/videos/promo-poster.jpg)](https://farrukh-ahmad-dev.vercel.app/videos/promo.mp4)
 
-Walk a custom 3D avatar through a retro-futuristic spaceport, step into buildings to explore my work, ask the bilingual portfolio guide, and send me a message from the Comms Tower.
-
-<br />
-
-[![Live Demo](https://img.shields.io/badge/▶_Play_the_Live_Demo-22d3ee?style=for-the-badge&logo=vercel&logoColor=black)](https://YOUR-SITE.vercel.app/play)
-[![Recruiter Mode](https://img.shields.io/badge/Recruiter_Mode-classic_page-1f2937?style=for-the-badge)](https://YOUR-SITE.vercel.app)
-[![Promo Video](https://img.shields.io/badge/Watch_the_Trailer-46s-ef4444?style=for-the-badge&logo=youtube&logoColor=white)](https://YOUR-SITE.vercel.app/play)
-
-<br />
-
-![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square&logo=typescript&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind_4-06b6d4?style=flat-square&logo=tailwindcss&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-e87d0d?style=flat-square&logo=blender&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tested_with_Vitest_&_Pytest-6e9f18?style=flat-square&logo=vitest&logoColor=white)
+**[Watch the 45-second showreel](https://farrukh-ahmad-dev.vercel.app/videos/promo.mp4)**
 
 </div>
 
-<br />
+I built REDSHIFT so you can explore my work at your own pace. Fly through a spaceport in rocket boots, try a game mechanic in your browser, or pick a role and see which projects and experience match it.
 
-<p align="center">
-  <img src="docs/evidence/80-play-start.png" alt="Start screen of the playable portfolio" width="92%" />
-</p>
+## Start with a role
 
----
+The [Recruiter Snapshot](https://farrukh-ahmad-dev.vercel.app/#Recruiter) brings the relevant projects, skills and experience together in one view.
 
-## ✦ The idea
+| Role | Where to start |
+| --- | --- |
+| [Full stack](https://farrukh-ahmad-dev.vercel.app/?role=web&work=waypoint-project-management#Recruiter) | Explore team collaboration in Waypoint and checkout and inventory in Lumière. |
+| [Games](https://farrukh-ahmad-dev.vercel.app/?role=games&work=mask-jam-stealth-game#Recruiter) | Try sound-based stealth in Mask Jam, then explore VR Pit Stop, Ragdoll Fighting and the Emotion-Aware AI Containment Lab. |
+| [DevOps](https://farrukh-ahmad-dev.vercel.app/?role=devops&work=coin-drift#Recruiter) | Review my DevOps internship alongside Coin Drift. |
+| [Frontend](https://farrukh-ahmad-dev.vercel.app/?role=frontend&work=frontend-development-projects#Recruiter) | Review responsive interfaces across desktop and mobile, including REDSHIFT and Lumière. |
 
-Most portfolios are a wall of text with a hero image. This one is a **game world**.
+**AI match** runs in your browser. Paste a job description and a local classifier suggests a role. Keyword and technology matches surface up to three relevant projects or experience entries, each with an interview question. The job description stays on your device.
 
-You arrive at a shuttle launch pad. Runways connect eleven exhibits — each one a different part of my story. Walk there, press **E**, and the building opens a panel with real content: projects, skills, experience, certificates, a résumé, a chatbot, a contact form.
+**Compare** puts up to three projects side by side, with saved projects listed first. Open **Recruiter tools** to compare required skills, preview my résumé or copy a link that preserves the selected role and project. You can also download a role-specific PDF or the original résumé.
 
-Earn XP, unlock achievements, collect skill orbs, watch the sky shift from day to night.
+## Play the portfolio
 
-> Not a gamer? **Recruiter Mode** (`/`) serves the exact same content as a fast, classic scrolling page. Nobody is forced to play.
+[Enter the spaceport](https://farrukh-ahmad-dev.vercel.app/play) with my custom Blender avatar. Eleven stations connect the launch pad to the rest of the portfolio. Collect skill orbs in Skill Grove, browse projects in Arcade Hall, watch the reel in Promo Cinema or send a message from Comms Tower.
 
----
+Try the rocket boot circuit, change gravity or follow the [guided tour](https://farrukh-ahmad-dev.vercel.app/tour). On a phone, use the joystick to move and drag to orbit the camera.
 
-## ✦ Explore the world
+| Keyboard | Action |
+| --- | --- |
+| W A S D · Shift · Space | Move, boost and apply vertical thrust |
+| G | Cycle gravity settings |
+| E or Enter | Open a nearby station |
+| H or ? | Toggle help |
+| Esc | Close a panel or skip a flight |
 
-| Zone | Tagline | What you'll find |
-|---|---|---|
-| 🏛️ **Launch Pad** | *Welcome, player one* | Introduction, profile and the player card |
-| 🗼 **Origin Tower** | *The story so far* | Swipeable story chapters, toolbox of tags, a reactive 3D crystal |
-| 🌳 **Skill Grove** | *Collect them all* | 37 skills as floating orbs that lift and swell as your cursor nears |
-| 🕹️ **Arcade Hall** | *Insert coin* | Projects with filtering, search and ordering |
-| 🛣️ **Quest Road** | *Checkpoints reached* | Education and experience as a timeline of checkpoints |
-| 🏆 **Trophy Room** | *Achievements unlocked* | Certificates in a 3D carousel, plus your in-game achievements |
-| ✈️ **Resume Hangar** | *Ready for takeoff* | Résumé and download |
-| 🎬 **Promo Cinema** | *Now showing* | The 46-second promo video |
-| 🔮 **Oracle Terminal** | *Ask me anything* | The RAG chatbot — English and Urdu, voice in and out |
-| ⚓ **Hiring Dock** | *Let's build something* | Availability and ways to work together |
-| 📡 **Comms Tower** | *Send a message* | A secured contact form that lands in my inbox |
+### Three browser mini-games
 
----
+Visit [Arcade Hall](https://farrukh-ahmad-dev.vercel.app/play?zone=projects&view=panel), choose a game below and select **Play mini demo**.
 
-## ✦ Features
+| Game | Challenge | Time |
+| --- | --- | --- |
+| Mask Jam | Time seven footsteps to the sound waves without alerting the guard. | 24 seconds |
+| Coin Drift | Steer around barriers and collect ten coins. | 21 seconds |
+| VR Pit Stop | Loosen the bolts in sequence, swap the wheel and tighten it again. | 18 seconds |
 
-### 🎮 The game layer
-- **Custom Blender avatar** — modelled, rigged and exported by me. Hovers, boosts, banks and performs four gestures: **Wave · Cheer · Bow · Think**.
-- **Living world** — day/night cycle, shuttle launches, canyon terrain, a timed rocket boot circuit, night stars, ambient audio and a minimap.
-- **Smart camera rig** — fixed distance, damped rotation and steady framing during boost.
-- **XP, achievements and beacons** — every zone visit and interaction counts.
-- **Built for touch** — responsive virtual joystick with dead zone and eased curve, boost button, drag to orbit, haptics on supported phones, bottom-sheet panels, safe-area and landscape layouts.
-- **Optimised for phones** — lower pixel ratio, fewer particles, no MSAA, instanced geometry for lit windows.
+## REDSHIFT Lab
 
-### 🤖 The Oracle — a chatbot that refuses to guess
-A retrieval-augmented assistant that answers **only** from my real portfolio data.
+Open [the lab](https://farrukh-ahmad-dev.vercel.app/#studio) to try three tools.
 
-```
-Website data ─► Chunk (~75) ─► Embed ─► FAISS index ─► Retrieve + re-rank ─► LLM
-                                                           │
-                                         below threshold ──┴──► "I don't know." (LLM never called)
-```
+- **Audio** — Play the REDSHIFT score or open a local audio file. Switch between spectrum and waveform views, seek through the track and watch the peak frequency change. Your file stays on your device.
+- **Terminal** — Type `help` to list commands or `find unity` to search the portfolio.
+- **GitHub** — Browse my public repository count, followers and five most recently pushed repositories through [the GitHub route](app/api/github/route.ts).
 
-- Right chunk in the top 4 for **26/26** test questions; **12/12** out-of-scope questions refused (offline embedder, no LLM).
-- Prompt-injection filter, input sanitising, per-IP rate limiting and a shared secret between site and backend.
-- **Source chips** on every answer — click one and the avatar flies to the cited zone.
-- Works offline with a hashed-vector embedder; upgrades to MiniLM embeddings and Claude answers when configured.
+## Run locally
 
-### ✉️ A contact system built like production software
-- One **shared Zod schema** validates in the browser *and* again on the server.
-- **Nodemailer over SMTP**, credentials server-side only; the visitor is set as `Reply-To`.
-- Spam defence: invisible **honeypot**, **HMAC-signed time-trap token**, per-IP rate limits, link and duplicate checks, origin check, header-injection rejection, HTML escaping, 10 KB body cap, no personal data in logs.
-- Verified by tests including a real SMTP round trip.
+Use **Node.js 22** and npm, matching [CI](.github/workflows/ci.yml).
 
-### ♿ Accessibility and privacy
-- Reduced motion, high contrast, larger text, sound controls and reset in **Settings**.
-- Skip link, focus-trapped dialogs, ARIA labels throughout.
-- **Cookieless, anonymous analytics** that honour Do Not Track, with an in-app opt-out and a private `/stats` dashboard.
-
----
-
-## ✦ Controls
-
-| Input | Action |
-|---|---|
-| `W` `A` `S` `D` | Move |
-| `Shift` | Rocket boost |
-| `Space` | Vertical thrust |
-| `G` | Change gravity |
-| `E` | Open the zone you're standing in |
-| `←` `→` | Orbit camera |
-| `↑` `↓` | Tilt camera |
-| `1` `2` `3` `4` | Wave · Cheer · Bow · Think |
-| `C` | Center behind rider or aim at next gate |
-| `X` | Brake |
-| `L` | Toggle continuous mouse look |
-| Mouse | Move horizontally while gliding, drag to look |
-| `H` | Help |
-| `Esc` | Close a panel |
-| 📱 **Touch** | Joystick to glide, button to boost, drag to orbit |
-
----
-
-## ✦ Architecture
-
-```mermaid
-flowchart LR
-  subgraph Browser
-    G["/play<br/>R3F game world"]
-    R["/ Recruiter Mode"]
-  end
-
-  subgraph Vercel["Vercel · Next.js 16"]
-    C["/api/contact"]
-    H["/api/chat (proxy)"]
-    A["/api/analytics"]
-  end
-
-  subgraph Render["Render · Docker"]
-    F["FastAPI + FAISS<br/>RAG chatbot"]
-  end
-
-  G --> C & H & A
-  R --> C & H
-  H -- "X-Chat-Secret" --> F
-  C -- SMTP --> M[("Gmail → inbox")]
-  F -. optional .-> L["Claude API"]
-```
-
-The browser never sees the chatbot URL, the shared secret, SMTP credentials or any API key.
-
-| Layer | Technology |
-|---|---|
-| 3D | Three.js · React Three Fiber · drei · postprocessing |
-| App | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 |
-| Motion | Framer Motion · GSAP · Lenis |
-| State | Zustand |
-| Validation | Zod |
-| Chatbot | Python · FastAPI · FAISS · sentence-transformers (optional) · Claude API (optional) |
-| Email | Nodemailer (SMTP) |
-| Assets | Blender → GLB · After Effects / FFmpeg → MP4 |
-| Hosting | Vercel (site) · Render (chatbot) |
-
----
-
-## ✦ Getting started
-
-### Prerequisites
-- Node.js 20+
-- Python 3.11+ *(only for the chatbot backend)*
-
-### 1 · Run the site
-
-```bash
-git clone https://github.com/farrukhh31/farrukh-portfolio.git
-cd farrukh-portfolio
-npm install
-cp .env.example .env.local      # then fill in the values below
+```sh
+git clone https://github.com/farrukhh31/farrukh-ahmad-dev.git
+cd farrukh-ahmad-dev
+npm ci
 npm run dev
 ```
 
-Open **http://localhost:3000/play** for the game, or **http://localhost:3000** for Recruiter Mode.
+Open [the main site](http://localhost:3000), [the spaceport](http://localhost:3000/play) or [the tour](http://localhost:3000/tour). The portfolio, role matcher and built-in English and Urdu guide work without external AI credentials. In development, contact messages default to local files in `.contact-outbox`.
 
-### 2 · Run the chatbot *(optional)*
+### Optional chat backend
 
-```bash
+The [chat route](app/api/chat/route.ts) uses the built-in guide for profile questions and falls back to it when the backend is unavailable. To run the FastAPI retrieval service, open a second terminal in the repository root with Python 3.12 and an activated virtual environment.
+
+```sh
 cd backend
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
-Then point the site at it with `CHAT_API_URL=http://localhost:8000`.
+Set `CHAT_API_URL=http://localhost:8000` in the root `.env.local` and restart Next.js. Set the same `CHAT_SHARED_SECRET` in both services when using shared-secret authentication.
 
-> Rebuild the knowledge base from the site's data files any time with `node scripts/export-knowledge.mjs`.
+### Configuration
 
-### 3 · Test mail locally without a real inbox
+Keep credentials in local environment files or your hosting provider's settings. Only the public site URL belongs in a browser-visible variable.
 
-```bash
-npm run mail:capture     # starts a local SMTP capture server
+| Setting | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Override the default portfolio origin for another deployment. |
+| `CONTACT_SECRET` · `CONTACT_ALLOWED_ORIGINS` | Sign contact tokens in production and allow additional origins when needed. |
+| `CONTACT_TRANSPORT` · `CONTACT_TO` · `CONTACT_FROM` | Choose `file` or `smtp` and configure delivery addresses. |
+| `SMTP_HOST` · `SMTP_PORT` · `SMTP_SECURE` · `SMTP_USER` · `SMTP_PASS` | Configure SMTP delivery on the server. |
+| `ANALYTICS_KEY` | Protect the private statistics dashboard. |
+
+See the [contact guide](docs/CONTACT.md) and [deployment guide](docs/DEPLOYMENT.md) for service configuration.
+
+## Inside the code
+
+The site uses Next.js 16, React 19 and TypeScript. Three.js and React Three Fiber render the spaceport. Framer Motion handles interface transitions.
+
+| Source | What lives there |
+| --- | --- |
+| [Recruiter Snapshot](components/RecruiterSnapshot) | Role navigation, local classifier, comparison tools and PDF export |
+| [Projects](components/Projects/Projects-s.ts) · [Experience](components/Experience/ExperiencedData.ts) | Portfolio records used by the role matcher |
+| [Lab](components/studio) · [Arcade](components/Arcade) | Audio visualization, terminal, GitHub feed and mini-games |
+| [Spaceport](components/game) · [Game logic](lib/game) · [Tour](components/tour) | Avatar, stations, controls, flight and guided camera |
+| [API routes](app/api) · [Python service](backend) | Contact, analytics, GitHub, chat and optional retrieval |
+
+### Checks
+
+```sh
+npx tsc --noEmit
+npm run lint
+npm test
+npm run build
 ```
 
-### Environment variables
-
-| Variable | Purpose |
-|---|---|
-| `CHAT_API_URL` | URL of the chatbot service (no trailing slash) |
-| `CHAT_SHARED_SECRET` | Shared secret — must match the backend |
-| `CONTACT_SECRET` | Signs the anti-spam time-trap tokens |
-| `CONTACT_TO` / `CONTACT_FROM` | Where messages are delivered / sent from |
-| `CONTACT_TRANSPORT` | `smtp` |
-| `SMTP_HOST` · `SMTP_PORT` · `SMTP_SECURE` | e.g. `smtp.gmail.com` · `465` · `true` |
-| `SMTP_USER` · `SMTP_PASS` | SMTP login (a Gmail **app password**, never your real one) |
-| `ANALYTICS_KEY` | ≥ 12 chars; unlocks `/stats?key=…` |
-| `CONTACT_ALLOWED_ORIGINS` | Only needed with a custom domain |
-
-Generate strong secrets with:
-
-```bash
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-```
+CI also runs the Python tests from `backend` with `python -m pip install -r requirements-dev.txt` and `python -m pytest -q`.
 
 ---
 
-## ✦ Scripts
-
-| Command | Does |
-|---|---|
-| `npm run dev` | Start the dev server |
-| `npm run build` · `npm start` | Production build and serve |
-| `npm test` | Run the Vitest suite |
-| `npm run lint` | ESLint |
-| `npm run mail:capture` | Local SMTP capture server |
-| `npm run avatar:fbx` | Convert the avatar GLB to FBX via Blender |
-
----
-
-## ✦ Testing
-
-| Suite | Coverage |
-|---|---|
-| **Web** (Vitest) | Contact schema, SMTP round trip, spam rules and route · analytics events and route · layout · chat · avatar gestures verified against the real GLB's bones |
-| **Backend** (Pytest) | Chunking, retrieval, refusal calibration, safeguards |
-| **Static** | `tsc --noEmit` and ESLint in CI |
-
-CI runs types, lint, tests, build and backend tests on every push.
-
----
-
-## ✦ Deployment
-
-Two services, about twenty minutes:
-
-1. **Chatbot → Render** — *New → Blueprint*, pick this repo. [`render.yaml`](render.yaml) does the rest.
-2. **Site → Vercel** — import the repo, add the environment variables above, deploy.
-3. Set `CORS_ORIGINS` on Render to your Vercel URL.
-
-Full step-by-step with a verification checklist and troubleshooting table: **[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md)**.
-
-> Free Render instances sleep when idle — the first Oracle question after a quiet period can take 30–60 s. Wake it before a demo.
-
----
-
-## ✦ Project structure
-
-```
-farrukh-portfolio/
-├── app/                  # Routes: / (Recruiter Mode), /play, /tour, /stats, /api/*
-├── components/
-│   ├── game/             # 3D world, avatar, HUD, minimap, zone panels
-│   ├── chat/             # Oracle chatbot UI, voice, markdown
-│   ├── Skills · Projects · certificates · About · hero …   # Recruiter Mode sections
-│   └── ui/               # Shared primitives
-├── lib/
-│   ├── game/             # Zones, layout, input, audio, gestures, achievements, store
-│   ├── contact/          # Schema, mailer, spam protection
-│   └── analytics/        # Cookieless counters and events
-├── backend/              # FastAPI RAG service + knowledge base + tests
-├── avatar/               # Blender source and generator script
-├── video/                # Storyboard, After Effects build script, render pipeline
-├── docs/                 # Deployment, contact system, report, evidence
-├── scripts/              # Knowledge export, SMTP capture
-└── tests/                # Vitest suites
-```
-
-More docs: [`docs/CONTACT.md`](docs/CONTACT.md) · [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) · [`video/storyboard.md`](video/storyboard.md)
-
----
-
-## ✦ Behind the scenes
-
-<table>
-  <tr>
-    <td align="center"><img src="avatar/previews/avatar_front_idle.png" width="180" /><br /><sub><b>Idle</b></sub></td>
-    <td align="center"><img src="avatar/previews/avatar_walk.png" width="180" /><br /><sub><b>Walk cycle</b></sub></td>
-    <td align="center"><img src="docs/evidence/81-gesture-cheer.png" width="260" /><br /><sub><b>Cheer, in-game</b></sub></td>
-    <td align="center"><img src="docs/evidence/73-contact-sent.png" width="260" /><br /><sub><b>Contact flow</b></sub></td>
-  </tr>
-</table>
-
----
-
-## ✦ Roadmap
-
-- [ ] Multiplayer — see other visitors touring the base
-- [ ] CV-upload ingest page for the chatbot
-- [ ] Strict Content-Security-Policy (needs browser testing alongside Three.js)
-- [ ] Automated accessibility audit with `axe-core`
-- [ ] Durable analytics storage
-
----
-
-## ✦ Connect
-
-<p align="center">
-  <a href="https://github.com/farrukhh31"><img src="https://img.shields.io/badge/GitHub-farrukhh31-181717?style=for-the-badge&logo=github" /></a>
-  <a href="https://www.linkedin.com/in/farrukh-ahmed-248356246"><img src="https://img.shields.io/badge/LinkedIn-Farrukh_Ahmed-0a66c2?style=for-the-badge&logo=linkedin" /></a>
-</p>
-
-<p align="center">
-  <sub>Built with Three.js, a lot of Blender, and too much coffee.<br />
-  If you enjoyed the world, a ⭐ on the repo means a lot.</sub>
-</p>
+[Farrukh Ahmad](https://farrukh-ahmad-dev.vercel.app/) · [Get in touch](https://farrukh-ahmad-dev.vercel.app/#contact) · [GitHub](https://github.com/farrukhh31)
