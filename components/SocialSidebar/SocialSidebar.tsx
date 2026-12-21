@@ -20,7 +20,7 @@ export default function SocialSidebar() {
         right-0
         top-1/2
         -translate-y-1/2
-        z-999
+        z-45
         hidden
         lg:block
         "
@@ -138,9 +138,9 @@ export default function SocialSidebar() {
       <div
         className="
         fixed
-        inset-x-0
+        inset-x-0 pointer-events-none
         bottom-4
-        z-999
+        z-45
         flex
         justify-center
         lg:hidden
@@ -151,7 +151,7 @@ export default function SocialSidebar() {
       >
         <div
           className="
-          flex
+          flex pointer-events-auto
           items-center
           gap-2
           rounded-full

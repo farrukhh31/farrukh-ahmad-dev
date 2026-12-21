@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { FaGithub } from "react-icons/fa";
 
 /* Replace with your actual portfolio repo URL */
-const PORTFOLIO_REPO_URL = "https://github.com/farrukhh31/My-Portfolio";
+const PORTFOLIO_REPO_URL = "https://github.com/farrukhh31/farrukh-ahmad-dev";
 
 export default function ViewSource() {
   return (

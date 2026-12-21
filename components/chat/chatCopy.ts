@@ -1,25 +1,30 @@
 export type Lang = "en" | "ur";
 
 /** The portfolio sections the chat can tailor its suggestions to. */
-export type ContextKey = "about" | "skills" | "projects" | "experience" | "certificates" | "contact";
+export type ContextKey =
+  "about" | "skills" | "projects" | "experience" | "certificates" | "contact";
 
 export type StarterIcon = "projects" | "skills" | "experience" | "game";
 
 export const COPY = {
   en: {
-    title: "Farrukh AI",
+    title: "Orbit · Redshift",
     subtitle: "Answers only from Farrukh's portfolio",
     statusThinking: "Reading the portfolio…",
-    welcomeTitle: "Ask about Farrukh's work",
+    welcomeTitle: "Ask about Farrukh",
     welcome:
-      "Projects, skills, internships, certificates or how to reach him. If something isn't in the portfolio, I'll say so instead of guessing.",
+      "Ask about a project or type “Open Mask Jam”. I can explain the implementation or take you there.",
     placeholder: "Ask about Farrukh's portfolio…",
     listening: "Listening…",
     send: "Send message",
     stop: "Stop generating",
     startersTitle: "Try asking",
     contextTitle: (section: string) => `Suggested for ${section}`,
-    thinking: ["Searching the portfolio…", "Reading the relevant parts…", "Writing the answer…"],
+    thinking: [
+      "Searching the portfolio…",
+      "Reading the relevant parts…",
+      "Writing the answer…",
+    ],
     errors: {
       generic: "Sorry, I couldn't connect. Please try again.",
       tooLong: "Please keep it under 500 characters.",
@@ -35,7 +40,7 @@ export const COPY = {
     expand: "Wider view",
     collapse: "Narrower view",
     close: "Close chat",
-    open: "Open Farrukh AI chat",
+    open: "Ask Orbit · Portfolio companion",
     cleared: "Conversation cleared",
     undo: "Undo",
     jump: "Latest",
@@ -62,7 +67,7 @@ export const COPY = {
     } satisfies Record<ContextKey, string>,
   },
   ur: {
-    title: "فرخ AI",
+    title: "اوربٹ · ریڈ شفٹ",
     subtitle: "جوابات صرف فرخ کے پورٹ فولیو سے",
     statusThinking: "پورٹ فولیو دیکھ رہا ہوں…",
     welcomeTitle: "فرخ کے کام کے بارے میں پوچھیں",
@@ -74,7 +79,11 @@ export const COPY = {
     stop: "جواب روکیں",
     startersTitle: "یہ پوچھ کر دیکھیں",
     contextTitle: (section: string) => `${section} کے لیے تجاویز`,
-    thinking: ["پورٹ فولیو میں تلاش جاری ہے…", "متعلقہ حصے پڑھ رہا ہوں…", "جواب لکھ رہا ہوں…"],
+    thinking: [
+      "پورٹ فولیو میں تلاش جاری ہے…",
+      "متعلقہ حصے پڑھ رہا ہوں…",
+      "جواب لکھ رہا ہوں…",
+    ],
     errors: {
       generic: "معذرت، رابطہ نہیں ہو سکا۔ براہِ کرم دوبارہ کوشش کریں۔",
       tooLong: "براہِ کرم 500 حروف سے کم رکھیں۔",
@@ -90,7 +99,7 @@ export const COPY = {
     expand: "چوڑا منظر",
     collapse: "تنگ منظر",
     close: "چیٹ بند کریں",
-    open: "فرخ AI چیٹ کھولیں",
+    open: "ریڈ شفٹ چیٹ کھولیں",
     cleared: "گفتگو صاف ہو گئی",
     undo: "واپس",
     jump: "تازہ ترین",
@@ -105,8 +114,8 @@ export const COPY = {
     teaser: "فرخ کے کام کے بارے میں کچھ بھی پوچھیں۔",
     teaserClose: "بند کریں",
     you: "آپ",
-    assistant: "فرخ AI",
-    transcriptTitle: "فرخ AI کے ساتھ گفتگو",
+    assistant: "ریڈ شفٹ",
+    transcriptTitle: "ریڈ شفٹ کے ساتھ گفتگو",
     sections: {
       about: "تعارف",
       skills: "مہارتیں",
@@ -123,7 +132,10 @@ export const STARTERS: Record<Lang, { icon: StarterIcon; text: string }[]> = {
     { icon: "projects", text: "What are Farrukh's top projects?" },
     { icon: "skills", text: "What technologies and tech stack does he use?" },
     { icon: "game", text: "Tell me about his game dev & Unity experience" },
-    { icon: "experience", text: "What internships and work experience does he have?" },
+    {
+      icon: "experience",
+      text: "What internships and work experience does he have?",
+    },
   ],
   ur: [
     { icon: "projects", text: "فرخ کے اہم پروجیکٹس کون سے ہیں؟" },
@@ -136,19 +148,65 @@ export const STARTERS: Record<Lang, { icon: StarterIcon; text: string }[]> = {
 /** Suggestions that follow the section the visitor is looking at. */
 export const CONTEXT_PROMPTS: Record<Lang, Record<ContextKey, string[]>> = {
   en: {
-    about: ["Give me a quick summary of Farrukh", "What is his educational background?", "What is he working on right now?"],
-    skills: ["What is he strongest at?", "Which skills has he used in real projects?", "Does he know game development tools?"],
-    projects: ["Which project should I look at first?", "What was the hardest problem he solved?", "Which projects have a live demo?"],
-    experience: ["Summarize his work experience", "What did he build during his internships?", "What were his key achievements?"],
-    certificates: ["Which certificates does he hold?", "Which certificate matters most for full-stack work?"],
-    contact: ["How can I contact Farrukh?", "Is he open to internships or jobs?", "Where can I find his GitHub and LinkedIn?"],
+    about: [
+      "Give me a quick summary of Farrukh",
+      "What is his educational background?",
+      "What is he working on right now?",
+    ],
+    skills: [
+      "What is he strongest at?",
+      "Which skills has he used in real projects?",
+      "Does he know game development tools?",
+    ],
+    projects: [
+      "Which project should I look at first?",
+      "What was the hardest problem he solved?",
+      "Which projects have a live demo?",
+    ],
+    experience: [
+      "Summarize his work experience",
+      "What did he build during his internships?",
+      "What were his key achievements?",
+    ],
+    certificates: [
+      "Which certificates does he hold?",
+      "Which certificate matters most for full-stack work?",
+    ],
+    contact: [
+      "How can I contact Farrukh?",
+      "Is he open to internships or jobs?",
+      "Where can I find his GitHub and LinkedIn?",
+    ],
   },
   ur: {
-    about: ["فرخ کا مختصر تعارف دیں", "ان کی تعلیمی قابلیت کیا ہے؟", "وہ آج کل کس پر کام کر رہے ہیں؟"],
-    skills: ["ان کی سب سے مضبوط مہارت کیا ہے؟", "کون سی مہارتیں حقیقی پروجیکٹس میں استعمال ہوئیں؟", "کیا انہیں گیم ڈویلپمنٹ ٹولز آتے ہیں؟"],
-    projects: ["سب سے پہلے کون سا پروجیکٹ دیکھوں؟", "انہوں نے سب سے مشکل مسئلہ کون سا حل کیا؟", "کن پروجیکٹس کا لائیو ڈیمو ہے؟"],
-    experience: ["ان کے کام کے تجربے کا خلاصہ بتائیں", "انٹرن شپس میں انہوں نے کیا بنایا؟", "ان کی اہم کامیابیاں کیا تھیں؟"],
-    certificates: ["ان کے پاس کون سے سرٹیفکیٹس ہیں؟", "فل اسٹیک کے لیے کون سا سرٹیفکیٹ زیادہ اہم ہے؟"],
-    contact: ["فرخ سے رابطہ کیسے کریں؟", "کیا وہ انٹرن شپ یا نوکری کے لیے دستیاب ہیں؟", "ان کا گٹ ہب اور لنکڈ اِن کہاں ہے؟"],
+    about: [
+      "فرخ کا مختصر تعارف دیں",
+      "ان کی تعلیمی قابلیت کیا ہے؟",
+      "وہ آج کل کس پر کام کر رہے ہیں؟",
+    ],
+    skills: [
+      "ان کی سب سے مضبوط مہارت کیا ہے؟",
+      "کون سی مہارتیں حقیقی پروجیکٹس میں استعمال ہوئیں؟",
+      "کیا انہیں گیم ڈویلپمنٹ ٹولز آتے ہیں؟",
+    ],
+    projects: [
+      "سب سے پہلے کون سا پروجیکٹ دیکھوں؟",
+      "انہوں نے سب سے مشکل مسئلہ کون سا حل کیا؟",
+      "کن پروجیکٹس کا لائیو ڈیمو ہے؟",
+    ],
+    experience: [
+      "ان کے کام کے تجربے کا خلاصہ بتائیں",
+      "انٹرن شپس میں انہوں نے کیا بنایا؟",
+      "ان کی اہم کامیابیاں کیا تھیں؟",
+    ],
+    certificates: [
+      "ان کے پاس کون سے سرٹیفکیٹس ہیں؟",
+      "فل اسٹیک کے لیے کون سا سرٹیفکیٹ زیادہ اہم ہے؟",
+    ],
+    contact: [
+      "فرخ سے رابطہ کیسے کریں؟",
+      "کیا وہ انٹرن شپ یا نوکری کے لیے دستیاب ہیں؟",
+      "ان کا گٹ ہب اور لنکڈ اِن کہاں ہے؟",
+    ],
   },
 };

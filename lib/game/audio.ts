@@ -8,7 +8,7 @@
 import { attachMusic, disposeMusic } from "./music";
 
 type Kind = "zone" | "skill" | "achievement" | "message";
-type Ui = "open" | "close" | "click" | "hover" | "tab" | "success" | "whoosh" | "launch";
+type Ui = "depart" | "dock" | "open" | "close" | "click" | "hover" | "tab" | "success" | "whoosh" | "launch";
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -124,6 +124,16 @@ export const sfx: Record<Kind | Ui, () => void> = {
   message() {
     [659.25, 880, 1318.5].forEach((f, i) => tone(f, i * 0.07, 0.22, "sine", 0.16));
   },
+  depart: () => {
+    sweep(0, 0.96, 180, 2350, 0.095);
+    tone(82, 0, 0.62, "sine", 0.17, 165);
+    tone(247, 0.08, 0.55, "triangle", 0.045, 494);
+  },
+  dock: () => {
+    sweep(0, 0.32, 920, 90, 0.06);
+    tone(147, 0, 0.34, "sine", 0.17, 73);
+    [440, 659, 988].forEach((f,i) => tone(f, i*0.07, 0.42, "sine", 0.065));
+  },
   open() {
     tone(320, 0, 0.2, "sine", 0.12, 640);
     sweep(0, 0.22, 500, 2400, 0.05);
@@ -160,3 +170,8 @@ export const sfx: Record<Kind | Ui, () => void> = {
     [392, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.18 + i * 0.1, 0.35, "triangle", 0.13));
   },
 };
+
+export function skySound(rain:boolean){
+ if(rain){sweep(0,3.6,2100,1050,.035);sweep(.4,3,450,830,.024)}
+ else {sweep(.1,1.6,1500,125,.048);tone(415,0,1.2,"sine",.027,104)}
+}

@@ -138,8 +138,8 @@ function OrbitBadge({ badge }: { badge: OrbitedBadge }) {
     <div
       className={styles.badge}
       style={{
-        left: `calc(50% + ${badge.x}%)`,
-        top: `calc(50% + ${badge.y}%)`,
+        left: `${50 + badge.x}%`,
+        top: `${50 + badge.y}%`,
         color: badge.color,
         animationDelay: `${badge.delay}s`,
       }}

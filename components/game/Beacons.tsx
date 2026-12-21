@@ -55,7 +55,7 @@ function Beam({ zone }: { zone: Zone }) {
     const k = 1 - Math.exp(-Math.min(rawDt, 0.1) * 2.5);
     u.uFade.value += ((seen ? 0 : 1) - u.uFade.value) * k;
     u.uTime.value = motion.reduced ? 0 : state.clock.elapsedTime;
-    mesh.current.visible = u.uFade.value > 0.01;
+    mesh.current.visible = !useGame.getState().openPanel && u.uFade.value > 0.01;
   });
 
   return (

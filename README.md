@@ -2,11 +2,13 @@
 
 <img src="avatar/previews/avatar_three_quarter_wave.png" alt="Farrukh's custom Blender avatar waving" width="150" />
 
-# Farrukh · Dev Hub
+# Farrukh · Redshift
+
+[Start here](START-HERE.md) for setup, the new avatar and chat options.
 
 ### A portfolio you don't scroll — you *play*.
 
-Walk a custom 3D avatar across a floating archipelago, step into buildings to explore my work, ask an AI that only tells the truth, and send me a message from a tower in the clouds.
+Walk a custom 3D avatar through a retro-futuristic spaceport, step into buildings to explore my work, ask the bilingual portfolio guide, and send me a message from the Comms Tower.
 
 <br />
 
@@ -39,7 +41,7 @@ Walk a custom 3D avatar across a floating archipelago, step into buildings to ex
 
 Most portfolios are a wall of text with a hero image. This one is a **game world**.
 
-You spawn on a plaza at the centre of a floating island archipelago. Glowing paths lead to eleven zones — each one a different part of my story. Walk there, press **E**, and the building opens a panel with real content: projects, skills, experience, certificates, a résumé, a chatbot, a contact form.
+You arrive at a shuttle launch pad. Runways connect eleven exhibits — each one a different part of my story. Walk there, press **E**, and the building opens a panel with real content: projects, skills, experience, certificates, a résumé, a chatbot, a contact form.
 
 Earn XP, unlock achievements, collect skill orbs, watch the sky shift from day to night.
 
@@ -51,7 +53,7 @@ Earn XP, unlock achievements, collect skill orbs, watch the sky shift from day t
 
 | Zone | Tagline | What you'll find |
 |---|---|---|
-| 🏛️ **Spawn Plaza** | *Welcome, player one* | Introduction, profile and the player card |
+| 🏛️ **Launch Pad** | *Welcome, player one* | Introduction, profile and the player card |
 | 🗼 **Origin Tower** | *The story so far* | Swipeable story chapters, toolbox of tags, a reactive 3D crystal |
 | 🌳 **Skill Grove** | *Collect them all* | 37 skills as floating orbs that lift and swell as your cursor nears |
 | 🕹️ **Arcade Hall** | *Insert coin* | Projects with filtering, search and ordering |
@@ -60,7 +62,7 @@ Earn XP, unlock achievements, collect skill orbs, watch the sky shift from day t
 | ✈️ **Resume Hangar** | *Ready for takeoff* | Résumé and download |
 | 🎬 **Promo Cinema** | *Now showing* | The 46-second promo video |
 | 🔮 **Oracle Terminal** | *Ask me anything* | The RAG chatbot — English and Urdu, voice in and out |
-| ⚓ **Hire Harbour** | *Let's build something* | Availability and ways to work together |
+| ⚓ **Hiring Dock** | *Let's build something* | Availability and ways to work together |
 | 📡 **Comms Tower** | *Send a message* | A secured contact form that lands in my inbox |
 
 ---
@@ -68,11 +70,11 @@ Earn XP, unlock achievements, collect skill orbs, watch the sky shift from day t
 ## ✦ Features
 
 ### 🎮 The game layer
-- **Custom Blender avatar** — modelled, rigged and exported by me. Idles, walks, runs, and performs four gestures: **Wave · Cheer · Bow · Think**.
-- **Living world** — day/night cycle, cloud sea, waterfalls, floating islets, night stars, ambient audio and a minimap.
-- **Smart camera rig** — orbit, zoom, and an automatic swing to face each zone you enter.
+- **Custom Blender avatar** — modelled, rigged and exported by me. Hovers, boosts, banks and performs four gestures: **Wave · Cheer · Bow · Think**.
+- **Living world** — day/night cycle, shuttle launches, canyon terrain, a timed rocket boot circuit, night stars, ambient audio and a minimap.
+- **Smart camera rig** — fixed distance, damped rotation and steady framing during boost.
 - **XP, achievements and beacons** — every zone visit and interaction counts.
-- **Built for touch** — responsive virtual joystick with dead zone and eased curve, sprint button, pinch-to-zoom, haptics on supported phones, bottom-sheet panels, safe-area and landscape layouts.
+- **Built for touch** — responsive virtual joystick with dead zone and eased curve, boost button, drag to orbit, haptics on supported phones, bottom-sheet panels, safe-area and landscape layouts.
 - **Optimised for phones** — lower pixel ratio, fewer particles, no MSAA, instanced geometry for lit windows.
 
 ### 🤖 The Oracle — a chatbot that refuses to guess
@@ -107,15 +109,20 @@ Website data ─► Chunk (~75) ─► Embed ─► FAISS index ─► Retrieve 
 | Input | Action |
 |---|---|
 | `W` `A` `S` `D` | Move |
-| `Shift` | Run |
+| `Shift` | Rocket boost |
+| `Space` | Vertical thrust |
+| `G` | Change gravity |
 | `E` | Open the zone you're standing in |
 | `←` `→` | Orbit camera |
-| `↑` `↓` | Zoom camera |
+| `↑` `↓` | Tilt camera |
 | `1` `2` `3` `4` | Wave · Cheer · Bow · Think |
-| `C` | Reset camera |
+| `C` | Center behind rider or aim at next gate |
+| `X` | Brake |
+| `L` | Toggle continuous mouse look |
+| Mouse | Move horizontally while gliding, drag to look |
 | `H` | Help |
 | `Esc` | Close a panel |
-| 📱 **Touch** | Joystick to walk, button to sprint, drag to orbit, pinch to zoom |
+| 📱 **Touch** | Joystick to glide, button to boost, drag to orbit |
 
 ---
 
@@ -300,7 +307,7 @@ More docs: [`docs/CONTACT.md`](docs/CONTACT.md) · [`docs/PROJECT_REPORT.md`](do
 
 ## ✦ Roadmap
 
-- [ ] Multiplayer — see other visitors walking the island
+- [ ] Multiplayer — see other visitors touring the base
 - [ ] CV-upload ingest page for the chatbot
 - [ ] Strict Content-Security-Policy (needs browser testing alongside Three.js)
 - [ ] Automated accessibility audit with `axe-core`

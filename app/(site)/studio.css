@@ -1,0 +1,2212 @@
+body:has(.folio):before,
+body:has(.folio):after {
+  display: none;
+}
+.folio {
+  --paper: #f6f4ee;
+  --ink: #14212a;
+  --muted: #53606a;
+  --line: #14212a27;
+  --hot: #c83e16;
+  --orange: #ff7846;
+  --sheet: #fffef9;
+  --mono: var(--font-geist-mono), monospace;
+  font-family: var(--font-geist-sans), sans-serif;
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  isolation: isolate;
+  line-height: 1.5;
+}
+.dark .folio {
+  --paper: #08111e;
+  --ink: #fffaf0;
+  --muted: #adbecf;
+  --line: #bfd7f634;
+  --hot: #ff9667;
+  --sheet: #111f31;
+}
+.folio-wrap {
+  width: min(1340px, 89%);
+  margin: auto;
+}
+.folio :is(section, [id], .folio-feature) {
+  scroll-margin-top: 100px;
+}
+.folio a,
+.folio button {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: inherit;
+  font-weight: 550;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.folio :is(button, a):hover {
+  color: var(--hot);
+}
+.folio :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--hot);
+  outline-offset: 3px;
+}
+.folio :is(a, button, label, dialog) > svg {
+  height: 18px;
+  width: 18px;
+  flex: none;
+}
+.folio > header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.folio header .folio-wrap,
+.folio-line,
+.folio footer,
+.folio-band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.folio header .folio-wrap {
+  height: 80px;
+}
+.folio .folio-logo {
+  gap: 0;
+  letter-spacing: -0.05em;
+  font-size: 23px;
+  font-weight: 750;
+}
+.folio-logo span,
+.folio em {
+  color: var(--hot);
+  font-style: normal;
+}
+.folio-logo i {
+  background: linear-gradient(
+    90deg,
+    #ff6833 26%,
+    transparent 26% 36%,
+    #ff8a46 36% 63%,
+    transparent 63% 73%,
+    #ffb264 73%
+  );
+  width: 26px;
+  height: 19px;
+  transform: skew(-27deg);
+  margin: 0 14px 0 4px;
+}
+.folio nav,
+.folio-icons,
+.folio-actions,
+.folio-tags,
+.folio-tech,
+.folio-pilot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.folio nav {
+  gap: clamp(12px, 2vw, 30px);
+  color: var(--muted);
+}
+.folio-icons button {
+  padding: 9px;
+}
+.folio-icons button:last-child {
+  display: none;
+}
+.folio .folio-icons a,
+.folio-actions :is(a, button),
+.folio .folio-outline,
+.folio-tags button,
+.folio-pilot button {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  justify-content: center;
+}
+.folio .folio-icons a {
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+}
+.folio .folio-solid,
+.folio .folio-solid:hover,
+.folio-tags button[aria-pressed="true"],
+.folio .folio-outline[aria-pressed="true"] {
+  background: var(--hot);
+  color: var(--paper);
+  border-color: transparent;
+}
+.folio .folio-solid:hover,
+.folio-icons a:hover,
+.folio-pilot button:hover {
+  transform: translateY(-3px);
+}
+.folio-intro {
+  position: relative;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.05fr 1fr;
+  padding: clamp(46px, 6vh, 90px) 0;
+  gap: 2vw;
+  min-height: clamp(510px, 72vh, 840px);
+}
+.folio small {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 550 12px/1.6 var(--mono);
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.09em;
+}
+.folio-intro small i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #179477;
+  box-shadow: 0 0 0 5px #39c79e25;
+  margin: 4px;
+}
+.folio h1 {
+  font-size: clamp(76px, 9.1vw, 148px);
+  font-weight: 650;
+  line-height: 0.87;
+  letter-spacing: -0.082em;
+  margin: 30px 0 28px -0.053em;
+}
+.folio h2 {
+  font-size: clamp(42px, 5vw, 80px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.07em;
+}
+.folio article h3 {
+  font-size: clamp(28px, 3.3vw, 55px);
+  line-height: 1.08;
+  letter-spacing: -0.059em;
+  font-weight: 620;
+  margin: 14px 0;
+}
+.folio-intro h3 {
+  font-size: clamp(20px, 2.1vw, 32px);
+  font-weight: 550;
+  line-height: 1.2;
+  letter-spacing: -0.036em;
+}
+.folio :is(article, .folio-intro) > p,
+.folio details p {
+  color: var(--muted);
+  line-height: 1.65;
+  font-size: clamp(16px, 1.26vw, 20px);
+  margin: 16px 0 20px;
+  max-width: 55ch;
+}
+.folio-intro > div > p {
+  font-size: clamp(16px, 1.32vw, 20px);
+  max-width: 43ch;
+  line-height: 1.6;
+  margin: 14px 0 25px;
+  color: var(--muted);
+}
+.folio-art {
+  position: relative;
+  aspect-ratio: 1.025;
+  isolation: isolate;
+}
+.folio-art:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(var(--muted) 0.85px, transparent 1px) center/15px
+    15px;
+  mask-image: radial-gradient(ellipse, #000 42%, transparent 73%);
+  opacity: 0.36;
+}
+.folio-sun {
+  position: absolute;
+  inset: 6% 11% 14%;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(0deg, #ffe5cd20 0 1px, transparent 1px 6px),
+    radial-gradient(
+      ellipse at 63% 15%,
+      #ffc87c,
+      #ff8143 46%,
+      #e14f2e 72%,
+      #bd3936
+    );
+  box-shadow:
+    inset -6px -15px 38px #933b383d,
+    0 20px 80px #fc763026;
+}
+.folio-orbits {
+  position: absolute;
+  width: 108%;
+  inset: -4% -4% auto;
+  color: var(--ink);
+  opacity: 0.55;
+}
+.folio-model {
+  position: absolute;
+  inset: -6% -3% 4%;
+  overflow: hidden;
+}
+.folio-model .island-render {
+  inset: 0;
+}
+.folio-model[data-ready="true"] .island-render {
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+.folio-model[data-ready="false"]:before {
+  content: "";
+  position: absolute;
+  background: var(--flight-logo);
+  transform: skew(-28deg);
+  inset: 44% 40% 42%;
+  opacity: .85;
+}
+.folio-pilot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--sheet);
+  padding: 5px;
+  border-radius: 40px;
+  box-shadow: 0 8px 30px #14142412;
+  border: 1px solid var(--line);
+  flex-wrap: nowrap;
+  gap: 1px;
+}
+.folio-pilot button {
+  font-size: 12px;
+  gap: 6px;
+  padding: 9px 12px;
+  border: 0;
+}
+.folio-pilot button:hover {
+  background: var(--paper);
+}
+.folio-band {
+  border-block: 1px solid var(--line);
+  min-height: 104px;
+  gap: 10px;
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.folio-band div {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.folio-band strong {
+  font: 590 clamp(25px, 2.8vw, 44px) var(--font-geist-sans);
+  letter-spacing: -0.055em;
+  color: var(--ink);
+}
+.folio-band a {
+  font: 550 15px var(--font-geist-sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.folio-block {
+  padding: clamp(56px, 8vw, 115px) 0;
+  border-bottom: 1px solid var(--line);
+}
+.folio-line {
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.folio-line label,
+.folio dialog > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--sheet);
+  border-radius: 28px;
+  border: 1px solid var(--line);
+}
+.folio-line label input,
+.folio dialog input {
+  background: transparent;
+  outline: none;
+  min-width: 0;
+  font-size: 15px;
+}
+.folio-line label:focus-within {
+  border-color: var(--hot);
+}
+.folio-tags {
+  margin: 24px 0 32px;
+  gap: 8px;
+}
+.folio-tags button {
+  padding: 9px 18px;
+}
+.folio-feature,
+.folio-profile,
+.folio-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: clamp(30px, 5vw, 86px);
+  align-items: center;
+}
+.folio-feature {
+  scroll-margin-top: 100px;
+}
+.folio-feature article small,
+.folio-profile small,
+.folio-pair article small {
+  color: var(--hot);
+}
+.folio-shot {
+  position: relative;
+  background: linear-gradient(145deg, #33445a, #101d2a);
+  border-radius: 22px;
+  padding: 7% 5%;
+  overflow: hidden;
+}
+.folio-shot img {
+  width: 100%;
+  aspect-ratio: 1.7;
+  object-fit: contain;
+  background: #0c1620;
+  border-radius: 9px;
+  box-shadow: 0 16px 36px #0004;
+}
+.folio-shot button {
+  position: absolute;
+  right: 13px;
+  bottom: 12px;
+  background: #0b1422dd;
+  color: #fff;
+  border-radius: 25px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+.folio-tech {
+  gap: 6px;
+  margin: 14px 0 25px;
+}
+.folio-tech span {
+  font: 12px var(--mono);
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.folio-reel {
+  display: flex;
+  gap: 14px;
+  overflow: auto;
+  margin-top: 34px;
+  scrollbar-width: thin;
+  padding: 5px 2px 16px;
+  scroll-snap-type: x proximity;
+}
+.folio .folio-reel button {
+  width: 155px;
+  flex: none;
+  display: block;
+  scroll-snap-align: start;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 14px;
+  text-align: left;
+  color: var(--muted);
+}
+.folio-reel button img {
+  width: 100%;
+  height: 94px;
+  border-radius: 10px;
+  object-fit: cover;
+  opacity: 0.75;
+  margin: 0 0 9px;
+}
+.folio-reel button:is(:hover, [aria-pressed="true"]) img {
+  opacity: 1;
+  border: 3px solid var(--hot);
+}
+.folio-profile {
+  grid-template-columns: 1fr 1.55fr;
+}
+.folio-profile img {
+  width: 100%;
+  max-width: 395px;
+  aspect-ratio: 1;
+  border-radius: 50% 50% 20px 20px;
+  box-shadow: 10px 12px 0 var(--orange);
+}
+.folio-profile h2,
+.folio-pair h2 {
+  margin-top: 12px;
+}
+.folio-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.folio-jobs button,
+.folio-stack button {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(15px, 1.5vw, 22px);
+  letter-spacing: -0.03em;
+}
+.folio-jobs button small {
+  width: 58px;
+}
+.folio .folio-jobs button[aria-pressed="true"],
+.folio .folio-stack button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 10px;
+}
+.folio .folio-jobs button[aria-pressed="true"] small {
+  color: inherit;
+}
+.folio #experience h2 {
+  margin-bottom: 38px;
+}
+.folio h4 {
+  font-weight: 620;
+}
+.folio-graph {
+  background: #09121f;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.folio summary {
+  cursor: pointer;
+  font-weight: 580;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 15px 0;
+}
+.folio summary:after {
+  content: "+";
+  margin-left: auto;
+  font-size: 23px;
+}
+.folio details[open] summary:after {
+  content: "−";
+}
+.folio details {
+  border-top: 1px solid var(--line);
+}
+.folio details article {
+  padding: 0 0 26px 68px;
+}
+.folio summary b {
+  font-weight: 550;
+  flex: 1;
+  font-size: clamp(16px, 1.5vw, 23px);
+  letter-spacing: -0.03em;
+}
+.folio summary span {
+  color: var(--muted);
+  font: 12px var(--mono);
+  text-transform: uppercase;
+}
+.folio details a,
+.folio article > a {
+  color: var(--hot);
+}
+.folio #contact {
+  grid-template-columns: 1fr 1fr;
+}
+.folio #contact article {
+  align-self: start;
+}
+.folio #contact .folio-actions {
+  margin-top: 20px;
+}
+.folio #contact form {
+  background: #0e1b2c;
+  color: white;
+}
+.folio #contact form button {
+  color: white;
+}
+.folio footer {
+  padding: 38px 70px 52px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.folio dialog {
+  margin: auto;
+  background: var(--sheet);
+  padding: 16px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  width: min(92vw, 560px);
+  max-height: 76dvh;
+  overflow: auto;
+  box-shadow: 0 14px 70px #0003;
+}
+.folio dialog::backdrop {
+  background: #030a1799;
+  backdrop-filter: blur(9px);
+}
+.folio dialog input {
+  flex: 1;
+}
+.folio dialog a {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+}
+@media (max-width: 1100px) {
+  .folio-wrap {
+    width: 92%;
+  }
+  .folio nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .folio-actions :is(button, a) {
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+  .folio-icons {
+    gap: 3px;
+  }
+}
+@media (max-width: 950px) {
+  .folio nav {
+    display: none;
+  }
+  .folio-icons button:last-child {
+    display: flex;
+  }
+  .folio nav[data-show="true"] {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    background: var(--sheet);
+    left: 0;
+    right: 0;
+    padding: 24px 5%;
+    font-size: 18px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 20px 40px #0002;
+  }
+  .folio-intro {
+    grid-template-columns: 1.08fr 1fr;
+    min-height: 0;
+  }
+  .folio-band div {
+    gap: 9px;
+  }
+  .folio-band {
+    font-size: 10px;
+  }
+  .folio-band div:last-child {
+    flex-direction: column;
+  }
+}
+@media (max-width: 760px) {
+  .folio-wrap {
+    width: 89%;
+  }
+  .folio header .folio-wrap {
+    height: 65px;
+  }
+  .folio .folio-logo {
+    font-size: 19px;
+  }
+  .folio-logo i {
+    width: 20px;
+    height: 15px;
+    margin-right: 10px;
+  }
+  .folio-icons a {
+    display: none;
+  }
+  .folio-icons button {
+    padding: 8px;
+  }
+  .folio-intro,
+  .folio-pair,
+  .folio-feature,
+  .folio-profile,
+  .folio #contact {
+    grid-template-columns: 100%;
+  }
+  .folio-intro {
+    padding: 44px 0 30px;
+    gap: 20px;
+  }
+  .folio h1 {
+    font-size: clamp(68px, 18.7vw, 103px);
+    margin: 20px 0 22px;
+  }
+  .folio-intro > div > p {
+    margin: 10px 0 16px;
+  }
+  .folio-art {
+    width: min(98%, 435px);
+    justify-self: center;
+  }
+  .folio-pilot button {
+    padding: 7px 10px;
+  }
+  .folio-band {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 16px 0;
+    gap: 14px;
+  }
+  .folio-band div {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+  }
+  .folio-band div:last-child {
+    grid-column: 1/-1;
+    flex-direction: row;
+    gap: 18px;
+  }
+  .folio-band a {
+    font-size: 13px;
+  }
+  .folio h2 {
+    font-size: clamp(37px, 9.6vw, 52px);
+  }
+  .folio-profile img {
+    width: 60%;
+  }
+  .folio-block {
+    padding: 50px 0;
+  }
+  .folio-tags button {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .folio-line {
+    margin-bottom: 16px;
+  }
+  .folio-line label {
+    width: 100%;
+  }
+  .folio details article {
+    padding-left: 0;
+  }
+  .folio summary {
+    gap: 10px;
+  }
+  .folio summary span {
+    display: none;
+  }
+  .folio-reel button img {
+    height: 75px;
+  }
+  .folio .folio-reel button {
+    width: 124px;
+  }
+  .folio footer {
+    font-size: 12px;
+    padding-bottom: 100px;
+  }
+  .folio small {
+    font-size: 10px;
+  }
+}
+.folio {
+  overflow-x: clip;
+}
+.folio nav .folio-cv {
+  display: none;
+}
+@media (max-width: 760px) {
+  body:has(.folio) .chat-teaser {
+    display: none;
+  }
+  .folio nav .folio-cv {
+    display: inline-flex;
+  }
+}
+
+/* Redshift recruiter deck */
+.folio {
+  --paper: #fff8f1;
+  --ink: #151f31;
+  --muted: #485970;
+  --line: #253d5c38;
+  --hot: #a53910;
+  --sheet: #fffdfb;
+  --orange: #eb5824;
+  --aura: #ff7b421e;
+  --ice: #136678;
+  --sunset: #d04814;
+  --glass: linear-gradient(135deg, #fff, #fff8f1f7);
+  background: radial-gradient(ellipse 62vw 600px at 80% 300px, #ffb87547, transparent), var(--paper);
+}
+.dark .folio {
+  --paper: #080f1c;
+  --ink: #fffaf4;
+  --muted: #c2cdde;
+  --line: #adc9ef38;
+  --sheet: #101a2b;
+  --hot: #ffad72;
+  --orange: var(--flight-copper);
+  --ice: var(--flight-ice);
+  --sunset: #ff7745;
+  --aura: #ff905423;
+  --glass: var(--deck-plate);
+  background:
+    radial-gradient(ellipse 58vw 570px at 78% 305px, #c752273b, transparent),
+    radial-gradient(ellipse 58vw 650px at 8% 560px, #233a5a52, transparent),
+    var(--paper);
+}
+.folio .folio-logo i {
+  background: var(--flight-logo);
+  width: 27px;
+  height: 18px;
+  transform: skew(-28deg);
+  margin-right: 10px;
+}
+.folio .folio-logo strong {
+  font-size: 15px;
+  font-weight: 820;
+  letter-spacing: .11em;
+}
+.folio > header {
+  background: color-mix(in srgb, var(--paper) 79%, transparent);
+}
+.folio .folio-solid,
+.folio .br-tools .br-download,
+.folio .br-tools .br-download:hover {
+  background: var(--hot);
+  color: var(--paper);
+}
+.folio .folio-solid:hover {
+  color: var(--paper);
+  box-shadow: 0 10px 32px var(--aura);
+}
+.folio-intro small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  border-radius: 26px;
+  padding: 7px 14px;
+}
+.folio-intro h1 {
+  font-size: clamp(70px, 8.3vw, 132px);
+  line-height: 0.92;
+  letter-spacing: -0.075em;
+}
+.folio-intro h1 span {
+  color: var(--hot);
+  background: linear-gradient(105deg, var(--hot) 20%, var(--sunset));
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.folio-intro h1 em {
+  color: var(--orange);
+}
+.folio-intro h3 {
+  font-size: clamp(21px, 1.9vw, 29px);
+  letter-spacing: -0.035em;
+}
+.folio-intro .folio-actions a {
+  padding: 12px 15px;
+  font-size: 13px;
+}
+.folio-intro .hero-connect {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.folio-intro .hero-connect a {
+  gap: 6px;
+}
+.folio-intro .hero-connect svg {
+  width: 15px;
+  height: 15px;
+}
+.folio-art .folio-sun {
+  background:
+    repeating-linear-gradient(0deg, #fff1cf1c 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 54% 18%, #ffe6ac, #ff9a56 43%, #e25b32 71%, #a43232);
+  box-shadow: 0 0 84px #ff784638, inset 0 2px 9px #fff3cb;
+}
+.dark .folio-art .folio-sun {
+  background:
+    repeating-linear-gradient(0deg, #ffc99d0e 0 1px, transparent 1px 6px),
+    radial-gradient(ellipse at 58% 105%, #ffbf7b, #ff7441 24%, #843832 48%, #30202c 70%, #101a2b);
+  box-shadow: 0 -4px 26px #ffad7242, 0 8px 85px #ff774550,
+    inset 0 2px 7px #ffd3afcc, inset 0 -6px 20px #ff7745;
+}
+.folio-art .folio-orbits {
+  color: var(--hot);
+  opacity: 0.6;
+}
+.folio-art .folio-pilot {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+}
+.folio .folio-block {
+  padding: clamp(45px, 6vw, 86px) 0;
+  border-bottom: none;
+}
+.folio .folio-block h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+}
+.folio .folio-feature,
+.folio #skills .folio-pair,
+.folio #experience .folio-pair,
+.folio .folio-profile,
+.folio #contact {
+  padding: clamp(18px, 3vw, 46px);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  gap: clamp(22px, 3vw, 48px);
+  box-shadow: 0 20px 70px #04173209;
+}
+.folio .folio-profile {
+  margin-block: 30px;
+}
+.folio .folio-profile img {
+  border-radius: 24px;
+  box-shadow: 6px 7px 0 var(--aura);
+}
+.folio .folio-reel button img {
+  border-radius: 16px;
+}
+.folio .folio-stack button,
+.folio .folio-jobs button {
+  font-size: clamp(14px, 1.25vw, 19px);
+  border-radius: 13px;
+}
+.folio .folio-stack button[aria-pressed="true"],
+.folio .folio-jobs button[aria-pressed="true"] {
+  background: var(--aura);
+  color: var(--hot);
+  border-color: var(--hot);
+}
+.folio #certificates details {
+  background: var(--glass);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: 0 20px;
+  margin: 10px 0;
+}
+.folio #certificates details[open] {
+  border-color: var(--hot);
+  padding-bottom: 15px;
+}
+.folio #certificates details summary {
+  border: 0;
+}
+.folio .depth {
+  position: relative;
+  isolation: isolate;
+}
+.depth:after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle 260px at var(--mx, 50%) var(--my, 50%),
+    var(--aura),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.32s;
+  z-index: -1;
+}
+.depth:hover:after {
+  opacity: 0.66;
+}
+.orbit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr);
+  gap: 16px;
+}
+.orbit-side,
+.orbit-work {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.orbit-grid .depth,
+.orbit-numbers,
+.brief .br-tools {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.orbit-school,
+.orbit-status,
+.orbit-grade,
+.orbit-tech {
+  padding: clamp(20px, 2.2vw, 34px);
+}
+.orbit-grid .orbit-school {
+  background:
+    radial-gradient(ellipse at 108% 40%, var(--aura), transparent 63%),
+    var(--glass);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.orbit-chart {
+  position: absolute;
+  right: -11%;
+  width: 58%;
+  top: 0;
+  height: 100%;
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 0.9;
+  opacity: 0.38;
+  mask-image: linear-gradient(90deg, transparent 18%, #000);
+  z-index: -1;
+}
+.orbit-grid .orbit-label,
+.orbit-open {
+  display: inline-flex;
+  align-items: center;
+  color: var(--hot);
+  font: 550 11px var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  gap: 9px;
+}
+.orbit-grid .orbit-label svg {
+  height: 19px;
+  width: 19px;
+}
+.brief .orbit-school h3 {
+  font-size: clamp(28px, 3.25vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.054em;
+  margin: 24px 0 12px;
+}
+.orbit-school strong {
+  color: var(--hot);
+  font-weight: 550;
+  font-size: 17px;
+}
+.orbit-grid p {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 9px 0 0;
+  font-size: 15px;
+}
+.orbit-school p {
+  max-width: 52ch;
+}
+.orbit-school .br-social {
+  padding: 18px 0 0;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.orbit-grid .orbit-status {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.orbit-status img {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--hot);
+}
+.orbit-status div > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.brief .orbit-status h3,
+.brief .orbit-grade h3 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+.orbit-status span:last-child {
+  font-size: 12px;
+  color: var(--muted);
+}
+.orbit-status p {
+  font-size: 13px;
+  grid-column: 1/-1;
+  margin: 0;
+}
+.orbit-open i {
+  width: 6px;
+  height: 6px;
+  background: var(--hot);
+  box-shadow: 0 0 9px var(--hot);
+  border-radius: 50%;
+}
+.orbit-grade {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.orbit-grade p {
+  margin: 0;
+  font-size: 13px;
+}
+.grade-dial {
+  width: 96px;
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.grade-dial svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.grade-dial circle + circle {
+  stroke: var(--hot);
+}
+.orbit-work .br-ex {
+  padding: 21px 25px;
+}
+.orbit-work .br-ex h3 {
+  font-size: 23px;
+  margin-top: 12px;
+}
+.orbit-work .br-ex p {
+  font-size: 14px;
+}
+.orbit-work .br-project {
+  min-height: 183px;
+}
+.orbit-tech {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+}
+.brief .orbit-tech h3 {
+  margin-top: 22px;
+}
+.orbit-tech .br-tags {
+  margin: 18px 0 22px;
+  gap: 9px;
+}
+.orbit-tech .br-tags button {
+  background: var(--aura);
+  color: var(--hot);
+  font-size: 14px;
+  padding: 9px 13px;
+}
+.orbit-tech > a {
+  margin-top: auto;
+  color: var(--hot);
+}
+.orbit-numbers {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 0;
+}
+.orbit-numbers a {
+  flex-direction: column;
+  font-size: 13px;
+  gap: 3px;
+  color: var(--muted);
+}
+.orbit-numbers a + a {
+  border-left: 1px solid var(--line);
+}
+.orbit-numbers b {
+  font: 650 34px/1.1 var(--font-geist-sans);
+  letter-spacing: -0.05em;
+  color: var(--hot);
+}
+.folio .brief h2 {
+  font-size: clamp(31px, 3.6vw, 56px);
+}
+.folio .br-tabs button[aria-pressed="true"] {
+  background: var(--hot);
+  color: var(--paper);
+}
+@media (max-width: 950px) {
+  .orbit-grid {
+    grid-template-columns: 100%;
+  }
+  .orbit-side {
+    grid-template-columns: 1fr 1fr;
+  }
+  .brief .orbit-school h3 {
+    font-size: 36px;
+  }
+  .brief .orbit-tech h3 {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .folio-intro h1 {
+    font-size: clamp(60px, 18vw, 100px);
+  }
+  .folio-intro .hero-connect {
+    gap: 15px;
+    margin-top: 18px;
+  }
+  .folio-intro .folio-actions a {
+    font-size: 12px;
+    padding: 11px 13px;
+  }
+  .orbit-side {
+    grid-template-columns: 100%;
+  }
+  .brief .orbit-school h3 {
+    font-size: clamp(24px, 6.1vw, 34px);
+  }
+  .orbit-grid p {
+    font-size: 14px;
+  }
+  .orbit-numbers {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 22px;
+  }
+  .orbit-numbers a:nth-child(3) {
+    border: 0;
+  }
+  .folio .folio-stack button {
+    padding: 13px 7px;
+    gap: 3px;
+    overflow-wrap: anywhere;
+  }
+  .folio .folio-jobs button small {
+    width: 38px;
+  }
+  .folio #certificates details {
+    padding-inline: 12px;
+  }
+  .folio #contact .folio-actions a {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+body:has(.folio) .chat-teaser {
+  display: none;
+}
+@media (max-width: 1023px) {
+  body:has(.folio) .chat-shell:not([data-game]) .chat-launcher-wrap {
+    bottom: max(15px, env(safe-area-inset-bottom));
+    right: 10px;
+  }
+  body:has(.folio) .chat-launcher {
+    width: 44px;
+    height: 44px;
+  }
+  .folio .orbit-grade {
+    padding-right: 40px;
+  }
+}
+
+/* Portfolio navigation and detail panels */
+.folio .fx-nav {
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  pointer-events: none;
+  padding-top: 13px;
+}
+.folio .fx-nav .folio-wrap {
+  pointer-events: auto;
+  width: min(94%, 1430px);
+  height: 68px;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(26px);
+  padding: 0 17px 0 24px;
+  box-shadow: 0 12px 44px #0311250e;
+  transition:
+    box-shadow 0.3s,
+    height 0.3s;
+}
+.folio .fx-nav[data-stuck="true"] .folio-wrap {
+  height: 60px;
+  box-shadow: 0 12px 38px #0209192e;
+}
+.folio .fx-nav .folio-logo {
+  font-size: 21px;
+  flex-shrink: 0;
+}
+.folio .fx-nav nav {
+  gap: clamp(1px, 0.4vw, 9px);
+  flex-wrap: nowrap;
+}
+.folio .fx-nav nav a {
+  position: relative;
+  isolation: isolate;
+  padding: 9px clamp(7px, 0.85vw, 15px);
+  border-radius: 30px;
+  font-size: 13px;
+}
+.folio .fx-nav nav a:hover {
+  background: var(--aura);
+}
+.folio .fx-nav nav a[aria-current] {
+  color: var(--hot);
+}
+.fx-active {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  background: var(--aura);
+  border-radius: inherit;
+  z-index: -1;
+}
+.folio .fx-nav .folio-icons {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.folio .fx-nav .folio-icons a {
+  font-size: 13px;
+  padding: 10px 15px;
+}
+.fx-nav kbd {
+  font: 11px var(--mono);
+  color: var(--muted);
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.folio .fx-finder {
+  padding-top: 0;
+  scroll-padding-top: 76px;
+}
+.folio .fx-finder > div {
+  position: sticky;
+  top: 0;
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 12px;
+  z-index: 1;
+}
+.folio .fx-finder a:is(:focus, :hover) {
+  color: var(--hot);
+  background: var(--aura);
+}
+.folio .fx-finder a small {
+  font-size: 10px;
+  width: 100px;
+}
+.folio .fx-finder a span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.folio .fx-finder a {
+  font-size: 15px;
+  min-height: 52px;
+}
+.fx-model-tag,
+.fx-portrait > span {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+  font: 11px var(--mono);
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  box-shadow: 0 5px 20px #0002;
+  border-radius: 30px;
+  padding: 9px 14px;
+  pointer-events: none;
+}
+.fx-model-tag {
+  top: 9%;
+  right: 1%;
+}
+.fx-model-tag svg,
+.fx-portrait > span svg {
+  width: 16px;
+  height: 16px;
+  color: var(--hot);
+}
+.fx-portrait {
+  width: min(100%, 395px);
+  margin: auto;
+}
+.fx-portrait > span {
+  bottom: 15px;
+  left: 15px;
+}
+.fx-marker {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--hot);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 16px;
+}
+.fx-marker span {
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 4px 7px;
+  border-radius: 6px;
+}
+.fx-marker i {
+  height: 1px;
+  width: min(14vw, 145px);
+  background: linear-gradient(90deg, var(--hot), transparent);
+  opacity: 0.55;
+}
+.fx-tools,
+.fx-pagination,
+.fx-pagination div,
+.fx-linkset,
+.fx-skill-head,
+.fx-card-top,
+.local-clock,
+.draft-tools,
+.fx-preview header,
+.fx-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fx-tools,
+.fx-linkset {
+  flex-wrap: wrap;
+}
+.folio .fx-tools label {
+  padding: 12px 15px;
+  font-size: 14px;
+  gap: 9px;
+}
+.folio .fx-tools label input {
+  width: 175px;
+}
+.folio .fx-tools .folio-outline[aria-pressed="true"] {
+  color: var(--hot);
+  background: var(--aura);
+}
+.fx-pagination,
+.fx-preview header,
+.fx-card-top,
+.draft-tools,
+.fx-bottom {
+  justify-content: space-between;
+}
+.fx-pagination {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  margin-top: 20px;
+  color: var(--muted);
+  font: 12px var(--mono);
+}
+.fx-pagination button,
+.fx-preview header button {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.fx-pagination button:disabled,
+.draft-tools button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.fx-empty {
+  padding: 26px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  color: var(--muted);
+}
+.fx-empty button {
+  color: var(--hot);
+}
+.folio #skills .folio-tags span {
+  font: 11px var(--mono);
+  opacity: 0.75;
+}
+.folio #skills .folio-stack {
+  align-self: start;
+  gap: 9px;
+  max-height: 490px;
+  overflow: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.folio #skills .folio-stack button {
+  border: 1px solid var(--line);
+  min-height: 76px;
+  justify-content: start;
+  gap: 10px;
+  background: color-mix(in srgb, var(--sheet) 58%, transparent);
+}
+.folio #skills .folio-stack button svg:first-child {
+  width: 22px;
+  height: 22px;
+  color: var(--hot);
+}
+.folio #skills .folio-stack button svg:last-child {
+  margin-left: auto;
+  width: 14px;
+  opacity: 0.65;
+}
+.folio #skills .folio-stack button[aria-pressed="true"] {
+  border-color: var(--hot);
+  background: var(--aura);
+}
+.folio #skills .folio-stack button:hover {
+  transform: translateY(-2px);
+  border-color: var(--hot);
+}
+.fx-skill-head {
+  gap: 18px;
+}
+.fx-skill-head span,
+.fx-skill .fx-employers {
+  color: var(--muted);
+  font-size: 14px;
+}
+.folio .fx-skill h3 {
+  margin: 6px 0;
+}
+.folio .fx-skill h4 {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.fx-dial {
+  width: clamp(94px, 9vw, 136px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #173656, #070f20);
+  box-shadow:
+    inset 0 0 16px #a3edff36,
+    0 12px 30px #02050d26;
+}
+.fx-dial div {
+  display: grid;
+  place-items: center;
+}
+.fx-dial svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: currentColor;
+}
+.fx-dial svg:last-child {
+  width: 40%;
+  height: 40%;
+  position: absolute;
+  filter: drop-shadow(0 0 10px currentColor);
+}
+.fx-linkset {
+  gap: 8px;
+  margin: 9px 0 20px;
+}
+.folio .fx-linkset :is(a, button, span) {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.folio .fx-linkset :is(a, button):hover {
+  border-color: var(--hot);
+  background: var(--aura);
+}
+.folio .fx-linkset svg {
+  width: 15px;
+  height: 15px;
+}
+.folio #experience .folio-jobs {
+  display: grid;
+  gap: 6px;
+}
+.folio #experience .folio-jobs button {
+  gap: 14px;
+  padding: 15px 13px;
+}
+.folio-jobs button span {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  letter-spacing: 0;
+  flex: 1;
+}
+.folio-jobs button b {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.folio #experience .folio-jobs button small {
+  width: auto;
+  font: 12px var(--mono);
+}
+.folio #certificates summary svg {
+  color: var(--hot);
+  width: 21px;
+  flex: none;
+}
+.folio #certificates summary {
+  cursor: pointer;
+}
+.folio .fx-preview {
+  width: min(94vw, 940px);
+  max-height: 90dvh;
+  padding: 0 18px 12px;
+}
+.fx-preview header {
+  position: sticky;
+  top: 0;
+  padding: 14px 2px;
+  background: var(--sheet);
+}
+.fx-preview img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+html:has(.folio dialog[open]) {
+  overflow: hidden;
+}
+.folio #contact {
+  margin: 36px auto 48px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+.folio #contact .fx-card {
+  position: relative;
+  overflow: hidden;
+  color: #f2f8ff;
+  background:
+    radial-gradient(ellipse at 109% -20%, #b8562c, transparent 72%),
+    linear-gradient(125deg, #102137, #0c1427);
+  border: 1px solid #ffffff2a;
+  box-shadow: 0 18px 50px #04182922;
+  border-radius: 23px;
+  padding: 24px;
+  margin: 24px 0;
+  max-width: 430px;
+}
+.fx-card:before {
+  content: "";
+  position: absolute;
+  right: -79px;
+  bottom: -106px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    closest-side,
+    #ffe1b937 0 1px,
+    transparent 1.5px 10px
+  );
+  mask-image: linear-gradient(20deg, transparent, #000);
+  transform: skew(-21deg);
+  pointer-events: none;
+}
+.fx-card-name {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin-top: 28px;
+}
+.fx-card > span {
+  color: #bdcfe3;
+  font-size: 14px;
+}
+.folio .fx-card a {
+  display: flex;
+  width: max-content;
+  color: #ffb875;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.local-clock {
+  gap: 7px;
+  font: 12px var(--mono);
+}
+.fx-card-top {
+  color: #ffce9f;
+}
+.folio #contact form {
+  min-width: 0;
+}
+.folio #contact form .draft-tools {
+  margin-top: 14px;
+}
+.folio #contact form .draft-tools button {
+  color: #ffbb89;
+  font-size: 13px;
+}
+.folio #contact form button[type="submit"] {
+  color: #071726;
+  background: #ffad72;
+}
+.folio #contact form option {
+  color: #edf6ff;
+  background: #112039;
+}
+.folio #contact form input:focus,
+.folio #contact form textarea:focus {
+  border-color: #ffad72;
+}
+.folio .fx-foot {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 48px 0 30px;
+  border-top: 1px solid var(--line);
+}
+.fx-end {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr 1fr 1fr 1.1fr;
+  gap: 20px;
+}
+.fx-foot .fx-end > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+}
+.fx-foot .folio-logo,
+.fx-foot b {
+  color: var(--ink);
+}
+.fx-foot .fx-end b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.fx-foot .fx-end svg {
+  width: 15px;
+  height: 15px;
+}
+.fx-foot p {
+  line-height: 1.7;
+}
+.fx-horizon {
+  height: clamp(120px, 16vw, 240px);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  margin: 38px 0 14px;
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 22%,
+    #000 69%,
+    transparent
+  );
+}
+.fx-horizon svg {
+  position: absolute;
+  width: 115%;
+  height: 100%;
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 0.7;
+  opacity: 0.32;
+  z-index: -1;
+}
+.fx-horizon span {
+  font-weight: 700;
+  font-size: clamp(35px, 11vw, 166px);
+  letter-spacing: -0.075em;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(176deg, var(--ink) 12%, var(--sunset) 90%);
+  color: transparent;
+  background-clip: text;
+}
+.fx-bottom {
+  border-top: 1px solid var(--line);
+  padding: 22px 58px 0 0;
+}
+.fx-bottom a {
+  color: var(--ink);
+}
+@media (max-width: 1190px) {
+  .fx-nav kbd {
+    display: none;
+  }
+  .folio .fx-nav nav a {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .folio .fx-nav .folio-wrap {
+    padding-inline: 12px;
+  }
+  .folio .fx-nav .folio-logo {
+    font-size: 18px;
+  }
+  .folio .fx-nav .folio-icons button {
+    padding: 7px;
+  }
+}
+@media (max-width: 950px) {
+  .folio .fx-nav nav[data-show="true"] {
+    width: 100%;
+    left: 0;
+    top: calc(100% + 6px);
+    border-radius: 20px;
+    gap: 4px;
+    max-height: 75dvh;
+    overflow: auto;
+    border: 1px solid var(--line);
+    padding: 12px;
+  }
+  .folio .fx-nav nav a {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+  .folio .fx-nav {
+    padding-top: 8px;
+  }
+  .folio .fx-nav .folio-wrap {
+    height: 60px;
+    position: relative;
+  }
+  .fx-end {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .fx-end > div:first-child {
+    grid-column: 1/-1;
+  }
+  .folio #skills .folio-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .folio #skills .folio-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 268px;
+    gap: 6px;
+  }
+  .folio #skills .folio-stack button {
+    font-size: 13px;
+    min-height: 52px;
+    padding: 10px 7px;
+    gap: 6px;
+  }
+  .folio #skills .folio-stack button svg:last-child {
+    display: none;
+  }
+  .folio #skills .folio-stack button svg:first-child {
+    width: 16px;
+    height: 16px;
+  }
+  .folio #contact {
+    grid-template-columns: 100%;
+    margin-top: 18px;
+  }
+  .folio #contact .folio-actions {
+    gap: 6px;
+  }
+  .folio #contact .folio-actions a {
+    font-size: 12px;
+    padding: 10px 11px;
+  }
+  .folio #contact .fx-card {
+    padding: 18px;
+  }
+  .folio #contact form {
+    padding: 16px;
+  }
+  .folio #contact form h3 {
+    font-size: 21px;
+  }
+  .folio #contact form input,
+  .folio #contact form select,
+  .folio #contact form textarea {
+    font-size: 16px;
+  }
+  .folio #certificates summary {
+    gap: 8px;
+    padding: 17px 0;
+  }
+  .folio #certificates summary span,
+  .folio #certificates summary small {
+    display: none;
+  }
+  .folio #certificates details article {
+    padding: 0 0 16px;
+  }
+  .fx-skill-head {
+    gap: 12px;
+  }
+  .fx-dial {
+    width: 74px;
+  }
+  .folio .fx-skill h3 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+  }
+  .fx-skill-head small,
+  .fx-skill-head span {
+    font-size: 11px;
+  }
+  .fx-end {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 16px;
+  }
+  .fx-bottom {
+    padding-right: 34px;
+    font-size: 12px;
+  }
+  .folio .fx-tools label {
+    width: 100%;
+  }
+  .folio .fx-tools input {
+    flex: 1;
+  }
+  .folio .fx-tools {
+    width: 100%;
+  }
+  .fx-model-tag {
+    font-size: 10px;
+    padding: 6px 8px;
+    top: 3%;
+  }
+  .folio .fx-finder a span {
+    display: grid;
+  }
+  .folio .fx-finder a small {
+    width: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folio * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.folio .folio-shot .fx-zoom {
+  right: auto;
+  left: 12px;
+  top: 12px;
+  bottom: auto;
+  aspect-ratio: 1;
+  padding: 11px;
+}
+.folio .folio-shot .fx-zoom:hover {
+  color: var(--hot);
+}
+.folio .fx-preview {
+  padding-bottom: 18px;
+}
+.folio .fx-preview header button {
+  font-size: 12px;
+}
+.folio .fx-preview header button:last-child {
+  flex: none;
+}
+.folio .folio-tech a {
+  color: var(--hot);
+  background: var(--aura);
+  font: 12px var(--mono);
+  padding: 7px 10px;
+  gap: 5px;
+  border-radius: 8px;
+}
+.folio .folio-tech a svg {
+  width: 13px;
+  height: 13px;
+}
+.fx-focus {
+  margin: 23px 0 26px;
+}
+.fx-focus .fx-linkset {
+  margin-bottom: 12px;
+}
+.fx-focus .fx-linkset button[aria-pressed="true"] {
+  background: var(--aura);
+  border-color: var(--hot);
+  color: var(--hot);
+}
+.fx-focus p {
+  line-height: 1.62;
+  color: var(--muted);
+  font-size: 16px;
+}
+.folio .fx-focus a {
+  font-size: 14px;
+  color: var(--hot);
+  margin-top: 8px;
+}
+.folio #contact form {
+  padding: clamp(20px, 2.5vw, 34px);
+}
+.folio #contact form > div.relative {
+  transform: none !important;
+}
+@media (max-width: 760px) {
+  .folio #contact form {
+    padding: 17px;
+  }
+  .folio .fx-bottom {
+    font-size: 11px;
+    padding-right: 42px;
+  }
+  .folio .fx-bottom a {
+    gap: 3px;
+  }
+  .folio .fx-bottom a svg {
+    width: 14px;
+  }
+  body:has(.folio) .chat-launcher > :first-child {
+    transform: scale(0.78);
+    transform-origin: top left;
+  }
+  .folio .fx-nav .folio-icons {
+    gap: 2px;
+  }
+  .folio .fx-nav .folio-logo {
+    font-size: 17px;
+  }
+  .folio .fx-nav .folio-logo i {
+    margin-right: 7px;
+  }
+  .folio .fx-card .local-clock {
+    font-size: 11px;
+  }
+}
+
+/* Flight controls and instrument faces */
+.folio .fx-nav .folio-wrap,
+.folio :is(.folio-feature, #skills .folio-pair, #experience .folio-pair,
+  .folio-profile, #contact, .orbit-grid .depth, .orbit-numbers, .br-tools, dialog) {
+  border-radius: 18px;
+  box-shadow: var(--deck-shadow);
+}
+.folio .fx-nav .folio-wrap {
+  background: var(--glass);
+}
+.folio :is(.br-tabs, .br-tabs button, .folio-actions a, .folio-icons a,
+  .folio-pilot, .folio-pilot button, .folio-tags button, .folio-outline,
+  .fx-nav nav a, .br-tools a, .br-tools button, .orbit-tech .br-tags button) {
+  border-radius: 12px;
+}
+.folio :is(.folio-solid, .folio-icons a, .br-tools .br-download,
+  .br-tabs button[aria-pressed=true], .folio-tags button[aria-pressed=true]),
+.folio #contact form button[type=submit] {
+  background: var(--deck-glow);
+  color: #231a1b;
+  font-weight: 680;
+  border-color: #ffaf8380;
+  box-shadow: inset 0 1px #ffebcd66, 0 5px 20px #ff774519;
+  border-radius: 12px;
+}
+.folio :is(.folio-solid, .folio-icons a, .br-tools .br-download,
+  .br-tabs button[aria-pressed=true], .folio-tags button[aria-pressed=true]):hover,
+.folio #contact form button[type=submit]:hover {
+  background: linear-gradient(110deg, #ffce9f, #ff9256);
+  color: #231a1b;
+  box-shadow: 0 5px 24px #ff774533;
+}
+.folio .fx-active {
+  border-color: #ffaf8375;
+  box-shadow: inset 0 -2px var(--orange);
+}
+.folio .orbit-grid .orbit-label, .folio .orbit-open,
+.folio .fx-model-tag, .folio .folio-pilot button:hover {
+  color: var(--ice);
+}
+.folio .orbit-grid .orbit-school {
+  border-top: 2px solid var(--orange);
+}
+.folio .orbit-open i {
+  background: var(--ice);
+  box-shadow: 0 0 9px var(--ice);
+}
+.folio .grade-dial circle + circle {
+  stroke: var(--orange);
+  filter: drop-shadow(0 0 4px #ff92564d);
+}
+.folio .folio-intro small, .folio .fx-model-tag {
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.folio .folio-intro small i {
+  background: var(--ice);
+  box-shadow: 0 0 9px var(--ice);
+}
+.folio .folio-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--ice) 1px, transparent 1.4px) 0 0 / 72px 83px,
+    radial-gradient(circle, var(--hot) .8px, transparent 1.2px) 14px 9px / 49px 61px;
+  opacity: .42;
+  mask-image: radial-gradient(ellipse, black 34%, transparent 76%);
+}
+@media (max-width: 480px) {
+  .folio .fx-nav .folio-logo strong { font-size: 12px; letter-spacing: .07em; }
+  .folio .fx-nav .folio-logo i { width: 20px; height: 14px; margin-right: 7px; }
+}
+
+/* Recruiter project review and credential library */
+.rv-monogram {
+  display:grid;place-items:center;aspect-ratio:1;
+  border-radius:50%;font:800 23px var(--mono);letter-spacing:-.08em;
+  background:var(--deck-glow);color:#291709;outline:1px dashed var(--hot);outline-offset:4px;
+}
+.rv,.rv * { min-width:0 }
+.rv small {font: 11px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--hot)}
+.rv-actions,.rv-chips {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.rv-actions {margin:14px 0}
+.folio .rv-actions :is(button,a),.rv select,.rv dialog header button {
+  background:var(--sheet);border:1px solid var(--line);border-radius:11px;
+  padding:10px 13px;font-size:13px;line-height:1.35;overflow-wrap:anywhere;
+}
+.rv select {cursor:pointer;max-width:100%;margin-left:auto;color:var(--ink)}
+.folio .rv button:is(:hover,[aria-pressed=true]),.folio .rv-actions a:hover {
+  color:var(--hot);border-color:var(--orange);background:var(--aura)
+}
+.folio .rv button:disabled {opacity:.4;cursor:default}
+.folio .rv svg:not(.rv-scan){width:16px;height:16px;flex:none}
+.rv-chips span{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:7px;color:var(--muted)}
+.rv-chips [data-match=true]{color:var(--ice);border-color:currentColor}
+.rv-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0 36px}
+.rv-tile,.rv-library,.rv-orbit {
+  background:var(--glass);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:var(--deck-shadow);
+}
+.folio .rv-tile>button {
+  display:grid;width:100%;text-align:left;position:relative;justify-items:stretch;
+  grid-template-columns:minmax(0,1fr);gap:5px;border:0;
+}
+.rv-tile>button img {grid-area:1/1;width:100%;aspect-ratio:1.82;object-fit:cover}
+.rv-alt{opacity:0;transition:opacity .35s}
+.rv-tile>button:is(:hover,:focus-visible) .rv-alt{opacity:1}
+.rv-tile b,.rv-tile small {padding:0 16px}
+.rv-tile b {font-size:clamp(18px,1.65vw,26px);letter-spacing:-.04em;margin-top:10px}
+.rv-tile small{color:var(--muted)}
+.rv-tile{display:flex;flex-direction:column;justify-content:space-between}
+.rv-tile .rv-actions{padding:0 16px;justify-content:space-between}
+.folio .rv dialog{width:min(95vw,1000px);padding:0 20px 14px;max-height:92dvh}
+.rv dialog header{display:flex;gap:8px;align-items:center;padding:14px 0;background:var(--sheet);position:sticky;top:0;z-index:2}
+.rv dialog header strong{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv dialog header button{flex:none}
+.folio .rv dialog>.rv-duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px;border:0;padding:0}
+.rv-duo select {width:100%;border-color:var(--hot)}
+.rv-duo img{width:100%;aspect-ratio:1.75;object-fit:cover;margin:16px 0;border-radius:12px}
+.rv-duo h4 {font-size:22px;font-weight:650;line-height:1.15}
+.rv-duo p,.rv-content p{font-size:14px;color:var(--muted);margin:12px 0 16px;line-height:1.65}
+.folio .rv-compare>.rv-actions {justify-content:space-between;border-radius:12px;font-size:13px;color:var(--ice)}
+.rv-library{display:grid;grid-template-columns:minmax(235px,25%) 1fr;margin-top:18px}
+.rv-index {overflow:auto;max-height:610px;scrollbar-width:thin;scrollbar-color:var(--hot) transparent;border-right:1px solid var(--line)}
+.folio .rv-index button{width:100%;text-align:left;padding:17px 16px;gap:14px;font-size:14px;line-height:1.35;border-bottom:1px solid var(--line)}
+.rv-index small{display:block;margin-bottom:5px;color:var(--muted);font-size:10px}
+.rv-index button[aria-pressed=true]{box-shadow:inset 3px 0 var(--orange)}
+.rv-index svg{color:var(--ice)}
+.rv-file{padding:clamp(16px,2vw,32px)}
+.rv-file>.rv-actions {margin:0 0 18px}
+.rv-file>.rv-actions small{margin-right:auto}
+.rv-content{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(16px,2vw,30px);align-items:center}
+.rv-content h3{font-size:clamp(24px,2.25vw,38px);line-height:1.06;letter-spacing:-.045em;margin-top:8px;font-weight:640}
+.rv-stage,.rv-orbit {
+  background:radial-gradient(ellipse at 66% 94%,#ae492c64,transparent 62%),
+    repeating-radial-gradient(ellipse at center,#8ab0de20 0 1px,transparent 1px 31px),#091424;
+  border-radius:16px;position:relative;overflow:hidden;
+}
+.rv-stage{display:grid;place-items:center;min-height:295px;border:1px solid #adc9ef38}
+.folio .rv-stage button{width:100%;padding:26px 18px;justify-content:center;cursor:zoom-in;min-height:295px}
+.rv-stage .rv-scan{width:100%;height:auto;max-height:355px;object-fit:contain;filter:drop-shadow(0 10px 12px #0006);transform:rotate(-3deg);transition:transform .32s}
+.rv-stage button:is(:hover,:focus-visible) .rv-scan{transform:rotate(0) scale(1.04)}
+.rv-stage svg:last-child:not(.rv-scan){position:absolute;right:12px;bottom:10px;color:white}
+.rv-seal{display:grid;justify-items:center;gap:14px;color:white}
+.rv-seal small,.rv-orbit small{color:#ffbd92}
+.folio .rv-seal svg:not(.rv-scan){width:54px;height:54px;color:#ffb875}
+.rv-seal strong{font-size:34px}
+.rv-seal progress{width:145px;accent-color:#ff9256}
+.rv-related{border-top:1px solid var(--line);padding-top:18px;margin-top:16px}
+.folio .rv-related a{display:flex;padding:7px 0;font-size:14px}
+.rv-related span{font:11px var(--mono);margin-left:auto;color:var(--ice);text-align:right}
+.folio .rv-view>.rv-pan{display:block;overflow:auto;max-height:73dvh;padding:0;border:0;border-radius:0}
+.rv-pan .rv-scan{width:100%;height:auto}
+.rv-orbit{padding:24px;display:grid;gap:28px;min-height:335px;align-content:space-between}
+.folio .rv-orbit>a{display:flex;flex-wrap:wrap;font-size:20px;color:#fff}
+.folio .rv-orbit img{width:100%;max-width:none;border-radius:12px;aspect-ratio:1.66;object-fit:cover;box-shadow:0 14px 36px #0005;margin-bottom:8px}
+.rv-orbit .rv-actions{margin:0}
+.folio .rv-orbit button[aria-pressed=true],.folio .rv-orbit button:hover {background:var(--deck-glow);color:#231a1b}
+@media(max-width:1100px){
+ .rv-library{grid-template-columns:1fr}
+ .rv-index{display:flex;overflow-x:auto;max-height:none;border:0}
+ .folio .rv-index button{flex:0 0 232px;border-right:1px solid var(--line)}
+}
+@media(max-width:860px){.rv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .rv-content,.rv-grid{grid-template-columns:1fr}
+ .rv-stage,.folio .rv-stage button{min-height:190px}
+ .rv-stage .rv-scan{max-height:220px}
+ .rv select{margin:0}
+ .folio .rv dialog{padding-inline:10px}
+ .folio .rv dialog>.rv-duo{gap:10px;overflow-wrap:anywhere}
+ .rv-duo h4{font-size:17px}
+ .rv-duo p{font-size:13px}
+ .rv-chips span{overflow-wrap:anywhere}
+ .rv dialog header button{padding:8px}
+ .rv-related span{max-width:45%}
+ .rv-orbit{min-height:auto;gap:16px;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .rv .rv-alt,.rv-stage .rv-scan{transition:none;transform:none!important}
+}

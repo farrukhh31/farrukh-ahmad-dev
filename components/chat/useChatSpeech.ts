@@ -28,7 +28,10 @@ type RecognitionCtor = new () => Recognition;
 
 function getRecognition(): RecognitionCtor | null {
   if (typeof window === "undefined") return null;
-  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+  const w = window as unknown as {
+    SpeechRecognition?: RecognitionCtor;
+    webkitSpeechRecognition?: RecognitionCtor;
+  };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
@@ -38,6 +41,7 @@ const locale = (lang: Lang) => (lang === "ur" ? "ur-PK" : "en-US");
 export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
   const [supported, setSupported] = useState(false);
   const [listening, setListening] = useState(false);
+  const [error, setError] = useState("");
   const [interim, setInterim] = useState("");
   const rec = useRef<Recognition | null>(null);
   const heard = useRef("");
@@ -51,7 +55,10 @@ export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
     setSupported(getRecognition() !== null); // after mount, so server and client markup match
     return () => {
       try {
-        rec.current?.abort();
+        if (rec.current) {
+          rec.current.onend = null;
+          rec.current.abort();
+        }
       } catch {
         /* already stopped */
       }
@@ -66,7 +73,21 @@ export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
     }
   }, []);
 
+  const cancel = useCallback(() => {
+    const r = rec.current;
+    if (r) {
+      r.onresult = r.onend = r.onerror = null;
+      try {
+        r.abort();
+      } catch {}
+      rec.current = null;
+    }
+    heard.current = "";
+    setListening(false);
+    setInterim("");
+  }, []);
   const toggle = useCallback(() => {
+    setError("");
     if (listening) {
       stop();
       return;
@@ -82,7 +103,8 @@ export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
       heard.current = "";
       r.onresult = (e) => {
         let text = "";
-        for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+        for (let i = 0; i < e.results.length; i++)
+          text += e.results[i][0].transcript;
         heard.current = text.trim();
         setInterim(heard.current);
       };
@@ -94,6 +116,11 @@ export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
         if (text) onFinalRef.current(text);
       };
       r.onerror = () => {
+        setError(
+          lang === "ur"
+            ? "مائیکروفون چیک کریں یا سوال لکھیں۔"
+            : "Voice unavailable. Check microphone access or type your question.",
+        );
         heard.current = "";
         setListening(false);
         setInterim("");
@@ -102,17 +129,19 @@ export function useVoiceInput(lang: Lang, onFinal: (text: string) => void) {
       setListening(true);
       r.start();
     } catch {
+      setError("Voice unavailable. Type your question instead.");
       setListening(false);
     }
   }, [lang, listening, stop]);
 
-  return { supported, listening, interim, toggle, stop };
+  return { supported, listening, interim, toggle, stop, cancel, error };
 }
 
 /** Read an answer aloud. Only one answer speaks at a time. */
 export function useSpeaker(lang: Lang) {
   const [supported, setSupported] = useState(false);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [rate, setRate] = useState(1);
   const own = useRef(false);
 
   useEffect(() => {
@@ -123,14 +152,16 @@ export function useSpeaker(lang: Lang) {
   }, []);
 
   const stop = useCallback(() => {
-    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (typeof window !== "undefined" && "speechSynthesis" in window)
+      window.speechSynthesis.cancel();
     own.current = false;
     setSpeakingId(null);
   }, []);
 
   const speak = useCallback(
     (id: string, text: string) => {
-      if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+      if (typeof window === "undefined" || !("speechSynthesis" in window))
+        return;
       if (speakingId === id) {
         stop();
         return;
@@ -140,8 +171,10 @@ export function useSpeaker(lang: Lang) {
       if (!clean) return;
       const u = new SpeechSynthesisUtterance(clean);
       u.lang = locale(lang);
-      u.rate = lang === "ur" ? 0.95 : 1;
-      const voice = window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(lang));
+      u.rate = (lang === "ur" ? 0.95 : 1) * rate;
+      const voice = window.speechSynthesis
+        .getVoices()
+        .find((v) => v.lang.toLowerCase().startsWith(lang));
       if (voice) u.voice = voice;
       u.onend = () => {
         own.current = false;
@@ -152,8 +185,8 @@ export function useSpeaker(lang: Lang) {
       setSpeakingId(id);
       window.speechSynthesis.speak(u);
     },
-    [lang, speakingId, stop],
+    [lang, speakingId, stop, rate],
   );
 
-  return { supported, speakingId, speak, stop };
+  return { supported, speakingId, speak, stop, rate, setRate };
 }

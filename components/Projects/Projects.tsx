@@ -22,17 +22,29 @@ const HIGHLIGHT_CLASSES = [
 export default function Projectss() {
   const [filter, setFilter] = useState<Filter>("all");
 
+  const [query, setQuery] = useState("");
   const filteredProjects = useMemo(
     () =>
-      filter === "all"
-        ? Projects
-        : Projects.filter((project) => project.category === filter),
-    [filter]
+      Projects.filter((p) => {
+        const words = [p.title, p.description, ...p.technologies]
+          .join(" ")
+          .toLowerCase();
+        return (
+          (filter === "all" || p.category === filter) &&
+          query
+            .trim()
+            .toLowerCase()
+            .split(/\s+/)
+            .every((term) => words.includes(term))
+        );
+      }),
+    [query, filter],
   );
 
   const availableCategories = useMemo(
-    () => categoryOrder.filter((cat) => Projects.some((p) => p.category === cat)),
-    []
+    () =>
+      categoryOrder.filter((cat) => Projects.some((p) => p.category === cat)),
+    [],
   );
 
   // Handles being linked to from elsewhere (e.g. the recruiter snapshot's
@@ -47,6 +59,7 @@ export default function Projectss() {
       const isKnownProject = Projects.some((p) => p.slug === hash);
       if (!isKnownProject) return;
 
+      setQuery("");
       setFilter("all");
 
       // Wait a tick for the "all" filter to render before scrolling.
@@ -79,17 +92,17 @@ export default function Projectss() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.6 }}
       >
-        <p className="uppercase tracking-[0.35em] text-cyan-400">
-          Portfolio
-        </p>
+        <p className="uppercase tracking-[0.35em] text-cyan-400">Portfolio</p>
 
-        <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black">Featured Projects</h2>
+        <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-black">
+          Featured Projects
+        </h2>
 
         <p className="mx-auto mt-6 max-w-3xl text-slate-400">
-          A selection of web applications, games, infrastructure, and AI
-          systems spanning full-stack development, DevOps, and interactive
-          technologies. Projects without a public build link to a recorded
-          walkthrough instead.
+          A selection of web applications, games, infrastructure, and AI systems
+          spanning full-stack development, DevOps, and interactive technologies.
+          Projects without a public build link to a recorded walkthrough
+          instead.
         </p>
       </motion.div>
 
@@ -100,6 +113,17 @@ export default function Projectss() {
         viewport={{ once: true, amount: 0.4 }}
         transition={{ duration: 0.5, delay: 0.1 }}
       >
+        <div className="w-full flex justify-center items-center mb-3 gap-3">
+          <input
+            type="search"
+            aria-label="Search projects by name or technology"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search projects or tools, e.g. Unity"
+            className="border border-current/30 rounded-xl px-4 py-3 w-full max-w-md text-base"
+          />
+          <span role="status">{filteredProjects.length} found</span>
+        </div>
         <FilterPill
           label="All"
           count={Projects.length}
@@ -143,7 +167,16 @@ export default function Projectss() {
 
       {filteredProjects.length === 0 && (
         <p className="mt-10 text-center text-slate-500">
-          No projects in this category yet.
+          No matches.{" "}
+          <button
+            className="underline"
+            onClick={() => {
+              setFilter("all");
+              setQuery("");
+            }}
+          >
+            Clear filters
+          </button>
         </p>
       )}
     </section>

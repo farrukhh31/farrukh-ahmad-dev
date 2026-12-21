@@ -1,5 +1,6 @@
 "use client";
 
+import {weather} from "./conditions";
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useTheme } from "next-themes";
@@ -27,7 +28,7 @@ export default function Atmosphere() {
     if (fog.current) {
       blend(fog.current.color, PAL.fog, d);
       fog.current.near = mixNum(NUM.fogNear, d);
-      fog.current.far = mixNum(NUM.fogFar, d);
+      fog.current.far = mixNum(NUM.fogFar, d)*(1-.39*weather.rain);
     }
     if (hemi.current) {
       blend(hemi.current.color, PAL.hemiSky, d);
@@ -36,7 +37,7 @@ export default function Atmosphere() {
     }
     if (sun.current) {
       blend(sun.current.color, PAL.dirLight, d);
-      sun.current.intensity = mixNum(NUM.dirIntensity, d);
+      sun.current.intensity = mixNum(NUM.dirIntensity, d)*(1-.52*weather.rain);
     }
   });
 

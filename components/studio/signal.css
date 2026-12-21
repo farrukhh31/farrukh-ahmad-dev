@@ -1,0 +1,52 @@
+.folio #studio .rs-studio {
+  background: radial-gradient(ellipse at 99% -18%, #54302b, transparent 46%),
+              radial-gradient(ellipse at 0 98%, #102d40, transparent 54%), #081320;
+  border: 1px solid #52617677;
+  border-radius: 28px;
+  box-shadow: 0 22px 54px #030a131c;
+  padding: clamp(17px,3vw,40px);
+  color:#fcf8ef;
+}
+#studio .rs-studio header { gap:16px; margin-bottom:26px }
+#studio .rs-studio header strong { font-size:15px; letter-spacing:.14em }
+#studio .rs-studio button { border:1px solid #ffffff20; font-size:13px; border-radius:12px }
+#studio .rs-studio button[aria-pressed=true], #studio .signal-play>button {
+  background:linear-gradient(110deg,#ffb174,#ff8254); color:#211207;
+}
+#studio .signal h3 { font-size:clamp(28px,3vw,44px); letter-spacing:-.055em; margin:0 0 6px; color:#fff8ed }
+#studio .signal p { color:#b0c3d4; margin:0; font-size:15px }
+.signal-head,.signal-line,.signal-play,.signal-switch,.signal-line span { display:flex; align-items:center; gap:12px }
+.signal-head,.signal-line { justify-content:space-between }
+.signal-head,.signal-play { flex-wrap:wrap }
+.signal-switch { gap:4px; background:#05101c; padding:4px; border-radius:14px }
+#studio .signal-switch button { min-height:36px; border:0; background:transparent; padding:7px 12px }
+#studio .signal-switch button[aria-pressed=true] { background:#1f394a; color:#a3f6f7 }
+#studio .signal-switch button:hover { color:#ffb17d }
+.signal-display {
+  margin:24px 0; padding:18px 22px; border-radius:18px; border:1px solid #a4daff27;
+  background:radial-gradient(ellipse at 50% 100%,#17435988,transparent 76%),#050e19;
+}
+.signal-display canvas {
+  width:100%; height:clamp(150px,17vw,250px); margin:14px 0 6px; display:block;
+  background-image:linear-gradient(#81a4c116 1px,transparent 1px),linear-gradient(90deg,#81a4c116 1px,transparent 1px);
+  background-size:100% 25%, 10% 100%; border-bottom:1px solid #81a4c155;
+}
+#studio .signal-line span {color:#89edee; font-size:12px; gap:8px}
+.signal-line small {color:#a4b6cb; font-size:12px; white-space:nowrap}
+.signal-line output {font-size:16px; color:#fff2e1}
+.signal-play {gap:18px}
+#studio .signal-play>button {border-radius:50%; width:48px; height:48px; justify-content:center}
+.signal-play .signal-seek {flex:1 1 170px; min-width:0}
+.signal-seek strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap; font-size:13px}
+.signal-seek input {display:block; height:18px; cursor:pointer}
+#studio .signal [role=alert] {color:#ffb797; margin-top:12px}
+@media(max-width:640px){
+  #studio .rs-studio header .rs-row {display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  #studio .rs-studio header button {justify-content:center;font-size:12px;padding:7px 4px}
+  .signal-display {padding:13px;margin:17px 0}
+  .signal-play {gap:12px}
+  .signal-play>.rs-row {width:100%}
+  .signal-play>.rs-row button {flex:1;justify-content:center}
+  .signal-line small {font-size:10px}
+  .signal-line output {font-size:13px}
+}

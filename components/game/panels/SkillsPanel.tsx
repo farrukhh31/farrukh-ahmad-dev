@@ -1,176 +1,309 @@
 "use client";
-
-import { useMemo, useState } from "react";
-import { Check, ChevronDown, Crown, Gem, Sparkles, Star } from "lucide-react";
+import { viewer } from "../stationView";
+import { useEffect, useState, type CSSProperties } from "react";
+import {
+  List,
+  Orbit,
+  Search,
+  Code2,
+  Check,
+  ArrowUpRight,
+  Cloud,
+  BrainCircuit,
+} from "lucide-react";
 import { skills } from "@/components/Skills/skillsData";
-import { CATEGORY_ORDER, categoryColor } from "@/components/Skills/categoryTheme";
-import type { Skill, SkillCategory } from "@/components/Skills/types";
-import { TOTAL_SKILLS } from "@/lib/game/achievements";
+import { iconMap } from "@/components/Skills/iconMap";
+import {
+  categoryColor,
+  CATEGORY_ORDER,
+} from "@/components/Skills/categoryTheme";
+import type { Skill } from "@/components/Skills/types";
+import { travelToZone } from "@/lib/game/travel";
 import { useGame } from "@/lib/game/store";
-import { Card, Chip, Count, Eyebrow, ProgressBar, Ring, SectionTitle, Stat } from "./shared";
+import { Projects } from "@/components/Projects/Projects-s";
+import { useSelection } from "./selection";
 
-const ACCENT = "#34d399";
-
-/** Card rarity, from the skill's proficiency. */
-const TIERS = [
-  { min: 85, name: "Legendary", color: "#fbbf24", Icon: Crown, glow: true },
-  { min: 75, name: "Epic", color: "#a78bfa", Icon: Gem, glow: true },
-  { min: 65, name: "Rare", color: "#38bdf8", Icon: Star, glow: false },
-  { min: 0, name: "Common", color: "#94a3b8", Icon: Sparkles, glow: false },
-] as const;
-const tierOf = (p: number) => TIERS.find((t) => p >= t.min) ?? TIERS[TIERS.length - 1];
-
-function SkillCard({ skill, index, got }: { skill: Skill; index: number; got: boolean }) {
-  const [open, setOpen] = useState(false);
-  const color = categoryColor(skill.category);
-  const tier = tierOf(skill.proficiency);
-  const toggle = () => setOpen((v) => !v);
-
+function Logo({ skill, size = 23 }: { skill: Skill; size?: number }) {
+  const Icon =
+    skill.icon === "aws"
+      ? Cloud
+      : skill.icon === "openai"
+        ? BrainCircuit
+        : (iconMap[skill.icon as keyof typeof iconMap] ?? Code2);
+  return <Icon size={size} aria-hidden />;
+}
+export default function SkillsPanel() {
+  const items = useGame((s) => s.skills),
+    open = travelToZone;
+  const [id, pick] = useState(skills[0].id),
+    [query, search] = useState(""),
+    [missing, filter] = useState(false),
+    [list, toggle] = useState(false);
+  const hits = skills.filter(
+    (s) =>
+      (!missing || !items[s.id]) &&
+      [s.name, s.category, ...s.projects]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  );
+  const chosen = hits.find((s) => s.id === id) ?? hits[0];
+  useEffect(() => {
+    viewer.skill = chosen?.id ?? "";
+    return () => {
+      viewer.skill = "";
+    };
+  }, [chosen]);
+  const group = hits.filter((s) => s.category === chosen?.category);
+  const color = chosen ? categoryColor(chosen.category) : "#74e2ff";
+  const refs = skills.filter((s) => chosen?.related.includes(s.id));
+  const showList = list || !!query.trim();
+  const choose = (s: Skill) => {
+    pick(s.id);
+    search("");
+    filter(false);
+  };
   return (
-    <Card
-      as="li"
-      tilt
-      accent={tier.glow ? tier.color : color}
-      index={Math.min(index, 10)}
-      className={tier.glow ? "rarity-border" : ""}
-    >
-      <div className="card-body p-4">
-        <div
-          role="button"
-          tabIndex={0}
-          aria-expanded={open}
-          aria-label={`${skill.name}, ${tier.name} skill, ${skill.proficiency} percent. ${open ? "Hide" : "Show"} details`}
-          onClick={toggle}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              toggle();
-            }
+    <div className="lab" style={{ "--ink": color } as CSSProperties}>
+      <div className="tools">
+        <label className="lookup">
+          <Search size={16} />
+          <input
+            type="search"
+            placeholder="Find a skill or project"
+            aria-label="Find a skill or project"
+            value={query}
+            onChange={(e) => search(e.target.value)}
+          />
+        </label>
+        <button aria-pressed={missing} onClick={() => filter(!missing)}>
+          {missing ? "✓ " : ""}Uncollected
+        </button>
+        <button
+          onClick={() => {
+            search("");
+            toggle(!showList);
           }}
-          className="cursor-pointer rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
         >
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em]"
-              style={{ background: `${tier.color}1c`, color: tier.color, boxShadow: tier.glow ? `0 0 16px ${tier.color}33` : undefined }}
-            >
-              <tier.Icon size={11} className={tier.glow ? "float-y" : ""} /> {tier.name}
-            </span>
-            {got ? (
-              <span className="node-pop flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${color}22`, color }}>
-                <Check size={11} /> Collected
-              </span>
-            ) : (
-              <span className="flex shrink-0 items-center gap-1 text-[10px] text-slate-500"><Sparkles size={11} /> In grove</span>
-            )}
-          </div>
-
-          <div className="mt-3.5 flex items-center gap-3.5">
-            <Ring value={skill.proficiency} color={color} size={58} stroke={4.5} label={`${skill.name} proficiency`} />
-            <div className="min-w-0 flex-1">
-              <h3 className="truncate text-[16px] font-semibold leading-tight text-white">{skill.name}</h3>
-              <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color }}>{skill.category}</p>
-              <p className="mt-0.5 text-[11px] text-slate-500">{skill.level} · {skill.experience}</p>
-            </div>
-            <ChevronDown size={16} className={`shrink-0 text-slate-500 transition-transform duration-300 ${open ? "rotate-180 text-white" : ""}`} />
-          </div>
-
-          <div className="mt-3.5">
-            <ProgressBar value={skill.proficiency} color={color} label={`${skill.name} proficiency bar`} height={5} index={index % 8} />
-          </div>
+          {showList ? (
+            <>
+              <Orbit size={16} />
+              Orbit
+            </>
+          ) : (
+            <>
+              <List size={16} />
+              List
+            </>
+          )}
+        </button>
+      </div>
+      <div className="tabs">
+        {CATEGORY_ORDER.map((c) => (
+          <button
+            key={c}
+            aria-pressed={chosen?.category === c}
+            onClick={() => {
+              choose(skills.find((s) => s.category === c)!);
+              toggle(false);
+            }}
+          >
+            {c === "Game Development" ? "Game dev" : c}
+          </button>
+        ))}
+      </div>
+      {!chosen ? (
+        <div className="empty">
+          No matches.{" "}
+          <button onClick={() => choose(skills[0])}>Show all skills</button>
         </div>
-
-        <div className="expand" data-open={open}>
-          <div>
-            <p className="mt-3.5 text-xs leading-relaxed text-slate-300">{skill.description}</p>
-            {skill.projects.length > 0 && (
+      ) : (
+        <div className="lab-split">
+          {showList ? (
+            <div className="roster">
+              {hits.map((s) => (
+                <button
+                  key={s.id}
+                  aria-pressed={chosen.id === s.id}
+                  onClick={() => pick(s.id)}
+                >
+                  <Logo skill={s} size={18} />
+                  {s.name}
+                  <small>
+                    {items[s.id] ? "✓ " : ""}
+                    {s.category}
+                  </small>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="observatory">
+              <div className="orbit-field" key={chosen.category}>
+                <svg viewBox="0 0 400 400" aria-hidden="true">
+                  {Array.from({ length: 150 }, (_, i) => (
+                    <circle
+                      key={i}
+                      cx={(i * 137.25) % 400}
+                      cy={(i * i * 15.47) % 400}
+                      r={i % 11 === 0 ? 1.4 : 0.65}
+                      fill="white"
+                      opacity={0.12 + (i % 5) * 0.1}
+                    />
+                  ))}
+                  <g fill="none" stroke="currentColor">
+                    <circle
+                      cx="200"
+                      cy="200"
+                      r="180"
+                      opacity=".16"
+                      strokeDasharray="1 6"
+                      strokeWidth="3"
+                    />
+                    <circle cx="200" cy="200" r="146" opacity=".4" />
+                    <circle
+                      cx="200"
+                      cy="200"
+                      r="105"
+                      opacity=".2"
+                      strokeDasharray="3 6"
+                    />
+                    <ellipse
+                      cx="200"
+                      cy="200"
+                      rx="194"
+                      ry="69"
+                      transform="rotate(-28 200 200)"
+                      opacity=".24"
+                    />
+                    {group.map((s, i) => {
+                      const a = (i * Math.PI * 2) / group.length;
+                      return (
+                        <line
+                          key={s.id}
+                          x1="200"
+                          y1="200"
+                          x2={200 + 146 * Math.sin(a)}
+                          y2={200 - 146 * Math.cos(a)}
+                          opacity={chosen.id === s.id ? 0.95 : 0.18}
+                          strokeDasharray={chosen.id === s.id ? "" : "2 5"}
+                        />
+                      );
+                    })}
+                  </g>
+                </svg>
+                <div className="nucleus" key={chosen.id}>
+                  <Logo skill={chosen} size={47} />
+                </div>
+                {group.map((s, i) => {
+                  const a = (i * Math.PI * 2) / group.length;
+                  return (
+                    <button
+                      className="moon"
+                      key={s.id}
+                      style={{
+                        left: 50 + 36.5 * Math.sin(a) + "%",
+                        top: 50 - 36.5 * Math.cos(a) + "%",
+                      }}
+                      aria-pressed={chosen.id === s.id}
+                      onClick={() => pick(s.id)}
+                    >
+                      <Logo skill={s} />
+                      <span>{s.name}</span>
+                      {items[s.id] && <Check size={13} />}
+                    </button>
+                  );
+                })}
+              </div>
+              <small>
+                {Object.keys(items).length} / {skills.length} orbs collected in
+                the grove
+              </small>
+            </div>
+          )}
+          <div className="inspect" key={chosen.id} aria-live="polite">
+            <div className="kicker">
+              {chosen.category} &nbsp; / &nbsp;{" "}
+              {items[chosen.id] ? "Collected" : "In the grove"}
+            </div>
+            <h3>{chosen.name}</h3>
+            <div className="actions">
+              <button
+                aria-label="Previous skill"
+                onClick={() =>
+                  pick(
+                    group[
+                      (group.indexOf(chosen) + group.length - 1) % group.length
+                    ].id,
+                  )
+                }
+              >
+                ←
+              </button>
+              <span>
+                {group.indexOf(chosen) + 1} / {group.length}
+              </span>
+              <button
+                aria-label="Next skill"
+                onClick={() =>
+                  pick(group[(group.indexOf(chosen) + 1) % group.length].id)
+                }
+              >
+                →
+              </button>
+            </div>
+            <p>{chosen.description}</p>
+            <div className="metrics">
+              <strong>{chosen.level}</strong>
+              <span>{chosen.experience}</span>
+            </div>
+            <div
+              className="ticks"
+              aria-label={"Self rating " + chosen.proficiency + " percent"}
+              role="img"
+            >
+              <i style={{ width: chosen.proficiency + "%" }} />
+            </div>
+            <h4>Used in</h4>
+            {chosen.projects.map((title) => {
+              const p = Projects.find(
+                (p) =>
+                  p.title.toLowerCase().startsWith(title.toLowerCase()) ||
+                  (title === "Portfolio" && p.slug === "developer-portfolio"),
+              );
+              return p ? (
+                <button
+                  key={title}
+                  className="jump-link"
+                  onClick={() => {
+                    useSelection.setState({ project: p.slug });
+                    open("projects");
+                  }}
+                >
+                  {title}
+                  <ArrowUpRight size={15} />
+                </button>
+              ) : (
+                <div className="evidence" key={title}>
+                  {title}
+                </div>
+              );
+            })}
+            {!!refs.length && (
               <>
-                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-500">Used in</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {skill.projects.map((p) => <Chip key={p} color={color}>{p}</Chip>)}
+                <h4>Related skills</h4>
+                <div className="actions">
+                  {refs.map((s) => (
+                    <button key={s.id} onClick={() => choose(s)}>
+                      <Logo skill={s} size={15} />
+                      {s.name}
+                    </button>
+                  ))}
                 </div>
               </>
             )}
           </div>
         </div>
-      </div>
-    </Card>
-  );
-}
-
-export default function SkillsPanel() {
-  const collected = useGame((s) => s.skills);
-  const [filter, setFilter] = useState<SkillCategory | "All">("All");
-  const count = Object.keys(collected).length;
-  const list = skills.filter((s) => filter === "All" || s.category === filter);
-
-  const avg = useMemo(() => Math.round(skills.reduce((a, s) => a + s.proficiency, 0) / Math.max(1, skills.length)), []);
-  const breakdown = useMemo(
-    () => CATEGORY_ORDER.map((c) => ({ c, n: skills.filter((s) => s.category === c).length })).filter((x) => x.n > 0),
-    [],
-  );
-  const tiers = useMemo(() => TIERS.map((t) => ({ ...t, n: skills.filter((s) => tierOf(s.proficiency) === t).length })).filter((t) => t.n > 0), []);
-
-  return (
-    <div>
-      {/* Overview */}
-      <Card accent={ACCENT} lift={false} className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
-          <Ring value={(count / TOTAL_SKILLS) * 100} color={ACCENT} size={92} stroke={7} label="Skill orbs collected">
-            <span className="text-base">{count}/{TOTAL_SKILLS}</span>
-          </Ring>
-          <div className="min-w-[160px] flex-1">
-            <Eyebrow color={ACCENT}>Skill orbs</Eyebrow>
-            <p className="mt-2 text-lg font-semibold text-white">{count === TOTAL_SKILLS ? "Grove complete" : "Collect them all"}</p>
-            <p className="mt-1 text-xs leading-relaxed text-slate-400">Walk into the glowing orbs around the grove to collect them. +10 XP each. Tap a card to flip open its details.</p>
-          </div>
-          <div className="flex gap-8">
-            <Stat value={<Count to={TOTAL_SKILLS} />} label="Skills" color={ACCENT} />
-            <Stat value={<Count to={avg} suffix="%" />} label="Avg level" color={ACCENT} />
-            <Stat value={<Count to={breakdown.length} />} label="Domains" color={ACCENT} />
-          </div>
-        </div>
-
-        {/* rarity row */}
-        <ul className="mt-5 flex flex-wrap gap-2" aria-label="Skills by rarity">
-          {tiers.map((t) => (
-            <li key={t.name} className="flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: `${t.color}18`, color: t.color }}>
-              <t.Icon size={11} /> {t.name} <span className="font-mono opacity-70">{t.n}</span>
-            </li>
-          ))}
-        </ul>
-
-        {/* stacked distribution bar */}
-        <div className="mt-5">
-          <div className="flex h-2 gap-1 overflow-hidden rounded-full" role="img" aria-label="Skills per category">
-            {breakdown.map(({ c, n }, i) => (
-              <div key={c} className="bar-fill rounded-full" style={{ flex: n, background: categoryColor(c), boxShadow: `0 0 10px ${categoryColor(c)}66`, "--i": i } as React.CSSProperties} title={`${c}: ${n}`} />
-            ))}
-          </div>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-400">
-            {breakdown.map(({ c, n }) => (
-              <li key={c} className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full" style={{ background: categoryColor(c) }} />
-                {c} <span className="font-mono text-slate-500">{n}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Card>
-
-      <SectionTitle accent={ACCENT}>Arsenal</SectionTitle>
-      <div className="-mx-1 flex flex-wrap gap-2 px-1" role="group" aria-label="Filter by category">
-        <Chip active={filter === "All"} onClick={() => setFilter("All")}>All</Chip>
-        {CATEGORY_ORDER.map((c) => (
-          <Chip key={c} color={categoryColor(c)} active={filter === c} onClick={() => setFilter(c)}>{c}</Chip>
-        ))}
-      </div>
-
-      <ul className="mt-4 grid items-start gap-3.5 sm:grid-cols-2">
-        {list.map((s, i) => (
-          <SkillCard key={`${filter}-${s.id}`} skill={s} index={i} got={!!collected[s.id]} />
-        ))}
-      </ul>
+      )}
     </div>
   );
 }

@@ -38,9 +38,9 @@ export default function Cursor() {
         fixed
         left-0
         top-0
-        z-9999
-        h-5
-        w-5
+        z-60
+        h-2
+        w-2
         -translate-x-1/2
         -translate-y-1/2
         rounded-full

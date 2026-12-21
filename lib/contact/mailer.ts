@@ -91,7 +91,7 @@ export async function sendContactMail(input: ContactInput, meta: { ip: string; a
   });
 
   if (mode === "file") {
-    const dir = path.resolve(process.env.CONTACT_OUTBOX ?? ".contact-outbox");
+    const dir = path.resolve(/*turbopackIgnore: true*/ process.env.CONTACT_OUTBOX ?? ".contact-outbox");
     await fs.mkdir(dir, { recursive: true });
     const file = path.join(dir, `${at.replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 7)}.eml`);
     await fs.writeFile(file, info.message as Buffer);

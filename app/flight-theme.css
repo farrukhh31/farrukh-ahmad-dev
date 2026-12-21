@@ -1,0 +1,10 @@
+/* Shared by the playable HUD and recruiter portfolio. */
+.redshift, .folio {
+  --deck-plate: linear-gradient(135deg, #1b2638f7, #0d1525f5);
+  --deck-glow: linear-gradient(110deg, #ffb875, #ff7745);
+  --deck-stroke: 1px solid #adc9ef38;
+  --deck-shadow: inset 0 1px #ffffff09, 0 8px 27px #050e232e;
+  --flight-logo: linear-gradient(90deg, #ff6a2c 0 27%, transparent 27% 36%, #ff955c 36% 63%, transparent 63% 72%, #ffce9f 72%);
+  --flight-ice: #94e5ee;
+  --flight-copper: #ff9256;
+}

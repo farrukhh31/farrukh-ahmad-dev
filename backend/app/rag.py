@@ -227,6 +227,11 @@ class RagEngine:
         if ABOUT_RE.match(message):
             return reply(t["about"], True)
 
+        # Location matches alone cannot support a live forecast.
+        if re.search(r"\b(weather|forecast|temperature)\b", message, re.I) and not re.search(
+            r"\b(game|playable|portfolio|redshift|simulation|project)\b", message, re.I
+        ):
+            return reply(t["scope"], False)
         if INJECTION_RE.search(message):
             return reply(t["scope"], False)
 

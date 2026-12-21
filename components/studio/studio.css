@@ -1,0 +1,122 @@
+.rs-studio {
+  background:
+    radial-gradient(ellipse at 95% -40%, #632f29, transparent 58%), #14141d;
+  color: #eeeef8;
+  padding: clamp(14px, 3vw, 36px);
+  border: 1px solid #ffffff32;
+  border-radius: 22px;
+  font:
+    14px/1.6 var(--font-geist-mono),
+    monospace;
+  overflow-wrap: anywhere;
+  box-shadow: 0 22px 60px #0002;
+}
+.rs-studio header,
+.rs-row,
+.rs-studio form,
+.rs-studio a,
+.rs-studio button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rs-studio header,
+.rs-row {
+  flex-wrap: wrap;
+}
+.rs-studio header,
+.rs-repo {
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff21;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+}
+.rs-studio header strong {
+  letter-spacing: 0.15em;
+}
+.rs-studio :is(span, b),
+.rs-log div:nth-child(even) {
+  color: #ffa176;
+}
+.rs-studio button,
+.rs-studio a {
+  border-radius: 12px;
+  padding: 9px 13px;
+  min-height: 44px;
+  background: #ffffff0d;
+  color: inherit;
+  cursor: pointer;
+}
+.rs-studio svg:not([role]) {
+  width: 16px;
+  height: 16px;
+}
+.rs-studio button[aria-pressed="true"],
+.rs-studio button:hover,
+.rs-studio a:hover {
+  color: #190e0b;
+  background: #ff9163;
+}
+.rs-studio a:hover span {
+  color: inherit;
+}
+.rs-studio h3 {
+  font:
+    650 25px/1.3 var(--font-geist-sans),
+    sans-serif;
+  margin: 12px 0;
+}
+.rs-studio p {
+  font: 14px/1.5 system-ui;
+  color: #c7c5d1;
+  margin-bottom: 14px;
+}
+.rs-log {
+  height: 145px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overscroll-behavior: contain;
+}
+.rs-studio form {
+  background: #0c0c14;
+  padding: 8px 10px;
+  border-radius: 14px;
+  margin: 14px 0;
+}
+.rs-studio input {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  accent-color: #ff925c;
+}
+.rs-studio b {
+  white-space: nowrap;
+}
+.rs-studio :focus-visible,
+.brief :focus-visible,
+.photo-tools :focus-visible {
+  outline: 3px solid #ffab77;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .rs-studio {
+    font-size: 12px;
+  }
+  .rs-studio button {
+    padding: 8px;
+    gap: 4px;
+  }
+  .rs-row {
+    gap: 5px;
+  }
+  .rs-studio header svg:not([role]) {
+    display: none;
+  }
+  .rs-studio b {
+    font-size: 0;
+  }
+  .rs-studio b:after {
+    content: "$";
+    font-size: 15px;
+  }
+}

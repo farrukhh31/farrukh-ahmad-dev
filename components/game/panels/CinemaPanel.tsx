@@ -1,110 +1,121 @@
 "use client";
-
-import { useEffect, useRef, useState } from "react";
-import { Film, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { duckMusic } from "@/lib/game/music";
-import { Card, Eyebrow } from "./shared";
-
-/** Promo video slot. */
-export const PROMO_SRC = "/videos/promo.mp4";
-const BLUE = "#60a5fa";
-
+import { Projects } from "@/components/Projects/Projects-s";
+import { useSelection } from "./selection";
+import { travelToZone } from "@/lib/game/travel";
+export const PROMO_SRC = "/videos/promo.mp4?v=signal2";
+const reels = [
+  {
+    title: "REDSHIFT Showreel",
+    video: PROMO_SRC,
+    image: "/videos/promo-poster.jpg?v=wide1",
+    slug: "",
+  },
+  ...Projects.filter((p) => p.video),
+];
 export default function CinemaPanel() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [failed, setFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-
-  // Opening the cinema starts the film from the beginning, with sound.
-  // Opening a panel is a user action, so browsers normally allow sound; if not, fall back to muted.
-  useEffect(() => {
-    const el = video.current;
-    if (!el) return;
-    el.currentTime = 0;
-    el.muted = false;
-    el.play().catch(() => {
-      el.muted = true;
-      setMuted(true);
-      el.play().catch(() => {});
-    });
-    return () => el.pause();
-  }, []);
-
-  // keep the background music out of the way while the film plays
-  useEffect(() => {
-    if (playing) duckMusic(true, muted ? 0.35 : 0.06);
-  }, [playing, muted]);
-
-  const toggle = () => {
-    const el = video.current;
-    if (!el) return;
-    if (el.paused) void el.play();
-    else el.pause();
-  };
-  const toggleSound = () => {
-    const el = video.current;
-    if (!el) return;
-    el.muted = !el.muted;
-    setMuted(el.muted);
-  };
-
+  const [auto, queue] = useState(false);
+  const [index, pick] = useState(0),
+    v = useRef<HTMLVideoElement>(null),
+    [rate, set] = useState(1);
+  const reel = reels[index];
+  useEffect(() => () => duckMusic(false), []);
   return (
-    <div>
-      <Eyebrow color={BLUE}>Now showing</Eyebrow>
-      <h3 className="mt-2 text-xl font-semibold text-white">The 46-second introduction</h3>
-      <p className="mt-1 text-sm text-slate-400">An animated promo made in After Effects.</p>
-
-      <Card accent={BLUE} lift={false} className="mt-5 p-2 sm:p-2.5">
-        <div className="mb-2 flex items-center gap-1.5 px-2 pt-1">
-          <span className="h-2 w-2 rounded-full bg-rose-400/80" />
-          <span className="h-2 w-2 rounded-full bg-amber-300/80" />
-          <span className="h-2 w-2 rounded-full bg-emerald-400/80" />
-          <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">promo.mp4</span>
-          {!failed && (
-            <span className="ml-auto flex items-center gap-1.5">
-              <button
-                type="button"
-                onClick={toggle}
-                aria-label={playing ? "Pause video" : "Play video"}
-                className="grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cyan-300"
-              >
-                {playing ? <Pause size={13} /> : <Play size={13} />}
-              </button>
-              <button
-                type="button"
-                onClick={toggleSound}
-                aria-label={muted ? "Turn video sound on" : "Turn video sound off"}
-                className="grid h-7 w-7 place-items-center rounded-full border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-cyan-300"
-              >
-                {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-              </button>
-            </span>
-          )}
+    <div className="spread cinema">
+      <div>
+        <div className="kicker">
+          Now showing / {index + 1} of {reels.length}
         </div>
-        {failed ? (
-          <div className="grid aspect-video place-items-center rounded-xl border border-dashed border-blue-400/30 bg-blue-400/[0.04] p-6 text-center">
-            <div>
-              <Film className="mx-auto text-blue-300" size={28} />
-              <p className="mt-3 text-sm font-medium text-white">Promo video not found</p>
-              <p className="mt-1 text-xs text-slate-400">Expected at {PROMO_SRC}.</p>
-            </div>
+        <video
+          key={index}
+          ref={v}
+          src={reel.video}
+          poster={reel.image}
+          controls
+          playsInline
+          preload="metadata"
+          onLoadedMetadata={(e) => (e.currentTarget.playbackRate = rate)}
+          onPlay={() => duckMusic(true, 0.08)}
+          onPause={() => duckMusic(false)}
+          onEnded={() => {
+            duckMusic(true);
+            if (auto && index + 1 < reels.length) pick(index + 1);
+          }}
+          autoPlay={auto && index > 0}
+        />
+        <div className="actions">
+          <button
+            onClick={() => {
+              if (v.current) v.current.currentTime = 0;
+            }}
+          >
+            Restart
+          </button>
+          {[0.75, 1, 1.25, 1.5].map((r) => (
+            <button
+              key={r}
+              aria-pressed={rate === r}
+              onClick={() => {
+                set(r);
+                if (v.current) v.current.playbackRate = r;
+              }}
+            >
+              {r}×
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <div className="actions">
+          <button aria-pressed={auto} onClick={() => queue(!auto)}>
+            Play next automatically · {auto ? "On" : "Off"}
+          </button>
+          <button
+            onClick={() => {
+              if (v.current)
+                v.current.currentTime = Math.max(0, v.current.currentTime - 10);
+            }}
+          >
+            −10 s
+          </button>
+          <button
+            onClick={() => {
+              if (v.current) v.current.currentTime += 10;
+            }}
+          >
+            +10 s
+          </button>
+        </div>
+        <h4>Screening queue</h4>
+        {reels.map((r, i) => (
+          <button
+            key={r.slug}
+            className="line"
+            aria-pressed={index === i}
+            onClick={() => {
+              if (i !== index) {
+                duckMusic(false);
+                pick(i);
+              }
+            }}
+          >
+            0{i + 1} &nbsp; {r.title.split(" - ")[0]}
+          </button>
+        ))}
+        {reel.slug && (
+          <div className="actions">
+            <button
+              onClick={() => {
+                useSelection.setState({ project: reel.slug });
+                travelToZone("projects");
+              }}
+            >
+              Open project ↗
+            </button>
           </div>
-        ) : (
-          <video
-            ref={video}
-            src={PROMO_SRC}
-            poster="/videos/promo-poster.jpg"
-            controls
-            playsInline
-            preload="auto"
-            onPlay={() => setPlaying(true)}
-            onPause={() => setPlaying(false)}
-            onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
-            onError={() => setFailed(true)}
-            className="aspect-video w-full rounded-xl bg-black"
-          />
         )}
-      </Card>
+      </div>
     </div>
   );
 }

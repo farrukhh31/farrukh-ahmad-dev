@@ -1,11 +1,3 @@
-/**
- * Single source of truth for the playable world layout.
- * The world is an archipelago: the Plaza platform sits at the centre and the other
- * eight zones each get their own platform, spaced evenly on a ring around it in the
- * order a visitor would naturally read a portfolio. Platform sizes and the bridges
- * between them live in layout.ts.
- */
-
 export type ZoneId =
   | "plaza"
   | "about"
@@ -35,10 +27,10 @@ export interface Zone {
   blockRadius: number;
 }
 
-export const ISLAND_RADIUS = 45;
-export const RING_RADIUS = 36;
+export const ISLAND_RADIUS = 228;
+export const RING_RADIUS = 108;
 const RING_SLOTS = 10;
-export const SPAWN: [number, number] = [0, 9];
+export const SPAWN: [number, number] = [3.7, 9];
 
 const ring = (index: number): [number, number, number] => {
   const a = (index * Math.PI * 2) / RING_SLOTS;
@@ -48,11 +40,11 @@ const ring = (index: number): [number, number, number] => {
 export const ZONES: Zone[] = [
   {
     id: "plaza",
-    name: "Spawn Plaza",
+    name: "Launch Pad",
     tagline: "Welcome, player one",
     section: "Home",
     description:
-      "Name, introduction and profile. Every run starts here — walk out along any glowing path to explore the rest of the hub.",
+      "Name, introduction and profile. Every run starts here — glide out along a lit runway to explore the rest of the hub.",
     color: "#22d3ee",
     position: [0, 0, 0],
     triggerRadius: 7,
@@ -136,7 +128,7 @@ export const ZONES: Zone[] = [
     tagline: "Now showing",
     section: "Promo Video",
     description:
-      "The short animated introduction made in After Effects, on the big screen.",
+      "Watch the REDSHIFT showreel and gameplay clips on the big screen.",
     color: "#60a5fa",
     position: ring(6),
     triggerRadius: 8,
@@ -156,7 +148,7 @@ export const ZONES: Zone[] = [
   },
   {
     id: "hire",
-    name: "Hire Harbour",
+    name: "Hiring Dock",
     tagline: "Let's build something",
     section: "Work with me",
     description:

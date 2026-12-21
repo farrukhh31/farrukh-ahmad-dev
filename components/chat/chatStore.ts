@@ -1,5 +1,8 @@
 "use client";
 
+import {useGame} from "@/lib/game/store";
+import {command,projectAnswer,shortlist,orientation} from "@/components/Companion/guide";
+import {useCompanion} from "@/components/Companion/state";
 import { create } from "zustand";
 import { track } from "@/lib/analytics/client";
 import { COPY, type Lang } from "./chatCopy";
@@ -10,6 +13,7 @@ export interface SourceCitation {
   doc: string;
   zone: string;
   snippet: string;
+  project?:string;
   score: number;
 }
 
@@ -103,6 +107,53 @@ export const useChatStore = create<ChatState>()((set, get) => ({
     set({ msgs: [...msgs, { id: uid("u"), role: "user", content: text, timestamp: Date.now() }], busy: true, cleared: null });
     track("oracle", lang); // language only, never the question
 
+    if(typeof window!=="undefined"){
+      const destination=command(text);
+      if(destination){
+        const event=new CustomEvent("orbit-navigate",{detail:destination,cancelable:true});
+        if(!window.dispatchEvent(event)){
+          const response:ChatMessage={id:uid("a"),role:"assistant",content:lang==="ur"?"راستہ منتخب ہو گیا۔":"Route selected · "+(destination.slug??destination.zone).replaceAll("-"," "),timestamp:Date.now()};
+          set(s=>({msgs:[...s.msgs,response],busy:false,revealId:null}));
+          return;
+        }
+      }
+    }
+    if(typeof window!=="undefined"&&location.pathname==="/play"&&lang==="en"){
+      const {activeZone,opened}=useGame.getState();
+      const tip=orientation(text,activeZone,opened);
+      if(tip){
+        const reply:ChatMessage={
+          id:uid("a"),role:"assistant",content:tip.content,timestamp:Date.now(),grounded:true,mode:"companion",
+          sources:[{title:"Fly to "+tip.name,zone:tip.next,doc:tip.next,snippet:tip.name,score:1}],
+          followUps:["Take me to "+tip.name,"Recommend Unity projects"]
+        };
+        set(s=>({msgs:[...s.msgs,reply],busy:false,revealId:reply.id}));
+        return;
+      }
+    }
+    const recommended=lang==="en"?shortlist(text):[];
+    if(recommended.length){
+      const reply:ChatMessage={
+        id:uid("a"),role:"assistant",grounded:true,mode:"companion",
+        content:recommended.map(p=>"**"+p.title.split(" - ")[0]+"**\n"+p.description+"\n"+p.technologies.join(" · ")).join("\n\n"),
+        sources:recommended.map(p=>({zone:"projects",doc:"projects",title:"Open "+p.title.split(" - ")[0],project:p.slug,snippet:p.description,score:1})),
+        followUps:recommended.map(p=>"Explain "+p.title.split(" - ")[0]),timestamp:Date.now()
+      };
+      set(s=>({msgs:[...s.msgs,reply],busy:false,revealId:reply.id}));
+      return;
+    }
+    const current=useCompanion.getState().project;
+    const project=lang==="en"&&!command(text)?projectAnswer(text,current,asked.slice(0,-1)):undefined;
+    if(project){
+      const reply:ChatMessage={
+        id:uid("a"),role:"assistant",content:project.content,grounded:true,mode:"companion",
+        sources:[{zone:"projects",doc:"projects",project:project.slug,title:"Open "+project.title,snippet:project.title,score:1}],
+        followUps:["How was "+project.title+" built?", "What tools does "+project.title+" use?", "Open "+project.title].filter(q=>!asked.includes(q)),
+        timestamp:Date.now()
+      };
+      set(s=>({msgs:[...s.msgs,reply],busy:false,revealId:reply.id}));
+      return;
+    }
     const ctrl = new AbortController();
     controller = ctrl;
     try {

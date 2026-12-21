@@ -1796,3 +1796,105 @@ html.a11y-reduce-motion .pm-rise, html.a11y-reduce-motion .pm-beacon { animation
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
   mix-blend-mode: overlay;
 }
+/* Developer Atlas — warm mineral tones, dimensional launch and assistant */
+.launch-depth { perspective: 1100px; }
+.launch-depth > .aura-card { transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform .22s ease-out; box-shadow: 0 28px 80px #0009; }
+.launch-depth .hud-scan { background: radial-gradient(ellipse at 15% 0%,#30443e 0%,transparent 48%),linear-gradient(145deg,#172321,#101718 65%,#24251e); }
+.launch-avatar { width: 140px; height: 158px; position: relative; border: 1px solid #b7d9c14d; border-radius: 24px; background: radial-gradient(ellipse at 50% 65%,#54786b66,transparent 70%),#111b1b; overflow:hidden; }
+.launch-avatar span { position:absolute; bottom:5px; left:0; right:0; text-align:center; font-size:8px; letter-spacing:.15em; color:#d2e4d9; pointer-events:none; }
+.chat-root { --chat-accent:#75bda7; --chat-cyan:#f1d49c; --chat-text:#eef3ed; --chat-mute:#aabcb5; }
+.chat-drawer { background:radial-gradient(ellipse at 0 0,#29483f 0%,transparent 55%),linear-gradient(155deg,#182522,#101817); border-color:#a4c5b54d; box-shadow:0 24px 80px #0009; }
+.chat-drawer::before,.chat-drawer::after { animation:none; opacity:.25; }
+.chat-head { border-bottom:1px solid #a4c5b52b; }
+.chat-title { letter-spacing:-.02em; }
+.chat-field { background:#0b1513; border-color:#a4c5b54d; }
+.chat-send { background:#9bd6bf; color:#10231b; }
+.atlas-chat-actions { display:flex; gap:6px; padding:0 14px 10px; flex-wrap:wrap; }
+.atlas-chat-actions button,.atlas-chat-actions a { border:1px solid #a4c5b54d; border-radius:9px; padding:7px 9px; color:#e2eee7; font-size:11px; background:#ffffff08; }
+.atlas-chat-actions button:hover,.atlas-chat-actions a:hover { background:#ffffff16; }
+.atlas-chat-actions button:disabled { opacity:.5; }
+@media(max-width:639px){.launch-avatar{width:105px;height:110px}.launch-depth > .aura-card{transform:none}}
+@media(prefers-reduced-motion:reduce){.launch-depth > .aura-card{transform:none;transition:none}}
+
+/* Atlas guide */
+.chat-root,.chat-shell{--chat-accent:#65d6be;--chat-cyan:#ffbc7b;--chat-mute:#bdd1ca;--chat-line:#d0fff321}
+.chat-drawer{background:#0e2529;box-shadow:0 26px 80px #03171c73;border-color:#55817a}
+.chat-drawer:before,.chat-drawer:after,.chat-orb .chat-orb__glyph,.chat-welcome__hero .chat-orb{display:none}
+.chat-head{padding:16px 18px;background:repeating-radial-gradient(ellipse at 100% 140%,transparent 0 15px,#a9ebda13 16px 17px,transparent 18px 24px),#184943}
+.chat-title{font-size:16px}
+.chat-orb .chat-orb__body{inset:3%;background:#ffd197 url(/explorer.webp) center 3%/118% auto no-repeat}
+.chat-orb:before{background:#ffedc9}
+.chat-launcher{filter:drop-shadow(0 5px 14px #041c2670)}
+.chat-welcome .chat-welcome__hero{align-items:flex-start;text-align:start;gap:4px;padding:6px 2px}
+.chat-welcome__hero h3{font-size:22px;letter-spacing:-.045em}
+.chat-welcome__hero p{max-width:44ch}
+.chat-starters{border:0;background:none;gap:7px;border-radius:0}
+.chat-starters .chat-starter{border:1px solid #bceada20;border-radius:14px;background:#19363a;color:#f8f5e9;font-size:13px}
+.chat-starters .chat-starter:hover{background:#26544e}
+.chat-starters .chat-starter svg{color:#ffbc7b}
+.chat-msg[data-role="user"] .chat-bubble{background:#23645d}
+.chat-field{background:#081c20;border-color:#44716c}
+.chat-send{background:#ffb579}
+.chat-input::placeholder{color:#adc2bf}
+.atlas-chat-actions :is(a,button){border-radius:20px;font-weight:550;font-size:12px;padding:6px 12px}
+.chat-shell:not([data-game]) .chat-launcher-wrap {z-index:101}
+@media(max-width:1023px){.chat-shell:not([data-game]) .chat-launcher-wrap{bottom:calc(6rem + env(safe-area-inset-bottom));right:12px}}
+
+/* Redshift assistant */
+.chat-shell,.chat-root{--chat-accent:#ff9964;--chat-cyan:#78e8f3;--chat-mute:#acbed2;--chat-line:#b2d7ff24}
+.chat-root.chat-drawer{background:radial-gradient(ellipse at 95% 4%,#1b4054,transparent 40%),#0a1423;border:1px solid #395169;box-shadow:0 20px 90px #020917aa}
+.chat-root .chat-head{background:repeating-radial-gradient(ellipse at 108% 130%,transparent 0 14px,#81dfed17 15px 16px,transparent 17px 26px),linear-gradient(105deg,#14243b,#183951)}
+.chat-orb .chat-orb__body{background:#091526 url(/icon.svg) center/90% no-repeat}
+.chat-orb:before{background:#7dedf9}
+.chat-welcome .chat-welcome__hero{padding:15px;border:1px solid var(--chat-line);border-radius:18px;background:linear-gradient(125deg,#20385390,#12213b66)}
+.chat-welcome .chat-welcome__hero h3{font-size:22px;margin-top:6px}
+.chat-welcome .chat-welcome__hero small{font:600 10px/1.4 monospace;letter-spacing:.15em;color:#85eff5}
+.chat-root .chat-routes{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chat-root .chat-routes button{display:flex;gap:7px;align-items:center;padding:7px 11px;color:#ffcb99;border:1px solid #ffb77752;background:#ff995411;border-radius:12px;font-size:12px}
+.chat-root .chat-routes button:hover{background:#ff904933}
+.chat-root .chat-starters .chat-starter{border-color:#82acdc33;background:#14253a;color:#eff6ff}
+.chat-root .chat-starters .chat-starter:hover{background:#203a52}
+.chat-root .chat-msg[data-role=user] .chat-bubble{background:#234565}
+.chat-root .chat-field{background:#081422;border-color:#3e516b}
+.chat-root .chat-send{background:linear-gradient(130deg,#ffc992,#ff8355);color:#11192a}
+
+/* Project-specific arcade entrances */
+.rd-show-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.folio .sf-info .rd-show-actions a{margin:0;background:transparent;color:#e4f4ff;border:1px solid #adc9ef40}
+.folio button.rd-launch,.rs-console .actions button.rd-launch,.folio .rv-actions button.rd-launch,.folio .sf-info button.rd-launch{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ padding:11px 14px;background:linear-gradient(110deg,#ffbb80,#ff7947);
+ color:#231a1b;border:1px solid #ffb480;border-radius:11px;font-size:13px;font-weight:680;cursor:pointer
+}
+.folio button.rd-launch:hover,.rs-console .actions button.rd-launch:hover{filter:brightness(1.09);box-shadow:0 5px 20px #ff894a30}
+
+/* Orbit, the Redshift companion */
+.orbit-badge{
+ display:grid;place-items:center;align-content:center;gap:2px;width:58px;height:58px;
+ border:1px solid #ffa766;border-radius:20px 20px 20px 7px;
+ background:radial-gradient(ellipse at 50% 10%,#344961,#0b192d 78%);color:#84efff;
+ box-shadow:0 8px 28px #06122270,inset 0 0 14px #69eeff16;
+}
+.orbit-badge b{font:700 9px var(--font-geist-mono),monospace;letter-spacing:.15em;color:#ffb97d}
+.orbit-toolbox{display:grid;gap:6px;padding:0 14px 10px;border-bottom:1px solid #b1cbed26}
+.orbit-route,.orbit-prompt{display:flex;align-items:center;gap:6px;overflow:auto;scrollbar-width:thin}
+.orbit-toolbox button{display:inline-flex;align-items:center;justify-content:center;gap:4px;
+ border:1px solid #93dceb33;background:#14283e;color:#ddf7ff;border-radius:9px;
+ padding:7px 9px;font-size:12px;font-weight:550;white-space:nowrap;flex:none}
+.orbit-toolbox svg{height:15px;width:15px;color:#80e6f1;flex:none}
+.orbit-route button:nth-child(2){flex-grow:1;background:linear-gradient(110deg,#ffca90,#ff8551);color:#201514}
+.orbit-route button:nth-child(2) svg{color:inherit}
+.orbit-toolbox button:is(:focus-visible,:hover){border-color:#ffad73;filter:brightness(1.12)}
+.orbit-toolbox button[aria-pressed=false]{color:#a7b6cb}
+.orbit-error{color:#ffcb9a;font-size:12px;display:block;padding:5px}
+.chat-root .atlas-chat-actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.chat-root .atlas-chat-actions :is(a,button){white-space:nowrap}
+@media(max-height:620px){
+ .chat-root .atlas-chat-actions,.chat-root .orbit-prompt{display:none}
+ .chat-root .chat-head,.chat-root .chat-bar{padding-block:5px}
+ .orbit-toolbox{padding-bottom:4px}
+}
+@media(max-height:420px){
+ .chat-root .chat-sub,.chat-root .orbit-toolbox{display:none}
+ .chat-root .chat-composer {padding-block:4px}
+}

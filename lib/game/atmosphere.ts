@@ -11,11 +11,11 @@ const c = (hex: string) => new THREE.Color(hex);
 
 export const PAL = {
   bg: [c("#030712"), c("#bcd6dc")],
-  fog: [c("#030712"), c("#c5dde2")],
-  skyTop: [c("#02040c"), c("#6aa5d4")],
-  skyBottom: [c("#0b1230"), c("#e4f1f3")],
-  hemiSky: [c("#6d8bff"), c("#eef8ff")],
-  hemiGround: [c("#0a0f24"), c("#8fb0ba")],
+  fog: [c("#030712"), c("#ffb689")],
+  skyTop: [c("#02040c"), c("#453460")],
+  skyBottom: [c("#0b1230"), c("#ffc091")],
+  hemiSky: [c("#6d8bff"), c("#fff1ec")],
+  hemiGround: [c("#0a0f24"), c("#c3857f")],
   sun: [c("#c9dcff"), c("#fff4d6")],
   dirLight: [c("#a5b4fc"), c("#fff1d9")],
   groundBase: [c("#050b18"), c("#7ea6b0")],
@@ -27,10 +27,10 @@ export const PAL = {
 } as const;
 
 export const NUM = {
-  hemiIntensity: [0.9, 1.3],
-  dirIntensity: [0.8, 2.0],
-  fogNear: [45, 80],
-  fogFar: [130, 210],
+  hemiIntensity: [1.38, 1.85],
+  dirIntensity: [1.4, 2.3],
+  fogNear: [105, 95],
+  fogFar: [345, 325],
   aurora: [1, 0],
   stars: [1, 0],
 } as const;

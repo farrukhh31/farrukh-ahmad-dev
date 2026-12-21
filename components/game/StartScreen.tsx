@@ -1,19 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { useProgress } from "@react-three/drei";
 import { initAudio, setMuted, sfx } from "@/lib/game/audio";
 import { useGame } from "@/lib/game/store";
 import styles from "./startScreen.module.css";
 
-const TITLE = "DEV HUB";
-const MIN_SHOW_MS = 1800; // let the intro animation play even when assets load instantly
+const TITLE = "REDSHIFT";
+const MIN_SHOW_MS = 600; // let the intro animation play even when assets load instantly
 const OPEN_MS = 1300; // length of the door-opening reveal
 const TIPS = [
-  "Move with WASD or the arrow keys. On a phone, use the joystick.",
-  "Walk up to a building and press E or Enter to open it.",
-  "Collect skill orbs and visit every zone to earn XP.",
-  "Press H at any time to see the controls again.",
+  "Click Orbit, your flying companion, and say or type “Open Mask Jam”.",
+  "WASD to glide, Shift to boost, X to brake. Drag to look around.",
+  "Glide up to a building and press E or Enter to open it.",
+  "Open Missions to try the rocket circuit.",
+  "Hold Space for vertical thrust. G changes gravity.",
 ];
 
 type Phase = "loading" | "ready" | "opening" | "done";
@@ -60,9 +67,12 @@ export default function StartScreen({ onStart }: { onStart?: () => void }) {
     return () => clearInterval(id);
   }, []);
 
-  useEffect(() => () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    },
+    [],
+  );
 
   const start = useCallback(() => {
     if (phase !== "ready" || startedRef.current) return;
@@ -94,7 +104,12 @@ export default function StartScreen({ onStart }: { onStart?: () => void }) {
   const pct = Math.min(100, Math.round(progress));
 
   return (
-    <div className={styles.root} data-phase={phase} role="dialog" aria-label="Start the game">
+    <div
+      className={styles.root}
+      data-phase={phase}
+      role="dialog"
+      aria-label="Start the game"
+    >
       <div className={`${styles.half} ${styles.left}`} />
       <div className={`${styles.half} ${styles.right}`} />
       <div className={styles.seam} />
@@ -107,9 +122,14 @@ export default function StartScreen({ onStart }: { onStart?: () => void }) {
         <div className={styles.center}>
           <div className={styles.ring} />
           <p className={styles.kicker}>Farrukh&apos;s playable portfolio</p>
-          <h1 className={styles.title} aria-label="Dev Hub">
+          <h1 className={styles.title} aria-label="Redshift">
             {[...TITLE].map((ch, i) => (
-              <span key={i} aria-hidden className={styles.letter} style={{ "--i": i } as CSSProperties}>
+              <span
+                key={i}
+                aria-hidden
+                className={styles.letter}
+                style={{ "--i": i } as CSSProperties}
+              >
                 {ch === " " ? "\u00A0" : ch}
               </span>
             ))}
@@ -117,16 +137,28 @@ export default function StartScreen({ onStart }: { onStart?: () => void }) {
 
           <div className={styles.slot}>
             {phase === "loading" ? (
-              <div className={styles.bar} role="status" aria-label="Loading world">
+              <div
+                className={styles.bar}
+                role="status"
+                aria-label="Loading world"
+              >
                 <div className={styles.track}>
-                  <div className={styles.fill} style={{ width: `${Math.max(pct, 10)}%` }} />
+                  <div
+                    className={styles.fill}
+                    style={{ width: `${Math.max(pct, 10)}%` }}
+                  />
                 </div>
                 <p className={styles.pct}>LOADING WORLD {pct}%</p>
               </div>
             ) : (
               <div>
-                <button ref={button} type="button" className={styles.start} onClick={start}>
-                  Press Start
+                <button
+                  ref={button}
+                  type="button"
+                  className={styles.start}
+                  onClick={start}
+                >
+                  Press Start  →
                 </button>
                 <p className={styles.hint}>Enter · Space · or tap</p>
               </div>

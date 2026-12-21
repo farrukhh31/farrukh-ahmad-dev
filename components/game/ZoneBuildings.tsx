@@ -9,6 +9,7 @@ import { playerState } from "@/lib/game/input";
 import { useGame } from "@/lib/game/store";
 import { ZONE_BY_ID } from "@/lib/game/zones";
 import { Text } from "@react-three/drei";
+import { useSelection } from "./panels/selection";
 import { Projects } from "@/components/Projects/Projects-s";
 import { story } from "@/components/About/StoryData";
 import { experience } from "@/components/Experience/ExperiencedData";
@@ -38,10 +39,23 @@ function Body(props: { color?: string }) {
     last.current = d;
     m.color.copy(cols.night).lerp(cols.day, d);
   });
-  return <meshStandardMaterial ref={mat} color={night} metalness={BODY.metalness} roughness={BODY.roughness} />;
+  return (
+    <meshStandardMaterial
+      ref={mat}
+      color={night}
+      metalness={BODY.metalness}
+      roughness={BODY.roughness}
+    />
+  );
 }
 
-function Neon({ color, intensity = 2.5 }: { color: string; intensity?: number }) {
+function Neon({
+  color,
+  intensity = 2.5,
+}: {
+  color: string;
+  intensity?: number;
+}) {
   const c = useMemo(() => glowColor(color, intensity), [color, intensity]);
   return <meshBasicMaterial color={c} toneMapped={false} />;
 }
@@ -95,7 +109,8 @@ function OriginTower({ color }: { color: string }) {
     const t = state.clock.elapsedTime;
     const calm = motion.reduced;
     const want = useGame.getState().activeZone === "about" ? 1 : 0;
-    near.current += (want - near.current) * (1 - Math.exp(-dt * (calm ? 12 : 3)));
+    near.current +=
+      (want - near.current) * (1 - Math.exp(-dt * (calm ? 12 : 3)));
     const n = near.current;
     const night = 1 - atmosphere.day;
 
@@ -111,7 +126,9 @@ function OriginTower({ color }: { color: string }) {
       if (shards.current) shards.current.rotation.y += dt * (0.35 + n * 0.9);
     }
     if (beamMat.current) {
-      beamMat.current.opacity = (0.1 + (calm ? 0 : Math.sin(t * 1.4) * 0.03)) * (0.5 + 0.5 * night) + n * 0.16;
+      beamMat.current.opacity =
+        (0.1 + (calm ? 0 : Math.sin(t * 1.4) * 0.03)) * (0.5 + 0.5 * night) +
+        n * 0.16;
     }
     // a soft ring that radiates out across the plinth, faster once the player is close
     if (pulse.current && pulseMat.current) {
@@ -139,7 +156,14 @@ function OriginTower({ color }: { color: string }) {
       </mesh>
       <mesh ref={pulse} position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[3.3, 3.5, 64]} />
-        <meshBasicMaterial ref={pulseMat} color={glass} transparent opacity={0.3} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial
+          ref={pulseMat}
+          color={glass}
+          transparent
+          opacity={0.3}
+          depthWrite={false}
+          toneMapped={false}
+        />
       </mesh>
 
       <group position={[0, 0.66, 0]}>
@@ -152,14 +176,21 @@ function OriginTower({ color }: { color: string }) {
         {[0, 1, 2, 3].map((k) => {
           const a = (k * Math.PI) / 2;
           return (
-            <mesh key={k} position={[Math.sin(a) * 2.35, 1.5, Math.cos(a) * 2.35]} rotation={[0, a, 0]}>
+            <mesh
+              key={k}
+              position={[Math.sin(a) * 2.35, 1.5, Math.cos(a) * 2.35]}
+              rotation={[0, a, 0]}
+            >
               <boxGeometry args={[0.4, 3, 1.1]} />
               <Body />
             </mesh>
           );
         })}
         {/* lit window bands */}
-        <instancedMesh ref={windows} args={[undefined, undefined, TOWER_WINDOW_BANDS.length * TOWER_SIDES]}>
+        <instancedMesh
+          ref={windows}
+          args={[undefined, undefined, TOWER_WINDOW_BANDS.length * TOWER_SIDES]}
+        >
           <planeGeometry args={[0.55, 0.95]} />
           <meshBasicMaterial color={glass} toneMapped={false} />
         </instancedMesh>
@@ -198,7 +229,16 @@ function OriginTower({ color }: { color: string }) {
             {story.map((c, i) => {
               const a = (i * Math.PI * 2) / story.length;
               return (
-                <mesh key={c.id} position={[Math.sin(a) * 2.6, Math.sin(a * 2) * 0.5, Math.cos(a) * 2.6]} rotation={[a, a, 0]} scale={0.26}>
+                <mesh
+                  key={c.id}
+                  position={[
+                    Math.sin(a) * 2.6,
+                    Math.sin(a * 2) * 0.5,
+                    Math.cos(a) * 2.6,
+                  ]}
+                  rotation={[a, a, 0]}
+                  scale={0.26}
+                >
                   <octahedronGeometry args={[1, 0]} />
                   <Neon color={color} intensity={2.2} />
                 </mesh>
@@ -254,27 +294,84 @@ const shortTitle = (t: string) => {
   return head.length > 24 ? head.slice(0, 22) + "…" : head;
 };
 const projectColor = (cat: string) =>
-  cat === "gamedev" ? "#f472b6" : cat === "webdev" ? "#22d3ee" : cat === "ai" ? "#f87171" : "#a78bfa";
+  cat === "gamedev"
+    ? "#f472b6"
+    : cat === "webdev"
+      ? "#22d3ee"
+      : cat === "ai"
+        ? "#f87171"
+        : "#a78bfa";
 
+// Downsample each local project cover for the cabinet display.
+function CabinetScreen({ src }: { src: string }) {
+  const ref = useRef<THREE.MeshBasicMaterial>(null);
+  useEffect(() => {
+    const m = ref.current;
+    if (!m) return;
+    const image = new Image();
+    const canvas = document.createElement("canvas");
+    canvas.width = 192;
+    canvas.height = 128;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    image.onload = () => {
+      ctx.drawImage(image, 0, 0, 192, 128);
+      map.needsUpdate = true;
+      m.map = map;
+      m.color.set("white");
+      m.needsUpdate = true;
+    };
+    image.src = src;
+    return () => {
+      image.onload = null;
+      m.map = null;
+      map.dispose();
+    };
+  }, [src]);
+  return <meshBasicMaterial ref={ref} toneMapped={false} color="#102036" />;
+}
 function ArcadeHall({ color }: { color: string }) {
   const n = Projects.length;
-  const R = 3.15;
+  const chosen = useSelection((s) => s.project);
+  const viewing = useGame((s) => s.openPanel === "projects");
+  // Stagger two banks so each project has a visible marquee.
+  const front = Math.ceil(n / 2);
+  const size = Math.min(0.89, 6.95 / (front * 1.62));
   return (
     <group>
+      <mesh position={[0, 1, -1.23]}>
+        <boxGeometry args={[6.02, 2, 1.52]} />
+        <Body color="#182338" />
+      </mesh>
       {Projects.map((p, i) => {
-        // spread cabinets over the half-circle that faces the plaza
-        const spread = Math.min(Math.PI * 0.85, n * 0.5);
-        const th = n === 1 ? 0 : -spread / 2 + (spread * i) / (n - 1);
+        const rear = i >= front;
+        const rowSize = rear ? n - front : front;
+        const x = ((rear ? i - front : i) - (rowSize - 1) / 2) * size * 1.62;
         const c = projectColor(p.category);
         return (
-          <group key={p.slug} position={[Math.sin(th) * R, 0, Math.cos(th) * R]} rotation={[0, th, 0]} scale={0.9}>
+          <group
+            key={p.slug}
+            userData={{ project: p.slug }}
+            position={[
+              x,
+              (rear ? 1.98 : 0) + (viewing && chosen === p.slug ? 0.32 : 0),
+              rear ? -1.23 : 1.16,
+            ]}
+            scale={size}
+          >
             <mesh position={[0, 1.5, 0]}>
               <boxGeometry args={[1.45, 3, 1.1]} />
-              <Body />
+              <meshStandardMaterial
+                color={viewing && chosen === p.slug ? "#744065" : "#18243b"}
+                metalness={0.35}
+                roughness={0.42}
+              />
             </mesh>
-            <mesh position={[0, 2.15, 0.56]} rotation={[-0.12, 0, 0]}>
+            <mesh position={[0, 2.15, 0.62]} rotation={[-0.12, 0, 0]}>
               <planeGeometry args={[1.2, 1.0]} />
-              <meshBasicMaterial color="#04060d" />
+              <CabinetScreen src={p.image} />
             </mesh>
             <Text
               font={FONT_BOLD}
@@ -283,7 +380,7 @@ function ArcadeHall({ color }: { color: string }) {
               textAlign="center"
               anchorX="center"
               anchorY="middle"
-              position={[0, 2.15, 0.575]}
+              position={[0, 1.36, 0.6]}
               rotation={[-0.12, 0, 0]}
               color={glowColor(c, 1.6)}
               material-toneMapped={false}
@@ -360,7 +457,11 @@ function TrophyRoom({ color }: { color: string }) {
         const done = c.status === "completed";
         const h = 0.7 + (i % 3) * 0.2;
         return (
-          <group key={c.id} position={[Math.sin(th) * R, 0, Math.cos(th) * R]} rotation={[0, th, 0]}>
+          <group
+            key={c.id}
+            position={[Math.sin(th) * R, 0, Math.cos(th) * R]}
+            rotation={[0, th, 0]}
+          >
             <mesh position={[0, h / 2, 0]}>
               <boxGeometry args={[0.62, h, 0.62]} />
               <Body />
@@ -369,7 +470,11 @@ function TrophyRoom({ color }: { color: string }) {
               {i % 3 === 0 && <coneGeometry args={[0.24, 0.55, 6]} />}
               {i % 3 === 1 && <dodecahedronGeometry args={[0.27]} />}
               {i % 3 === 2 && <torusKnotGeometry args={[0.18, 0.06, 48, 8]} />}
-              {done ? <Neon color={color} /> : <meshStandardMaterial color="#334155" roughness={0.7} />}
+              {done ? (
+                <Neon color={color} />
+              ) : (
+                <meshStandardMaterial color="#334155" roughness={0.7} />
+              )}
             </mesh>
           </group>
         );
@@ -387,7 +492,7 @@ function CinemaScreen({ color }: { color: string }) {
 
   useEffect(() => {
     const el = document.createElement("video");
-    el.src = "/videos/promo.mp4";
+    el.src = "/videos/promo.mp4?v=signal2";
     el.crossOrigin = "anonymous";
     el.loop = true;
     el.muted = true;
@@ -424,14 +529,16 @@ function CinemaScreen({ color }: { color: string }) {
     if (!el || !ready.current) return;
     const z = ZONE_BY_ID.cinema.position;
     // the panel plays its own copy, so the 3D screen rests while the panel is open
-    const near = Math.hypot(playerState.x - z[0], playerState.z - z[2]) < 30 && useGame.getState().openPanel !== "cinema";
+    const near =
+      Math.hypot(playerState.x - z[0], playerState.z - z[2]) < 30 &&
+      useGame.getState().openPanel !== "cinema";
     if (near && el.paused) void el.play().catch(() => {});
     else if (!near && !el.paused) el.pause();
   });
 
   return (
     <mesh position={[0, 4, 0.22]}>
-      <planeGeometry args={[7, 3.8]} />
+      <planeGeometry args={[7, 7 * 9 / 16]} />
       <meshBasicMaterial ref={mat} color={fallback} toneMapped={false} />
     </mesh>
   );
@@ -525,7 +632,8 @@ function ResumeHangar({ color }: { color: string }) {
   const sheet = useRef<THREE.Group>(null);
   useFrame((st) => {
     if (motion.reduced || !sheet.current) return;
-    sheet.current.position.y = 3.2 + Math.sin(st.clock.elapsedTime * 1.4) * 0.18;
+    sheet.current.position.y =
+      3.2 + Math.sin(st.clock.elapsedTime * 1.4) * 0.18;
     sheet.current.rotation.y = Math.sin(st.clock.elapsedTime * 0.5) * 0.25;
   });
   return (
@@ -604,7 +712,13 @@ function HireHarbour({ color }: { color: string }) {
   );
 }
 
-export default function ZoneBuilding({ id, color }: { id: ZoneId; color: string }) {
+export default function ZoneBuilding({
+  id,
+  color,
+}: {
+  id: ZoneId;
+  color: string;
+}) {
   switch (id) {
     case "about":
       return <OriginTower color={color} />;

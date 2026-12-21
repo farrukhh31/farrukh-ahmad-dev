@@ -24,7 +24,9 @@ export const EMOTES: EmoteInfo[] = [
   { id: "think", label: "Think", key: "4", seconds: 2.8 },
 ];
 
-export const EMOTE_BY_KEY = Object.fromEntries(EMOTES.map((e) => [e.key, e.id])) as Record<string, EmoteName>;
+export const EMOTE_BY_KEY = Object.fromEntries(
+  EMOTES.map((e) => [e.key, e.id]),
+) as Record<string, EmoteName>;
 
 /** three.js strips "." from node names, so "upper_arm.L" arrives as "upper_armL". Accept both. */
 const BONE_NAMES = {
@@ -43,7 +45,8 @@ export function findBones(root: THREE.Object3D): BoneSet {
   const found: BoneSet = {};
   root.traverse((o) => {
     for (const key of Object.keys(BONE_NAMES) as BoneKey[]) {
-      if ((BONE_NAMES[key] as readonly string[]).includes(o.name)) found[key] = o;
+      if ((BONE_NAMES[key] as readonly string[]).includes(o.name))
+        found[key] = o;
     }
   });
   return found;
@@ -114,13 +117,41 @@ const qWorld = new THREE.Quaternion();
  * `frame` is the object whose axes define "the avatar's own frame" (the avatar group).
  * `weight` (0..1) blends the gesture in and out.
  */
-export function applyGesture(frame: THREE.Object3D, bones: BoneSet, name: EmoteName, t: number, weight: number) {
+export function applyGesture(
+  frame: THREE.Object3D,
+  bones: BoneSet,
+  name: EmoteName,
+  t: number,
+  weight: number,
+) {
+  applySteps(frame, bones, stepsFor(name, t), weight);
+}
+const glide: Step[] = [
+  { bone: "upperL", axis: Z, angle: 0.48 },
+  { bone: "upperR", axis: Z, angle: -0.48 },
+  { bone: "upperL", axis: X, angle: 0.58 },
+  { bone: "upperR", axis: X, angle: 0.58 },
+  { bone: "head", axis: X, angle: -0.27 },
+];
+export function applyFlightPose(
+  frame: THREE.Object3D,
+  bones: BoneSet,
+  weight: number,
+) {
+  applySteps(frame, bones, glide, weight);
+}
+function applySteps(
+  frame: THREE.Object3D,
+  bones: BoneSet,
+  steps: Step[],
+  weight: number,
+) {
   if (weight <= 0) return;
   frame.updateWorldMatrix(true, false);
   frame.getWorldQuaternion(qFrame);
   qFrameInv.copy(qFrame).invert();
 
-  for (const step of stepsFor(name, t)) {
+  for (const step of steps) {
     const bone = bones[step.bone];
     if (!bone?.parent) continue;
     bone.parent.updateWorldMatrix(true, false);

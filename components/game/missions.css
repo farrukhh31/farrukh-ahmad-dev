@@ -1,0 +1,222 @@
+.redshift {
+  --pm-focus: #ff9b54;
+}
+.redshift .pm-panel,
+.flight-bar,
+.flight-menu,
+.flight-toggle {
+  --pm-text: #fff6ee;
+  --pm-muted: #cbc8ce;
+  --pm-faint: #b4b1bd;
+  --pm-raise: #ffffff13;
+  --pm-raise-hover: #ffffff22;
+  --pm-edge: #ffffff34;
+  color: #fff6ed;
+  background: linear-gradient(130deg, #262532f7, #141421eb);
+  border: 1px solid #ffffff38;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px #150e2536;
+}
+.redshift .pm-cta,
+.flight-menu .burn {
+  background: #ff8546;
+  color: #191527;
+  box-shadow: none;
+}
+.redshift .pm-btn.is-icon {
+  border-radius: 11px;
+}
+.flight-toggle,
+.flight-bar,
+.flight-menu button,
+.flight-menu header,
+.flight-menu h3,
+.flight-menu footer {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  pointer-events: auto;
+}
+.flight-toggle {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 650;
+  align-self: flex-start;
+}
+.flight-toggle b,
+.flight-menu small,
+.flight-menu h3 svg,
+.flight-toggle svg {
+  color: #ff9d63;
+}
+.flight-toggle:hover,
+.flight-menu button:hover,
+.flight-bar button:hover {
+  background: #414056;
+}
+.flight-menu {
+  margin: auto;
+  width: min(412px, 94vw);
+  padding: 22px;
+  max-height: 90dvh;
+  overflow: auto;
+  text-align: start;
+  background: #1a1925;
+}
+.flight-menu::backdrop {
+  background: #0909158a;
+  backdrop-filter: blur(6px);
+}
+.flight-menu header {
+  justify-content: space-between;
+}
+.flight-menu h2 {
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.flight-menu small {
+  font: 700 11px monospace;
+  letter-spacing: 3px;
+}
+.flight-menu section {
+  margin: 16px 0;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff26;
+}
+.flight-menu h3 {
+  font-weight: 650;
+  font-size: 17px;
+}
+.flight-menu p {
+  color: #d0cbd3;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 12px;
+}
+.flight-menu button,
+.flight-bar button {
+  font-size: 13px;
+  background: #ffffff10;
+  padding: 11px;
+  border-radius: 11px;
+  font-weight: 600;
+}
+.flight-menu button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.flight-menu button svg {
+  width: 17px;
+  height: 17px;
+}
+.flight-menu section button {
+  width: 100%;
+  margin-top: 6px;
+}
+.flight-menu span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #9feee9;
+}
+.flight-menu footer button,
+.flight-menu .burn {
+  justify-content: center;
+  flex: 1;
+}
+.flight-bar {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 12px;
+  font:
+    600 13px/1.5 var(--font-geist-mono),
+    monospace;
+  white-space: nowrap;
+  z-index: 16;
+}
+.flight-bar > span {
+  color: #64ffe6;
+}
+.redshift:has(.flight-bar) .flight-keys {
+  display: none;
+}
+body:has(.photo-tools) .chat-shell {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .flight-bar {
+    bottom: auto;
+    top: 130px;
+    left: 50%;
+  }
+  .flight-toggle {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+}
+@media (max-height: 520px) {
+  .flight-bar {
+    top: 12px;
+    bottom: auto;
+  }
+  .flight-menu {
+    padding: 14px;
+  }
+}
+@media (min-width: 1024px) {
+  .flight-bar {
+    top: 112px;
+    bottom: auto;
+  }
+}
+@media (max-height: 520px) {
+  .redshift [role="note"] {
+    display: none;
+  }
+  .flight-bar {
+    top: 122px;
+  }
+}
+html.light .redshift .pm-panel {
+  background: linear-gradient(125deg, #2b2939f7, #151425f2);
+  border-color: #ffffff35;
+}
+.redshift .pm-meter > span {
+  background: linear-gradient(90deg, #ffa84f, #ff542d);
+}
+@media (max-height: 730px) {
+  .flight-menu {
+    padding: 15px;
+    max-height: 96dvh;
+  }
+  .flight-menu section {
+    margin: 10px 0;
+    padding-top: 9px;
+  }
+  .flight-menu button {
+    padding: 9px;
+  }
+  .flight-menu p {
+    margin: 4px 0 8px;
+  }
+}
+body:has(.redshift .pm-land-prompt) .chat-shell[data-game] .chat-launcher-wrap {
+  bottom: 19rem;
+}
+body:has(.redshift .flight-bar) .chat-shell[data-game] .chat-launcher-wrap {
+  display: none;
+}
+@media (max-height: 590px) {
+  body:has(.redshift .pm-land-prompt)
+    .chat-shell[data-game]
+    .chat-launcher-wrap {
+    display: none;
+  }
+}
+.photo-tools .flight-bar{top:auto;bottom:max(12px,env(safe-area-inset-bottom));flex-wrap:wrap;justify-content:center;max-width:95vw;width:max-content;gap:5px}
+.photo-tools .flight-bar :is(select,button){background:#373443;color:white;min-height:44px;padding:8px 11px;border-radius:10px;flex:auto}
+.photo-tools .flight-bar [aria-pressed=true]{background:#ff9260;color:#191421}
+.rs-thirds{position:absolute;inset:0;background:linear-gradient(to right,transparent calc(100% - 1px),#ffffff70 0),linear-gradient(to bottom,transparent calc(100% - 1px),#ffffff70 0);background-size:33.333% 33.333%;pointer-events:none}
+.rs-thirds.rs-wide{inset:max(0px, calc(50% - 20.92vw)) max(0px, calc(50% - 119.5vh))}

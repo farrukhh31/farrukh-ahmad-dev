@@ -46,7 +46,7 @@ function Lamps() {
       const pr = PLATFORM_BY_ID[z.id].r;
       for (let d = dist - (pr - 1); d <= dist - z.blockRadius - 1.2; d += 3.4) pair(ux, uz, d, color);
       // ...and where the same bridge leaves the plaza
-      for (let d = 6; d <= PLATFORM_BY_ID.plaza.r - 1; d += 3.4) pair(ux, uz, d, color);
+      if (uz < 0) pair(ux, uz, 9.3, color);
     }
     return out;
   }, []);
@@ -266,7 +266,7 @@ function Beam({ zone }: { zone: Zone }) {
   useFrame((s) => {
     if (!mat.current) return;
     const active = useGame.getState().activeZone === zone.id;
-    const base = active ? 0.16 : 0.06;
+    const base = zone.id === "plaza" ? 0 : active ? 0.09 : 0.018;
     mat.current.opacity = base + (motion.reduced ? 0 : Math.sin(s.clock.elapsedTime * 1.5 + zone.position[0]) * 0.012);
   });
 

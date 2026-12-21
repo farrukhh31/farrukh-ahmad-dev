@@ -60,7 +60,7 @@ export default function Hero({ name = "Farrukh Ahmad" }: HeroProps) {
   const lastName = nameParts.slice(-1);
 
   return (
-    <section className={styles.hero} ref={sectionRef}>
+    <section id="home" className={styles.hero} ref={sectionRef}>
       <h1 className={styles.srOnly}>
         Hero introduction for {name}, full stack and creative developer
       </h1>

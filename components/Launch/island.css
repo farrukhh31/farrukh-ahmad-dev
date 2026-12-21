@@ -1,0 +1,595 @@
+html:has(.island-gate[open]) {
+  overflow: hidden;
+}
+.island-gate[open] {
+  display: flex;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: clamp(16px, 4vw, 64px);
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f8f9fd;
+  color-scheme: dark;
+  border: 0;
+  background:
+    radial-gradient(ellipse at 85% 72%, #472933 0, transparent 48%),
+    radial-gradient(ellipse at 10% 10%, #152743, transparent 48%), #050914;
+  font-family: var(--font-geist-sans), sans-serif;
+  --mono: var(--font-geist-mono), monospace;
+  --orange: #ff955e;
+  --ice: #9fe8f0;
+  --edge: #dceaff22;
+}
+.island-gate::backdrop {
+  background: #050914;
+}
+.island-shell {
+  position: relative;
+  margin: auto;
+  width: min(1130px, 100%);
+  perspective: 1650px;
+}
+.island-shell:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff5 0.65px, transparent 1px),
+    radial-gradient(#daedff66 0.7px, transparent 1.4px);
+  background-size:
+    74px 67px,
+    137px 113px;
+  opacity: 0.55;
+}
+.island-pass {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d9eaff30;
+  border-radius: 26px;
+  background: #0a101d;
+  box-shadow:
+    0 2px 0 #fffcf32e,
+    0 50px 130px #000b,
+    0 0 0 6px #ffffff03;
+  transform: rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+  transition: transform 0.22s ease-out;
+  --pad: clamp(26px, 4.2vw, 64px);
+  --cliff: #ca7058;
+  --haze: #ffc297;
+  --rim: #ffbb83;
+  --stone: #633042;
+  --mesa: #9a4b49;
+}
+.island-pass[data-night="true"] {
+  --cliff: #404779;
+  --haze: #657aa2;
+  --rim: #8cbced;
+  --stone: #202549;
+  --mesa: #353762;
+}
+.island-pass :is(button, a, select) {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+.island-pass :is(a, button):focus-visible,
+.port-pick:focus-within {
+  outline: 2px solid var(--ice);
+  outline-offset: 4px;
+}
+.island-pass :is(button, a),
+.port-bar,
+.port-bar > div,
+.port-time,
+.port-bar strong,
+.port-foot,
+.port-kicker,
+.port-pick,
+.port-paths,
+.port-tools,
+.port-tools span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.port-bar,
+.port-foot {
+  padding: 0 var(--pad);
+  position: relative;
+  background: linear-gradient(120deg, #131b2a, #101523);
+  font-size: 14px;
+}
+.port-bar {
+  height: 76px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+}
+.port-bar strong {
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  font-size: 17px;
+  gap: 14px;
+}
+.port-bar strong i {
+  width: 32px;
+  height: 20px;
+  transform: skew(-28deg);
+  background: linear-gradient(
+    90deg,
+    #ff6a2c 0 27%,
+    transparent 27% 36%,
+    #ff955c 36% 63%,
+    transparent 63% 72%,
+    #ffce9f 72%
+  );
+}
+.port-time {
+  font-size: 13px;
+  color: #c3cede;
+  white-space: nowrap;
+}
+.port-time time {
+  font: 12px var(--mono);
+  color: var(--ice);
+  margin: 0 14px 0 2px;
+}
+.port-bar button,
+.port-tools button {
+  height: 38px;
+  width: 38px;
+  justify-content: center;
+  background: #ffffff0b;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+}
+.port-bar button svg,
+.port-tools svg,
+.port-foot svg {
+  width: 17px;
+  height: 17px;
+}
+.port-tools button:hover,
+.port-bar button:hover {
+  background: #ff975025;
+  color: var(--orange);
+}
+.port-window {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  overflow: hidden;
+}
+.port-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse at 77% 66%,
+    #ffdb9a 0,
+    #fe945e 14%,
+    #93465a 30%,
+    #313052 52%,
+    #101727 78%
+  );
+}
+.island-pass[data-night="true"] .port-sky {
+  background: radial-gradient(
+    ellipse at 76% 64%,
+    #82c8dc,
+    #4b587f 20%,
+    #212650 44%,
+    #091326 78%
+  );
+}
+.port-sky svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.port-sky:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #0d1422 3%,
+      #0d1422f7 24%,
+      #0d1422db 36%,
+      #0d142265 51%,
+      transparent 67%
+    ),
+    linear-gradient(0deg, #0c1220 0%, transparent 24%);
+}
+.port-copy {
+  position: relative;
+  padding: clamp(36px, 6.3vh, 72px) 0 clamp(36px, 6.3vh, 72px) var(--pad);
+  align-self: center;
+  z-index: 2;
+}
+.port-kicker {
+  font: 600 clamp(10px, 0.9vw, 12px) var(--mono);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #f6b68d;
+  gap: 13px;
+}
+.port-kicker i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.port-copy h1 {
+  font-size: clamp(68px, 7.7vw, 104px);
+  line-height: 0.93;
+  font-weight: 680;
+  letter-spacing: -0.072em;
+  margin: 23px 0 19px;
+  color: #f7f6f2;
+}
+.port-copy h1 span {
+  color: var(--orange);
+}
+.port-copy p {
+  font-size: clamp(15px, 1.35vw, 18px);
+  max-width: 345px;
+  color: #c0ccdb;
+  line-height: 1.55;
+  margin: 0;
+}
+.port-pick {
+  position: relative;
+  width: fit-content;
+  margin: 28px 0 14px;
+  gap: 8px;
+  color: var(--ice);
+  font-size: 13px;
+  border-radius: 4px;
+}
+.port-pick span {
+  color: #9eacc2;
+}
+.port-pick b {
+  color: #f4f7fd;
+  font-weight: 550;
+}
+.port-pick:hover b {
+  color: var(--ice);
+}
+.port-pick select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 26px;
+  color-scheme: dark;
+}
+.port-paths {
+  gap: 12px;
+}
+.port-paths a {
+  white-space: nowrap;
+  min-height: 54px;
+  padding: 0 clamp(13px, 1.45vw, 23px);
+  border-radius: 14px;
+  font-weight: 620;
+  font-size: 15px;
+  justify-content: center;
+}
+.port-paths a:first-child {
+  color: #23150f;
+  background: linear-gradient(120deg, #ffb26b, #ff743b);
+  box-shadow:
+    inset 0 1px #ffdeab,
+    0 6px 28px #ee6a2c26;
+}
+.port-paths a:nth-child(2) {
+  color: #f6f9ff;
+  background: #131f30cb;
+  border: 1px solid #d9edff36;
+}
+.port-paths svg {
+  width: 19px;
+  height: 19px;
+}
+.port-paths a:first-child svg:last-child {
+  margin-left: 6px;
+  width: 17px;
+}
+.port-paths a:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+}
+.port-view {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.port-view:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 10%;
+  background: url(/icon.svg) center/auto 22% no-repeat;
+  filter: drop-shadow(0 20px 16px #140e21a8);
+}
+.port-view[data-ready="true"]:before {
+  display: none;
+}
+.island-render {
+  position: absolute;
+  inset: -2% 0 6% -5%;
+  cursor: grab;
+  opacity: 0;
+}
+.port-view[data-ready="true"] .island-render {
+  opacity: 1;
+  transition: opacity 0.28s;
+}
+.island-render:active {
+  cursor: grabbing;
+}
+.port-tools {
+  position: absolute;
+  bottom: 5.5%;
+  left: 48%;
+  transform: translateX(-50%);
+  width: max-content;
+  gap: 6px;
+  border-radius: 30px;
+  border: 1px solid #ffffff29;
+  background: #09101dda;
+  padding: 5px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 15px #0002;
+}
+.port-tools span {
+  padding: 0 10px;
+  color: #d2dbea;
+  font-size: 12px;
+  gap: 8px;
+}
+.port-tools span svg {
+  color: var(--ice);
+}
+.port-tools button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+}
+.port-tools button:nth-of-type(2) {
+  color: var(--orange);
+}
+.port-foot {
+  height: 72px;
+  border-top: 1px solid var(--edge);
+  gap: 26px;
+  color: #c6d1e2;
+}
+.port-foot button {
+  margin-right: auto;
+  font-weight: 570;
+  color: white;
+}
+.port-foot a:hover,
+.port-foot button:hover {
+  color: var(--orange);
+}
+.port-foot a + a {
+  border-left: 1px solid var(--edge);
+  padding-left: 24px;
+}
+.port-progress {
+  font: 11px var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--ice);
+}
+@media (max-width: 990px) {
+  .island-pass {
+    --pad: 28px;
+  }
+  .port-paths {
+    gap: 8px;
+  }
+  .port-paths a {
+    font-size: 13px;
+    min-height: 48px;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .port-paths a:first-child svg:last-child {
+    display: none;
+  }
+  .port-view {
+    margin-left: 3%;
+  }
+  .port-kicker {
+    gap: 9px;
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-width: 790px) {
+  .island-gate[open] {
+    padding: 14px;
+  }
+  .island-shell {
+    max-width: 515px;
+  }
+  .island-pass {
+    --pad: 22px;
+    border-radius: 21px;
+  }
+  .port-bar {
+    height: 57px;
+  }
+  .port-bar strong {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .port-bar strong i {
+    width: 24px;
+    height: 16px;
+  }
+  .port-time {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .port-time time {
+    margin: 0 4px;
+    font-size: 11px;
+  }
+  .port-bar button {
+    width: 33px;
+    height: 33px;
+  }
+  .port-window {
+    display: flex;
+    flex-direction: column-reverse;
+    background: #0d1422;
+  }
+  .port-copy {
+    width: 100%;
+    padding: 14px var(--pad) 24px;
+  }
+  .port-copy h1 {
+    font-size: clamp(32px, 10vw, 53px);
+    margin: 11px 0;
+  }
+  .port-copy h1 br {
+    display: none;
+  }
+  .port-copy h1 br + span {
+    margin: 0;
+  }
+  .port-copy p {
+    font-size: 14px;
+    max-width: none;
+  }
+  .port-view {
+    height: clamp(240px, 40svh, 375px);
+    margin: 0;
+  }
+  .island-render {
+    inset: -2% 0 9%;
+  }
+  .port-sky {
+    height: clamp(240px, 40svh, 375px);
+    z-index: 0;
+  }
+  .port-sky svg {
+    width: 165%;
+    left: -65%;
+  }
+  .port-sky:after {
+    background: linear-gradient(0deg, #0d1422 0%, transparent 31%);
+  }
+  .port-tools {
+    left: 50%;
+    bottom: 2%;
+  }
+  .port-tools span {
+    font-size: 11px;
+  }
+  .port-tools button {
+    width: 32px;
+    height: 32px;
+  }
+  .port-foot {
+    font-size: 12px;
+    gap: 13px;
+    height: 57px;
+  }
+  .port-foot a + a {
+    padding-left: 12px;
+  }
+  .port-foot svg {
+    width: 15px;
+    height: 15px;
+  }
+  .port-foot :is(a, button) {
+    gap: 5px;
+  }
+  .port-progress {
+    display: none;
+  }
+  .port-pick {
+    margin: 17px 0 12px;
+  }
+  .port-paths a:first-child {
+    flex: 1.2;
+  }
+  .port-paths a:nth-child(2) {
+    flex: 1;
+  }
+  .port-paths a {
+    padding: 0 8px;
+  }
+}
+@media (max-width: 420px) {
+  .island-gate[open] {
+    padding: 9px;
+  }
+  .island-pass {
+    --pad: 16px;
+  }
+  .port-time svg,
+  .port-time time {
+    display: none;
+  }
+  .port-foot {
+    gap: 9px;
+  }
+  .port-foot a + a {
+    padding-left: 9px;
+  }
+}
+@media (max-width: 355px) {
+  .port-foot button svg,
+  .port-paths a:nth-child(2) svg,
+  .port-foot a svg {
+    display: none;
+  }
+  .port-kicker {
+    font-size: 9px;
+    gap: 6px;
+  }
+  .port-paths a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .island-pass {
+    transform: none;
+  }
+}
+.island-pass[data-calm="true"] {
+  transform: none;
+}
+
+.port-copy h1:focus {
+  outline: none;
+}
+@media(max-width:900px){.port-foot .port-progress{display:none}}
+@media(max-width:560px){.port-foot a[href^="mailto"]{display:none}.port-foot a svg{display:none}.port-foot{gap:8px}.port-foot button{gap:2px}}
+@media(max-width:375px){.port-foot button svg{display:none}.port-foot{font-size:11px}}
+.island-render[data-scatter]{cursor:crosshair}
+.port-tools .bead-tool,.folio-pilot .bead-tool{width:auto;gap:5px;padding:7px 10px;border-radius:50px;display:inline-flex;align-items:center;font-size:12px;white-space:nowrap}
+.port-tools .bead-tool{background:#ffffff14;color:var(--ice)}
+.folio-pilot .bead-tool{color:var(--hot)}
+.port-tools .bead-hint,.folio .bead-hint{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);width:max-content;color:#fff;background:#0c172bd9;border:1px solid #ffffff26;border-radius:18px;font:12px/1.5 var(--font-geist-sans),sans-serif;letter-spacing:0;text-transform:none;padding:4px 13px;pointer-events:none}
+.folio-pilot[data-active=true]{width:max-content}
+@media(max-width:1050px){.port-tools span{display:none}}
+@media(max-width:520px){.port-tools .bead-tool,.folio .folio-pilot .bead-tool{font-size:11px;padding:6px 8px}.folio .folio-pilot button{padding:7px 6px;gap:3px}.folio .folio-pilot{width:max-content}.port-tools .bead-tool svg{width:14px}}
+@media(max-width:360px){.folio .folio-pilot .bead-tool svg,.port-tools .bead-tool svg{display:none}}

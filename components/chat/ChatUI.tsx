@@ -22,6 +22,7 @@ import {
   VolumeX,
 } from "lucide-react";
 import { isZoneId } from "@/lib/game/travel";
+import { navigate } from "@/components/Companion/navigation";
 import { ZONE_BY_ID, type ZoneId } from "@/lib/game/zones";
 import { COPY, CONTEXT_PROMPTS, STARTERS, type ContextKey, type Lang, type StarterIcon } from "./chatCopy";
 import { MAX_LEN, type ChatMessage } from "./chatStore";
@@ -140,7 +141,7 @@ function SourceChips({
         const zoneName = isZoneId(s.zone) ? ZONE_BY_ID[s.zone as ZoneId]?.name : null;
         return (
           <li key={s.title}>
-            <button type="button" className="chat-source" disabled={!go} onClick={() => onSource(s.zone)} title={s.snippet}>
+            <button type="button" className="chat-source" disabled={!go} onClick={() => s.project?navigate({zone:"projects",slug:s.project}):onSource(s.zone)} title={s.snippet}>
               <Icon size={12} aria-hidden />
               <span className="chat-source__title">{s.title}</span>
               {zoneName && mode === "travel" ? <em>{zoneName}</em> : null}
@@ -192,6 +193,7 @@ function MessageItem({ c, msg, isLast, showFollowUps, sourceMode, onSource, canN
 
         {isAssistant && !msg.error && !revealing && (
           <>
+            {msg.mode==="guide" && <p className="chat-note">{lang==="ur"?"مقامی رہنما":"Local portfolio guide"}</p>}
             <SourceChips msg={msg} lang={lang} mode={sourceMode} onSource={onSource} canNavigate={canNavigate} />
             {msg.mode === "extractive" && msg.grounded && msg.sources?.length ? <p className="chat-note">{t.extractive}</p> : null}
           </>
@@ -266,9 +268,14 @@ function Welcome({ c, contextKey }: { c: ChatController; contextKey: ContextKey 
   return (
     <div className="chat-welcome">
       <div className="chat-welcome__hero">
-        <AssistantOrb size={60} state={c.orb} />
+        <small dir="ltr">REDSHIFT &nbsp; / &nbsp; ORBIT</small>
         <h3>{t.welcomeTitle}</h3>
         <p>{t.welcome}</p>
+        <div className="chat-routes">
+          {(lang==="ur"?[["تعلیم","فرخ کا سی جی پی اے کیا ہے؟"],["انٹرن شپس","انٹرن شپس"],["آڈیو سپیکٹرم","آڈیو سپیکٹرم"]]:
+          [["CGPA","What is Farrukh’s CGPA?"],["Internships","Where has he interned? List his internships."],["Audio lab","Explain the audio spectrum analyzer"],["Unity picks","Recommend Unity projects"],["Web picks","Show me full stack projects"]]).map(([label,q])=>
+            <button type="button" key={label} onClick={()=>c.submit(q)}>{label}<span aria-hidden>↗</span></button>)}
+        </div>
       </div>
 
       {contextual && contextKey && (
@@ -446,6 +453,7 @@ export function Composer({ c, inputRef }: { c: ChatController; inputRef: RefObje
         c.submit();
       }}
     >
+      {voice.error && <span role="status" className="orbit-error">{voice.error}</span>}
       {voice.listening && (
         <div className="chat-listening" role="status">
           <span className="chat-wave" aria-hidden><i /><i /><i /><i /><i /></span>
@@ -454,7 +462,7 @@ export function Composer({ c, inputRef }: { c: ChatController; inputRef: RefObje
       )}
       <div className="chat-field">
         {voice.supported && (
-          <button type="button" className="chat-mic" data-on={voice.listening || undefined} onClick={voice.toggle} aria-pressed={voice.listening} aria-label={voice.listening ? t.micStop : t.mic} title={voice.listening ? t.micStop : t.mic}>
+          <button type="button" className="chat-mic" data-on={voice.listening || undefined} disabled={c.busy} onClick={()=>{c.speaker.stop();voice.toggle()}} aria-pressed={voice.listening} aria-label={voice.listening ? t.micStop : t.mic} title={voice.listening ? t.micStop : t.mic}>
             <Mic size={17} aria-hidden />
           </button>
         )}
@@ -465,6 +473,7 @@ export function Composer({ c, inputRef }: { c: ChatController; inputRef: RefObje
           value={c.input}
           onChange={(e) => c.setInput(e.target.value)}
           onKeyDown={(e) => {
+            if(e.key==="Escape")return;
             e.stopPropagation(); // typing must never move the avatar
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();

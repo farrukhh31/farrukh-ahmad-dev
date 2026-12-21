@@ -9,28 +9,19 @@ Run it either way:
   * Command line:    blender -b -P avatar/build_avatar.py
   * As a module:     python avatar/build_avatar.py   (needs `pip install bpy`)
 
-Edit the CONFIG block below to make the character look like YOU
-(skin, hair, hoodie colour, glasses...). Everything else rebuilds itself.
+Edit the material palette in build_mesh to customize the character.
 """
 import math
 import os
 import sys
 
 import bpy
-import numpy as np
+
 from mathutils import Matrix, Vector
 
 # --------------------------------------------------------------------------
 # CONFIG — change these to customise the avatar
 # --------------------------------------------------------------------------
-SKIN = "#d6a27a"
-HAIR = "#12151f"
-HOODIE = "#6d3fd1"      # main hoodie colour (also tints the knit texture)
-HOODIE_TRIM = "#22d3ee"  # glowing accents (matches the portfolio's cyan)
-PANTS = "#0f172a"
-SHOES = "#e5e7eb"
-BACKPACK = "#1e293b"
-GLASSES_GLOW = "#22d3ee"
 WAVE_ARM = "R"           # which arm waves: "L" or "R"
 FPS = 24
 
@@ -80,28 +71,6 @@ def make_material(name, color, roughness=0.55, metallic=0.0, emit=None, emit_str
         bsdf.inputs["Emission Color"].default_value = hex_to_rgba(emit)
         bsdf.inputs["Emission Strength"].default_value = emit_strength
     return mat
-
-
-def make_knit_texture(size=512):
-    """Procedural ribbed-knit hoodie texture, packed into the .blend / .glb."""
-    img = bpy.data.images.new("hoodie_knit", size, size, alpha=False)
-    base = np.array(hex_to_rgba(HOODIE)[:3])
-    # work in sRGB space for the stored pixels
-    to_srgb = lambda c: np.where(c <= 0.0031308, c * 12.92, 1.055 * np.power(np.maximum(c, 0), 1 / 2.4) - 0.055)
-    base = to_srgb(base)
-    x = np.linspace(0, 1, size, endpoint=False)
-    u, v = np.meshgrid(x, x)
-    ribs = 0.5 + 0.5 * np.sin(2 * math.pi * u * 96)          # vertical knit ribs
-    weave = 0.5 + 0.5 * np.sin(2 * math.pi * v * 160)        # fine horizontal rows
-    rng = np.random.default_rng(7)
-    noise = rng.normal(0, 0.012, (size, size))
-    shade = 0.86 + 0.10 * ribs + 0.04 * weave + noise
-    rgb = np.clip(base[None, None, :] * shade[..., None], 0, 1)
-    px = np.ones((size, size, 4), dtype=np.float32)
-    px[..., :3] = rgb
-    img.pixels.foreach_set(px.ravel())
-    img.pack()
-    return img
 
 
 PARTS = []
@@ -159,62 +128,75 @@ def limb(name, a, b, radius, mat, bone):
 # --------------------------------------------------------------------------
 
 def build_mesh():
-    knit = make_knit_texture()
-    m = {
-        "skin": make_material("Skin", SKIN, roughness=0.6),
-        "hair": make_material("Hair", HAIR, roughness=0.45),
-        "hoodie": make_material("HoodieKnit", HOODIE, roughness=0.85, image=knit),
-        "trim": make_material("NeonTrim", HOODIE_TRIM, roughness=0.3, emit=HOODIE_TRIM, emit_strength=3.0),
-        "glasses": make_material("GlassesGlow", GLASSES_GLOW, roughness=0.2, emit=GLASSES_GLOW, emit_strength=4.0),
-        "pants": make_material("Pants", PANTS, roughness=0.7),
-        "shoes": make_material("Shoes", SHOES, roughness=0.45),
-        "pack": make_material("Backpack", BACKPACK, roughness=0.5, metallic=0.3),
-        "dark": make_material("Dark", "#05070d", roughness=0.4),
-    }
-
-    # head ---------------------------------------------------------------
-    sphere("Head", (0, 0, 2.0), (0.46, 0.44, 0.48), m["skin"], "head")
-    for s in (-1, 1):
-        sphere(f"Eye{s}", (s * 0.17, -0.40, 2.03), (0.055, 0.04, 0.07), m["dark"], "head", seg=16, rings=8)
-        torus(f"Lens{s}", (s * 0.17, -0.435, 2.03), 0.115, 0.016, m["glasses"], "head", rot=(math.pi / 2, 0, 0))
-        sphere(f"Ear{s}", (s * 0.46, 0, 1.99), (0.05, 0.07, 0.09), m["skin"], "head", seg=12, rings=8)
-    box("GlassesBridge", (0, -0.435, 2.04), (0.06, 0.015, 0.012), m["glasses"], "head")
-    box("Mouth", (0, -0.43, 1.87), (0.07, 0.012, 0.012), m["dark"], "head")
-    sphere("Hair", (0, 0.05, 2.14), (0.5, 0.47, 0.38), m["hair"], "head")
-    sphere("Fringe", (0, -0.28, 2.33), (0.4, 0.2, 0.16), m["hair"], "head")
-
-    # neck + torso ---------------------------------------------------------
-    limb("Neck", (0, 0, 1.64), (0, 0, 1.82), 0.12, m["skin"], "neck")
-    sphere("Torso", (0, 0, 1.38), (0.5, 0.34, 0.46), m["hoodie"], "spine")
-    torus("HoodCollar", (0, 0.03, 1.74), 0.26, 0.085, m["hoodie"], "spine")
-    for s in (-1, 1):
-        limb(f"Drawstring{s}", (s * 0.08, -0.33, 1.66), (s * 0.08, -0.35, 1.42), 0.014, m["trim"], "spine")
-    box("PocketTrim", (0, -0.3, 1.1), (0.22, 0.02, 0.012), m["trim"], "spine")
-    box("Backpack", (0, 0.40, 1.42), (0.3, 0.15, 0.36), m["pack"], "spine")
-    box("BackpackStrip", (0, 0.555, 1.5), (0.06, 0.012, 0.26), m["trim"], "spine")
-
-    # pelvis -------------------------------------------------------------
-    sphere("Pelvis", (0, 0, 1.0), (0.46, 0.3, 0.27), m["pants"], "hips")
-
-    # arms (+X = character's left) --------------------------------------------
-    for side, sx in (("L", 1), ("R", -1)):
-        sh, el, wr = (sx * 0.5, 0, 1.58), (sx * 0.55, 0, 1.28), (sx * 0.55, 0, 0.98)
-        sphere(f"Shoulder.{side}", sh, (0.14, 0.14, 0.14), m["hoodie"], f"upper_arm.{side}")
-        limb(f"UpperArm.{side}", sh, el, 0.115, m["hoodie"], f"upper_arm.{side}")
-        sphere(f"Elbow.{side}", el, (0.115, 0.115, 0.115), m["hoodie"], f"forearm.{side}")
-        limb(f"Forearm.{side}", el, wr, 0.1, m["hoodie"], f"forearm.{side}")
-        torus(f"Cuff.{side}", (sx * 0.55, 0, 1.0), 0.1, 0.022, m["trim"], f"forearm.{side}")
-        sphere(f"Hand.{side}", (sx * 0.55, 0, 0.9), (0.115, 0.1, 0.12), m["skin"], f"forearm.{side}")
-
-    # legs ---------------------------------------------------------------
-    for side, sx in (("L", 1), ("R", -1)):
-        hip, knee, ank = (sx * 0.22, 0, 1.02), (sx * 0.22, 0, 0.58), (sx * 0.22, 0, 0.22)
-        limb(f"Thigh.{side}", hip, knee, 0.155, m["pants"], f"thigh.{side}")
-        sphere(f"Knee.{side}", knee, (0.14, 0.14, 0.14), m["pants"], f"shin.{side}")
-        limb(f"Shin.{side}", knee, ank, 0.13, m["pants"], f"shin.{side}")
-        sphere(f"Shoe.{side}", (sx * 0.22, -0.1, 0.13), (0.17, 0.3, 0.13), m["shoes"], f"foot.{side}")
-        box(f"Sole.{side}", (sx * 0.22, -0.1, 0.025), (0.16, 0.29, 0.022), m["trim"], f"foot.{side}")
-
+    skin, hair, black, ivory, jacket, trim, denim, leather, gold, blush, brown = [
+        make_material(name, color, .55) for name,color in zip(
+        "Skin Espresso Ink Canvas Petrol Tangerine Denim Leather Brass Warm Iris".split(),
+        "#f0c4a8 #201b20 #15131a #f4eee5 #263849 #c46a39 #202938 #50312e #f5ad47 #c98979 #4c251d".split())]
+    def oval(loc, size, mat, bone='head', angle=0):
+        sphere(mat.name,loc,size,mat,bone,(0,angle,0),24,14)
+    def tube(points,rad,mat,bone='head'):
+        for p,q in zip(points,points[1:]):
+            limb(mat.name,p,q,rad,mat,bone)
+        for p in points:
+            sphere(mat.name,p,(rad,)*3,mat,bone,seg=10,rings=6)
+    def soft(loc,size,mat,bone,r):
+        bpy.ops.mesh.primitive_cube_add(size=2,location=loc)
+        o=bpy.context.object
+        o.scale=size
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        mod=o.modifiers.new('Edge','BEVEL')
+        mod.width=r
+        mod.segments=4
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        _finish(o,mat.name,mat,bone)
+    oval((0,0,2.16),(.425,.402,.504),skin)
+    oval((0,.073,2.31),(.484,.437,.48),hair)
+    oval((0,-.421,2.06),(.049,.057,.045),skin)
+    tube([(i*.027,-.384+i*i*.00075,1.935+.002*i*i) for i in range(-4,5)],.011,leather)
+    oval((0,-.319,1.823),(.068,.014,.018),leather)
+    for i in (-1,1):
+        oval((.453*i,0,2.075),(.075,.066,.105),skin)
+        oval((.477*i,-.053,2.075),(.034,.017,.058),blush)
+        oval((.166*i,-.388,2.151),(.076,.031,.065),ivory)
+        oval((.158*i,-.414,2.15),(.054,.023,.054),brown)
+        oval((.158*i,-.428,2.155),(.043,.015,.042),black)
+        oval((.158*i-.014,-.443,2.186),(.014,.007,.016),ivory)
+        tube([(.083*i,-.403,2.275),(.177*i,-.38,2.304),(.251*i,-.333,2.28)],.021,hair)
+        oval((.433*i,-.083,2.333),(.058,.138,.18),hair,angle=.15*i)
+        oval((.056*i,-.406,1.994),(.056,.009,.012),leather,angle=.12*i)
+    for x,y,z,w,h,a in [(-.29,-.24,2.47,.22,.145,-.92),(-.17,-.32,2.55,.31,.144,-.43),(.024,-.29,2.613,.348,.16,-.25),(.185,-.216,2.68,.26,.13,.08),(.362,-.195,2.5,.116,.194,-.43),(-.35,.01,2.55,.16,.17,.1)]:
+        oval((x,y,z),(w,.183,h),hair,angle=a)
+    limb('Neck',(0,0,1.55),(0,0,1.84),.155,skin,'neck')
+    soft((0,0,1.315),(.393,.248,.363),jacket,'spine',.18)
+    soft((0,0,1.025),(.365,.235,.065),denim,'spine',.045)
+    soft((0,.28,1.35),(.341,.171,.362),trim,'spine',.12)
+    soft((0,.446,1.26),(.24,.05,.146),leather,'spine',.04)
+    torus('Hood',(0,.055,1.625),.238,.102,jacket,'spine')
+    tube([(0,-.245,1.04),(0,-.252,1.57)],.01,ivory,'spine')
+    soft((0,-.265,1.503),(.018,.016,.043),gold,'spine',.01)
+    soft((.174,-.247,1.421),(.08,.016,.056),trim,'spine',.016)
+    tube([(.148,-.268,1.393),(.148,-.268,1.451),(.201,-.268,1.451)],.008,ivory,'spine')
+    limb('F',(.148,-.268,1.425),(.184,-.268,1.425),.008,ivory,'spine')
+    soft((0,0,.935),(.358,.21,.13),denim,'hips',.09)
+    for side,i in [('R',-1),('L',1)]:
+        u,f,t,s,b=[n+'.'+side for n in ['upper_arm','forearm','thigh','shin','foot']]
+        tube([(.304*i,-.201,1.25),(.313*i,-.214,1.53),(.308*i,-.137,1.633),(.304*i,.17,1.66)],.041,leather,'spine')
+        soft((.31*i,-.251,1.386),(.043,.011,.029),gold,'spine',.01)
+        oval((.475*i,0,1.446),(.146,.166,.267),jacket,u,-i*.27)
+        oval((.545*i,0,1.16),(.133,.15,.222),jacket,f)
+        limb('Cuff',(.55*i,0,.953),(.55*i,0,1.043),.127,denim,f)
+        torus('Stripe',(.55*i,0,1),.126,.012,trim,f)
+        oval((.55*i,-.015,.887),(.096,.105,.114),skin,f)
+        oval((.496*i,-.095,.912),(.047,.046,.063),skin,f)
+        soft((.202*i,0,.754),(.175,.192,.251),denim,t,.103)
+        soft((.36*i,0,.726),(.04,.135,.087),denim,t,.03)
+        soft((.21*i,0,.422),(.144,.156,.221),denim,s,.088)
+        limb('Sock',(.21*i,0,.166),(.21*i,0,.291),.125,ivory,s)
+        soft((.21*i,-.08,.125),(.164,.277,.106),ivory,b,.085)
+        soft((.21*i,-.08,.052),(.174,.292,.049),leather,b,.044)
+        soft((.21*i,.026,.176),(.17,.186,.086),trim,b,.062)
+        for j in range(3):
+            limb('Laces',(.21*i-.085,-.125-j*.044,.244-j*.012),(.21*i+.085,-.125-j*.044,.244-j*.012),.012,ivory,b)
     # join everything into ONE skinned mesh ---------------------------------
     bpy.ops.object.select_all(action="DESELECT")
     for ob in PARTS:
@@ -462,12 +444,14 @@ def render_previews(rig):
 
     scn.render.engine = "CYCLES"
     scn.cycles.device = "CPU"
-    scn.cycles.samples = 48
+    scn.cycles.samples = 6
+    scn.render.film_transparent=True
+    floor.hide_render=True
     scn.cycles.use_denoising = False
     scn.render.resolution_x, scn.render.resolution_y = 720, 900
 
     shots = [
-        ("avatar_front_idle", "Idle", 0, (0, -8.2, 1.35)),
+        ("avatar_front_idle", "Idle", 0, (0, -5.7, 1.55)),
         ("avatar_three_quarter_wave", "Wave", 30, (-5.6, -6.0, 1.45)),
         ("avatar_walk", "Walk", 4, (5.6, -5.8, 1.4)),
     ]
@@ -475,7 +459,7 @@ def render_previews(rig):
         rig.animation_data.action = bpy.data.actions[action]
         scn.frame_set(frame)
         cam.location = pos
-        look = Vector((0, 0, 1.25)) - Vector(pos)
+        look = Vector((0, 0, 1.4)) - Vector(pos)
         cam.rotation_euler = look.to_track_quat("-Z", "Y").to_euler()
         scn.render.filepath = os.path.join(PREVIEW_DIR, fname + ".png")
         bpy.ops.render.render(write_still=True)

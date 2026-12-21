@@ -1,0 +1,568 @@
+/* Shared flight instruments and exhibit actions */
+html
+  body
+  .redshift
+  :is(
+    .pm-panel,
+    .rs-flight,
+    .flight-menu,
+    .flight-toggle,
+    .flight-bar,
+    .rs-home,
+    [role="dialog"]:not(.rs-console)
+  ) {
+  background: var(--deck-plate);
+  border: var(--deck-stroke);
+  border-radius: 18px;
+  box-shadow: var(--deck-shadow);
+  color: #f6f9ff;
+  --pm-muted: #c2cdde;
+  --pm-text: #fffaf4;
+  --pm-edge: #acc8f12e;
+  --pm-raise: #ffffff0e;
+  --pm-raise-hover: #91ddff1c;
+}
+.redshift .rs-home {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 11px 18px;
+  width: 100%;
+}
+.redshift .rs-home small {
+  color: #ffb580;
+  letter-spacing: 0.07em;
+}
+.redshift :is(button, a, select) {
+  cursor: pointer;
+  transition:
+    background-color 0.16s,
+    border-color 0.16s,
+    color 0.16s,
+    box-shadow 0.16s;
+}
+.redshift :is(button, a, select):focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.redshift
+  :is(
+    .pm-btn,
+    .pm-tile,
+    .rs-flight button,
+    .flight-menu button,
+    .rs-main footer button,
+    .rs-main header button,
+    .rs-controls button,
+    .actions button,
+    .actions a,
+    .tools button,
+    .tools a,
+    .tools select,
+    .lookup,
+    .photo-tools button,
+    .rs-main footer select
+  ) {
+  border-radius: 11px;
+  border: 1px solid #bdd2ef28;
+  background-color: #a5cbff0d;
+  color: #e3edfc;
+}
+.redshift .studio :is(.actions, .tools) :is(a, button, select),
+.redshift .studio .rs-main footer button:nth-last-child(2) {
+  border-radius: 11px;
+}
+.redshift
+  :is(
+    .pm-btn,
+    .pm-tile,
+    .rs-flight button,
+    .flight-menu button,
+    .actions button,
+    .actions a,
+    .tools button,
+    .rs-main header button,
+    .rs-main footer button
+  ):not(:disabled):hover {
+  background-color: #a5d9ff1c;
+  border-color: #a1e7fb85;
+  color: #d5faff;
+}
+html body .redshift :is(.flight-toggle, .rs-home):hover {
+  border-color: #ffaf83aa;
+}
+.redshift
+  :is(.pm-btn, .flight-menu button, .rs-controls button)[aria-pressed="true"],
+.redshift .pm-btn[aria-expanded="true"] {
+  background: #ffa36a21;
+  color: #ffbd92;
+  border-color: #ffb47365;
+}
+html
+  body
+  .redshift
+  :is(
+    .pm-cta,
+    .rs-flight .rs-jump,
+    .flight-menu .burn,
+    .studio .actions .primary,
+    .studio .rs-main footer button:nth-last-child(2),
+    .chat-send
+  ) {
+  background: var(--deck-glow);
+  border: 1px solid #ffbd8c;
+  color: #231a1b;
+  box-shadow:
+    inset 0 1px #fff4,
+    0 4px 16px #ff702217;
+  font-weight: 660;
+  border-radius: 11px;
+}
+.redshift button:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+.redshift :is(.primary, .pm-cta, .burn, .rs-jump):hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.redshift .rs-brand span {
+  flex-shrink: 0;
+}
+.redshift .rs-target {
+  display: flex;
+  gap: 7px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #fff;
+  background: #202f43;
+  padding: 7px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+.rs-target span:first-child {
+  font-size: 22px;
+  color: #ffad72;
+}
+.rs-target b {
+  display: block;
+  color: #93e6f2;
+  font: 11px var(--mono);
+  margin-top: 3px;
+}
+.redshift .rs-content[data-page="plaza"] {
+  padding: clamp(14px, 2vw, 28px);
+  container-type: inline-size;
+}
+.pad-hero {
+  background:
+    linear-gradient(90deg, #101c31 15%, #101c31ed 42%, #101c3100 81%),
+    url(/redshift-ascent.svg) right center / auto 100% no-repeat,
+    #101c31;
+  border: var(--deck-stroke);
+  border-radius: 20px;
+  padding: clamp(20px, 3vw, 34px);
+}
+.pad-hero h3 span {
+  color: var(--copper);
+}
+.studio .rs-content .pad-hero p {
+  width: 55%;
+  line-height: 1.5;
+}
+.pad-progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  padding: 19px 4%;
+  font-size: 13px;
+  color: #bdccdd;
+}
+.pad-progress b {
+  float: right;
+  color: white;
+  font: 13px var(--mono);
+}
+.pad-progress progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  accent-color: #ff9962;
+}
+.pad-progress progress::-webkit-progress-bar {
+  background: #243244;
+}
+.pad-progress progress::-webkit-progress-value {
+  background: var(--deck-glow);
+}
+.pad-plan {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 16px;
+}
+.pad-plan section {
+  padding: 20px;
+  border-top: 1px solid #86d9ee66;
+  background: linear-gradient(#17283c, #101a29);
+  border-radius: 14px;
+  min-width: 0;
+}
+.studio .rs-content .pad-plan h4 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0 0 12px;
+  color: #a2eef6;
+  font-size: 11px;
+}
+.studio .rs-content .pad-plan p {
+  font-size: 13px;
+}
+.studio .pad-plan select {
+  width: 100%;
+  background: #081120;
+  border: var(--deck-stroke);
+  border-radius: 10px;
+  padding: 10px 8px;
+  font-size: 14px;
+  color: #fff;
+  margin: 3px 0 12px;
+}
+.studio .pad-plan .actions button {
+  padding: 7px 10px;
+  font-size: 12px;
+  min-height: 35px;
+  gap: 5px;
+}
+@container (max-width:680px) {
+  .pad-plan {
+    grid-template-columns: 1fr;
+  }
+  .pad-progress b {
+    float: none;
+    display: block;
+    margin-top: 5px;
+  }
+  .pad-progress {
+    font-size: 11px;
+    padding-inline: 0;
+  }
+  .pad-hero {
+    background:
+      linear-gradient(0deg, #101c31 48%, transparent 93%),
+      url(/redshift-ascent.svg) center top / 100% auto no-repeat,
+      #101c31;
+    padding: clamp(104px, 39cqw, 200px) 16px 18px;
+  }
+  .studio .rs-content .pad-hero p {
+    width: 100%;
+    font-size: 14px;
+  }
+  .pad-hero .actions {
+    gap: 6px;
+  }
+  .studio .pad-hero .actions :is(button, a) {
+    font-size: 12px;
+    padding: 7px;
+  }
+}
+@media (max-width: 480px) {
+  .redshift .rs-home {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .rs-home small {
+    font-size: 9px;
+  }
+  .redshift .rs-target {
+    max-width: 118px;
+    font-size: 10px;
+  }
+  .redshift .rs-target span:first-child {
+    font-size: 18px;
+  }
+}
+body:has([aria-label="Start the game"]) .chat-shell[data-game] {
+  display: none;
+}
+body:has(.redshift) .chat-shell[data-game] .chat-launcher-wrap {
+  bottom: calc(15rem + env(safe-area-inset-bottom));
+}
+body:has(.redshift .rs-target) .chat-shell[data-game] .chat-launcher-wrap {
+  bottom: calc(19rem + env(safe-area-inset-bottom));
+}
+@media (max-width: 1023px) {
+  .redshift .rs-stack {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 8px;
+    width: min(312px, 100vw - 92px);
+  }
+  .redshift .rs-stack > div.relative {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  .redshift .rs-stack .rs-home {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1;
+    gap: 6px;
+    padding: 8px;
+    justify-content: center;
+  }
+  .rs-home strong {
+    display: none;
+  }
+  .redshift .rs-home small {
+    font: 600 11px var(--mono);
+    letter-spacing: 0;
+    margin: 0;
+  }
+  .redshift .rs-home span {
+    width: 17px;
+    height: 12px;
+  }
+  .redshift .rs-stack .flight-toggle {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 5px;
+    padding: 8px;
+    align-self: stretch;
+  }
+  .redshift .rs-stack [aria-label="Player card: resume and links"] {
+    gap: 8px;
+    padding: 9px;
+  }
+  .redshift .rs-stack [aria-label="Player card: resume and links"] .pm-btn {
+    width: 26px;
+    min-width: 26px;
+  }
+  body:has(.redshift) .chat-shell[data-game] .chat-launcher-wrap {
+    bottom: calc(12.5rem + env(safe-area-inset-bottom));
+  }
+  body:has(.redshift .rs-target) .chat-shell[data-game] .chat-launcher-wrap {
+    bottom: calc(16rem + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 380px), (max-height: 570px) {
+  .redshift .rs-stack .rs-home span,
+  .redshift .rs-stack .flight-toggle svg,
+  .redshift .rs-stack [aria-label="Player card: resume and links"] .pm-btn {
+    display: none;
+  }
+}
+@media (max-height: 570px) {
+  .redshift .rs-stack {
+    width: 207px;
+  }
+}
+.redshift .pm-stick {
+  background: radial-gradient(circle, #223e53e8, #0b1424e8);
+  border: 1px solid #b4dcff77;
+  box-shadow:
+    0 8px 20px #030c2240,
+    inset 0 0 0 5px #0c1e30;
+}
+.redshift .pm-stick > div:last-child {
+  background: linear-gradient(150deg, #c8faff, #49afcc);
+  box-shadow:
+    0 3px 11px #102536,
+    inset 0 0 0 3px #d2fbff66;
+}
+.redshift .pm-sprint {
+  background: #101c2ef5;
+  color: #ffaf72;
+  border: 2px solid #ff9c6299;
+  box-shadow: 0 6px 16px #04132d40;
+}
+.redshift .pm-sprint[aria-pressed="true"] {
+  background: var(--deck-glow);
+  color: #151722;
+  border-color: #ffd199;
+  box-shadow: 0 0 20px #ff901e88;
+}
+.redshift .rs-console.panel-pop {
+  animation: console-enter 0.24s ease-out;
+}
+@keyframes console-enter {
+  from {
+    transform: translateY(7px) scale(0.994);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .redshift .rs-console.panel-pop {
+    animation: none;
+  }
+}
+.redshift .rs-search {
+  width: 100%;
+  border: var(--deck-stroke);
+  background: #081221;
+  color: white;
+  border-radius: 11px;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  font: 14px var(--font-geist-sans);
+}
+.redshift .rs-search:focus {
+  outline: 2px solid var(--ice);
+}
+.redshift .rs-search::placeholder {
+  color: #afc5df;
+}
+.pad-map {
+  position: relative;
+  width: min(100%, 236px);
+  aspect-ratio: 1;
+  margin: 0 auto 12px;
+  background: radial-gradient(circle, #21405a88 5%, transparent 70%);
+}
+.pad-map svg:first-child:not(button *) {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #90d4ea54;
+}
+.redshift .pad-map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  background: #101d2e;
+  display: grid;
+  place-items: center;
+  border: 1px solid;
+  color: #e1efff;
+  border-radius: 50%;
+  font: 600 12px var(--mono);
+}
+.redshift .pad-map button:hover,
+.redshift .pad-map button[data-preview="true"] {
+  background: var(--deck-glow);
+  color: #09141c;
+  box-shadow: 0 0 20px #ff8a515c;
+  border-color: #ffd7a8 !important;
+}
+.pad-check {
+  display: grid;
+  gap: 9px;
+  margin: 16px 0;
+}
+.pad-check button,
+.redshift .rs-transit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #0a1627;
+  border: var(--deck-stroke);
+  border-radius: 14px;
+  padding: 13px;
+  color: #fff;
+  text-align: left;
+  font-size: 14px;
+}
+.pad-check button:hover {
+  background: #1d354b;
+  border-color: var(--ice);
+}
+.pad-check b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  font: 13px var(--mono);
+  background: #18314a;
+  color: var(--ice);
+}
+.pad-check span {
+  flex: 1;
+}
+.pad-check small {
+  display: block;
+  color: #b3c0d5;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.pad-check button > svg {
+  color: var(--copper);
+}
+.pad-plan section:last-child .actions button {
+  width: 100%;
+  min-height: 44px;
+}
+.redshift .rs-transit {
+  pointer-events: auto;
+  position: absolute;
+  bottom: max(34px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 15px 19px;
+  width: min(92vw, 390px);
+  background: var(--deck-plate);
+  box-shadow: var(--deck-shadow);
+  gap: 16px;
+}
+.rs-transit > svg,
+.rs-transit small {
+  color: var(--ice);
+}
+.rs-transit div {
+  flex: 1;
+}
+.rs-transit b {
+  display: block;
+  font-size: 17px;
+}
+.rs-transit small {
+  font: 10px var(--mono);
+  letter-spacing: 0.18em;
+}
+.rs-transit progress {
+  width: 100%;
+  height: 5px;
+  display: block;
+  margin-top: 7px;
+  accent-color: var(--copper);
+}
+.rs-transit button {
+  color: #131922;
+  background: var(--deck-glow);
+  padding: 10px 17px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+body:has(.rs-transit) .chat-launcher-wrap {
+  display: none;
+}
+.redshift .pm-btn.is-icon[aria-pressed="true"],
+.redshift .pm-tile[aria-current="true"] {
+  border-color: #ffb979aa;
+  background: #ff955a1e;
+  color: #ffbe8d;
+}
+.redshift .pm-panel .pm-key {
+  background: #1e3046;
+  border-color: #90b2d558;
+  color: #d4edf6;
+  border-radius: 7px;
+}
+.redshift .rs-main :is(input, textarea, select) {
+  accent-color: #ff9859;
+  color-scheme: dark;
+}
+.redshift
+  :is(
+    .pm-btn,
+    .pm-cta,
+    .pm-tile,
+    .actions button,
+    .rs-flight button
+  ):active:not(:disabled) {
+  filter: brightness(0.88);
+}

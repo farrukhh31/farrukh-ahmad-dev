@@ -16,7 +16,7 @@ export default function NightStars({ high, still }: { high: boolean; still?: boo
 
   return (
     <group ref={group}>
-      <Stars radius={110} depth={60} count={high ? 3500 : 1200} factor={4} fade speed={still ? 0 : 0.6} />
+      <Stars radius={355} depth={65} count={high ? 3500 : 1200} factor={9} fade speed={still ? 0 : 0.6} />
     </group>
   );
 }

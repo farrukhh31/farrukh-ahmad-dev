@@ -1,3 +1,4 @@
+import { guide, profileQuestion } from "./guide";
 import { NextResponse } from "next/server";
 
 /**
@@ -20,7 +21,6 @@ function bad(error: string, status = 400) {
 
 export async function POST(req: Request) {
   const base = process.env.CHAT_API_URL;
-  if (!base) return bad("The chatbot is not configured yet.", 503);
 
   let body: unknown;
   try {
@@ -28,21 +28,35 @@ export async function POST(req: Request) {
   } catch {
     return bad("Invalid request.");
   }
-  const b = (body ?? {}) as { message?: unknown; history?: unknown; lang?: unknown };
+  const b = (body ?? {}) as {
+    message?: unknown;
+    history?: unknown;
+    lang?: unknown;
+  };
 
   const message = typeof b.message === "string" ? b.message.trim() : "";
   if (!message) return bad("Please type a question.");
-  if (message.length > MAX_MESSAGE) return bad(`Please keep your question under ${MAX_MESSAGE} characters.`);
+  if (message.length > MAX_MESSAGE)
+    return bad(`Please keep your question under ${MAX_MESSAGE} characters.`);
 
   const history: Turn[] = Array.isArray(b.history)
     ? b.history
-        .filter((t): t is Turn => !!t && typeof t === "object" && ["user", "assistant"].includes((t as Turn).role) && typeof (t as Turn).content === "string")
+        .filter(
+          (t): t is Turn =>
+            !!t &&
+            typeof t === "object" &&
+            ["user", "assistant"].includes((t as Turn).role) &&
+            typeof (t as Turn).content === "string",
+        )
         .slice(-MAX_HISTORY)
         .map((t) => ({ role: t.role, content: t.content.slice(0, 600) }))
     : [];
   const lang = b.lang === "ur" || b.lang === "en" ? b.lang : undefined;
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const local = () => NextResponse.json(guide(message, lang === "ur", history));
+  if (!base || profileQuestion.test(message)) return local();
+  const ip =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 
   try {
     const upstream = await fetch(`${base.replace(/\/$/, "")}/api/chat`, {
@@ -60,12 +74,17 @@ export async function POST(req: Request) {
     if (upstream.status === 429) {
       return NextResponse.json(
         { error: "You're sending messages too quickly. Please wait a moment." },
-        { status: 429, headers: { "retry-after": upstream.headers.get("retry-after") ?? "30" } },
+        {
+          status: 429,
+          headers: {
+            "retry-after": upstream.headers.get("retry-after") ?? "30",
+          },
+        },
       );
     }
-    if (!upstream.ok) return bad("The assistant is unavailable right now. Please try again shortly.", 502);
+    if (!upstream.ok) return local();
     return NextResponse.json(await upstream.json());
   } catch {
-    return bad("The assistant is unavailable right now. Please try again shortly.", 502);
+    return local();
   }
 }

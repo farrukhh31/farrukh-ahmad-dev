@@ -109,29 +109,31 @@ export const Projects: Project[] = [
   },
   {
     slug: "developer-portfolio",
-    title: "Developer Portfolio",
+    title: "REDSHIFT — Playable Portfolio",
 
     description:
-      "A modern, interactive portfolio showcasing my projects, skills, certifications, and experience with premium animations, responsive design, and an engaging user experience.",
+      "Fly through a 3D spaceport on rocket boots, take a guided tour, or browse my work in a traditional portfolio. Each of the 11 stations opens a different part of my work.",
 
     image: "/images/portfolio.PNG",
     hoverImage: "/images/portfolio-hover.PNG",
 
     highlight:
-      "Designed to create a memorable first impression with smooth animations, dark/light mode, and an immersive UI that highlights my work effectively.",
+      "I built a shared project library for the 3D world and the web portfolio. Visitors can explore games in Arcade Hall, collect skills in Skill Grove, and watch the showreel in Promo Cinema.",
 
     technologies: [
       "Next.js",
       "React",
       "TypeScript",
       "Tailwind CSS",
+      "Three.js",
+      "React Three Fiber",
       "Framer Motion"
     ],
 
     category: "webdev",
 
-    github: "https://github.com/farrukhh31/My-Portfolio",
-    demo: "https://my-portfolio-tdj6.vercel.app/",
+    github: "https://github.com/farrukhh31/farrukh-ahmad-dev",
+    demo: "https://farrukh-ahmad-dev.vercel.app/",
 
     featured: true,
   },
@@ -190,7 +192,7 @@ export const Projects: Project[] = [
     github: "https://github.com/farrukhh31/emotion-aware-ai-containment-lab",
 
     // Showcase the gameplay/demo video
-    video: "/videos/Hero6-Project",
+    video: "/videos/Hero6-Project.mp4",
     videoLabel: "Watch Demo",
 
     featured: true,

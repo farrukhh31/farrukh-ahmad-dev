@@ -46,7 +46,7 @@ export function useChatController({ autoRead = false }: { autoRead?: boolean } =
     (next: "en" | "ur") => {
       if (next === lang) return;
       speaker.stop();
-      voice.stop();
+      voice.cancel();
       setLang(next);
     },
     [lang, setLang, speaker, voice],

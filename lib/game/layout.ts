@@ -1,8 +1,4 @@
-/**
- * The archipelago: every zone sits on its own floating platform, joined by bridges.
- * This file is the single source of truth for WHERE the player may walk. The visuals in
- * World.tsx and the minimap are drawn from the same data, so they can never disagree.
- */
+import { facilities, LIMIT } from "./port";
 import { ZONES, ZoneId } from "./zones";
 
 /** Platform radius per zone (the Skill Grove needs room for its three orb rings). */
@@ -18,7 +14,6 @@ const DEFAULT_PLATFORM_RADIUS = 7.4;
 export const EDGE_MARGIN = 0.5;
 /** Bridges are drawn 3 wide; the walkable strip is a little narrower so you never hang over the rail. */
 export const BRIDGE_HALF_WIDTH = 1.5;
-const BRIDGE_WALK_HALF = BRIDGE_HALF_WIDTH - 0.4;
 
 export interface Platform {
   id: ZoneId;
@@ -51,7 +46,9 @@ export const PLATFORMS: Platform[] = ZONES.map((z) => ({
   color: z.color,
 }));
 
-export const PLATFORM_BY_ID = Object.fromEntries(PLATFORMS.map((p) => [p.id, p])) as Record<ZoneId, Platform>;
+export const PLATFORM_BY_ID = Object.fromEntries(
+  PLATFORMS.map((p) => [p.id, p]),
+) as Record<ZoneId, Platform>;
 
 function makeBridge(a: Platform, b: Platform): Bridge {
   const dx = b.x - a.x;
@@ -87,11 +84,21 @@ export const BRIDGES: Bridge[] = (() => {
   return out;
 })();
 
-function distToSegment(px: number, pz: number, ax: number, az: number, bx: number, bz: number) {
+function distToSegment(
+  px: number,
+  pz: number,
+  ax: number,
+  az: number,
+  bx: number,
+  bz: number,
+) {
   const abx = bx - ax;
   const abz = bz - az;
   const len2 = abx * abx + abz * abz || 1;
-  const t = Math.max(0, Math.min(1, ((px - ax) * abx + (pz - az) * abz) / len2));
+  const t = Math.max(
+    0,
+    Math.min(1, ((px - ax) * abx + (pz - az) * abz) / len2),
+  );
   return Math.hypot(px - (ax + abx * t), pz - (az + abz * t));
 }
 
@@ -103,15 +110,37 @@ export function onPlatform(x: number, z: number, margin = 0): boolean {
 /** Smallest distance from a point to any bridge centre line. */
 export function distToBridge(x: number, z: number): number {
   let best = Infinity;
-  for (const b of BRIDGES) best = Math.min(best, distToSegment(x, z, b.sx, b.sz, b.ex, b.ez));
+  for (const b of BRIDGES)
+    best = Math.min(best, distToSegment(x, z, b.sx, b.sz, b.ex, b.ez));
   return best;
 }
 
-/** Can the player's centre stand here? (On a platform or on a bridge, not in the void.) */
-export function isWalkable(x: number, z: number): boolean {
-  if (onPlatform(x, z, EDGE_MARGIN)) return true;
-  for (const b of BRIDGES) {
-    if (distToSegment(x, z, b.sx, b.sz, b.ex, b.ez) <= BRIDGE_WALK_HALF) return true;
-  }
-  return false;
+// Render and collision share the same local coordinates. Leave the full
+// collectible ring free around the Skill Grove.
+export function bayOffset(p: Platform) {
+  if (p.id === "plaza") return { u: 6.05, v: -4.34 };
+  const reach = p.id === "skills" ? 12 : p.r;
+  return { u: reach * 0.65, v: -reach * 0.61 };
+}
+export const bays = PLATFORMS.flatMap((p) => {
+  const { u, v } = bayOffset(p),
+    angle = p.id === "plaza" ? 0 : Math.atan2(-p.x, -p.z);
+  return [-1, 1].map((side) => ({
+    id: p.id,
+    x: p.x + side * u * Math.cos(angle) + v * Math.sin(angle),
+    z: p.z - side * u * Math.sin(angle) + v * Math.cos(angle),
+    r: p.id === "plaza" ? 1.43 : 1.79,
+    h: p.id === "comms" ? 5.9 : 5.16,
+  }));
+});
+
+/** The entire spaceport floor is accessible except for installations. */
+export function isWalkable(x: number, z: number) {
+  if (Math.abs(Math.abs(x) - 6.6) < 1.97 && Math.abs(z - 4.78) < 1.98)
+    return false;
+  return (
+    Math.hypot(x, z) <= LIMIT &&
+    !bays.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < (p.r + 0.26) ** 2) &&
+    !facilities.some((p) => Math.hypot(p.x - x, p.z - z) < p.radius)
+  );
 }

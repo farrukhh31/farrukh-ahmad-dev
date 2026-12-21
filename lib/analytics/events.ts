@@ -4,6 +4,7 @@
  * a short label such as "zone:projects" or "oracle:ur".
  */
 export const EVENT_TYPES = [
+  "studio",
   "pageview", // name = route ("/" or "/play")
   "zone", // a world zone was discovered
   "panel", // a zone panel was opened

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#091426"/><stop offset=".48" stop-color="#323252"/><stop offset="1" stop-color="#ea7548"/></linearGradient>
+ <linearGradient id="hull"><stop stop-color="#7597b4"/><stop offset=".43" stop-color="#ffe3c7"/><stop offset=".68" stop-color="#fff3e1"/><stop offset="1" stop-color="#ce8462"/></linearGradient>
+ <linearGradient id="jet" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".32" stop-color="#92ffff"/><stop offset="1" stop-color="#06cfff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="world" x2=".8" y2=".8"><stop stop-color="#ffd38d"/><stop offset=".56" stop-color="#f37a51"/><stop offset="1" stop-color="#a13f45"/></linearGradient>
+ <pattern id="stars" width="134" height="86" patternUnits="userSpaceOnUse"><path d="M12 22h2m35 54h1m47-30h2m20-37h1M43 9h2M6 64h1" stroke="#ffebda" stroke-width="1.5"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h540v330H0z"/><path fill="url(#stars)" d="M0 0h540v248H0z"/>
+<g transform="translate(247 111) rotate(-21)">
+ <ellipse rx="128" ry="16" fill="none" stroke="#ffc997" stroke-width="3" opacity=".5"/>
+ <circle r="72" fill="url(#world)"/>
+ <path d="M-128 0a128 16 0 0 0 256 0" stroke="#ffdaac" stroke-width="4" fill="none"/>
+</g>
+<path fill="#813e47" d="M0 250l114-81 58 16 33 66 57-10 83-36 39 27 36-10 28-57 31-17 61 46v136H0z"/>
+<path fill="#40273b" d="M0 330v-89l174-19 51 40 71 10 38-15 85 29 38-61 83-23v128z"/>
+<path fill="#111a2a" d="M0 330v-62l159-12 97 45 122-5 99-39 63 14v59z"/>
+<g transform="translate(362 138) rotate(28)">
+ <path fill="url(#jet)" d="M-18 72h36L0 235zM-44 81h17l-9 92zM27 81h17l-9 92z"/>
+ <path fill="#192336" d="M-20 56h40l5 20h-50z"/>
+ <path fill="#ff6836" d="M-54 78v-28l36-48h36l36 48v28l-37-17h-34z"/>
+ <rect x="-25" y="-65" width="50" height="130" rx="9" fill="url(#hull)"/>
+ <path fill="#ff6836" d="M-25-57Q-22-86 0-108Q22-86 25-57zM-25 22h50v14h-50z"/>
+ <path stroke="#192336" stroke-width="6" d="M-25-55h50M-25 55h50"/>
+ <circle cy="-21" r="17" fill="#142234"/><circle cy="-21" r="11" fill="#85e9fb"/>
+ <g id="pod"><rect x="-44" y="11" width="17" height="66" rx="8" fill="url(#hull)"/><path fill="#ff693d" d="M-44 29h17v35h-17z"/><path fill="#121e32" d="M-46 74h21v8h-21z"/></g>
+ <use href="#pod" x="71"/>
+</g>
+</svg>

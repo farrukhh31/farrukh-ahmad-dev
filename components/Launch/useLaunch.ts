@@ -1,25 +1,19 @@
 "use client";
-
 import { useEffect, useState } from "react";
-
 export default function useLaunch() {
   const [open, setOpen] = useState(false);
-
   useEffect(() => {
-    const launched = sessionStorage.getItem("portfolio-launch");
-
-    if (launched) {
-      setOpen(true);
-    }
+    let skip = Boolean(location.hash);
+    try {
+      skip ||= !!sessionStorage.getItem("portfolio-launch");
+    } catch {}
+    if (skip) setOpen(true);
   }, []);
-
   function enterPortfolio() {
-    sessionStorage.setItem("portfolio-launch", "true");
+    try {
+      sessionStorage.setItem("portfolio-launch", "true");
+    } catch {}
     setOpen(true);
   }
-
-  return {
-    open,
-    enterPortfolio,
-  };
+  return { open, enterPortfolio };
 }

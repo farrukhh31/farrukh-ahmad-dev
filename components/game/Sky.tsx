@@ -3,13 +3,21 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { atmosphere, blend, mixNum, motion, NUM, PAL, SUN_DIR } from "@/lib/game/atmosphere";
+import {
+  atmosphere,
+  blend,
+  mixNum,
+  motion,
+  NUM,
+  PAL,
+  SUN_DIR,
+} from "@/lib/game/atmosphere";
 
 const vertex = /* glsl */ `
   varying vec3 vDir;
   void main() {
     vDir = normalize(position);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * position, 1.0);
   }
 `;
 
@@ -33,6 +41,20 @@ const fragment = /* glsl */ `
     float ribbon = smoothstep(0.55, 1.0, band) * smoothstep(0.05, 0.3, dir.y) * (1.0 - smoothstep(0.35, 0.8, dir.y));
     vec3 aur = mix(vec3(0.13, 0.83, 0.93), vec3(0.55, 0.36, 0.96), 0.5 + 0.5 * sin(dir.x * 3.0 + uTime * 0.2));
     col += aur * ribbon * 0.45 * uAurora;
+
+    // One short meteor pass every seven seconds, in a different sector each time.
+    float phase = mod(uTime, 7.0);
+    if (phase < 1.6 && uDay < .99) {
+      float angle = floor(uTime/7.0)*2.4;
+      vec3 forward = vec3(sin(angle),0.,-cos(angle));
+      vec3 right = vec3(cos(angle),0.,sin(angle));
+      vec2 v = vec2(dot(dir,right),dir.y) - vec2(phase*.55-.42,.53-phase*.26);
+      vec2 axis = normalize(vec2(.55,-.26));
+      float along = dot(v, axis);
+      float glow = 1.0-smoothstep(.0005,.0035,abs(dot(v,vec2(-axis.y,axis.x))));
+      glow *= smoothstep(-.31,0.,along)*(1.0-smoothstep(0.,.006,along));
+      col += vec3(.52,.87,1.) * glow * smoothstep(.0,.2,phase)*(1.-smoothstep(1.1,1.6,phase)) * (1.-uDay) * step(.4,dot(dir,forward));
+    }
 
     // sun (day) / moon (night) with soft halo
     float s = max(dot(dir, normalize(uSunDir)), 0.0);
@@ -75,7 +97,7 @@ export default function Sky() {
 
   return (
     <mesh renderOrder={-10} frustumCulled={false}>
-      <sphereGeometry args={[240, 48, 32]} />
+      <sphereGeometry args={[415, 48, 32]} />
       <shaderMaterial
         ref={mat}
         vertexShader={vertex}

@@ -38,7 +38,7 @@ function load() {
   const p = filePath();
   if (!p) return;
   try {
-    const raw = JSON.parse(fs.readFileSync(p, "utf8")) as {
+    const raw = JSON.parse(fs.readFileSync(/*turbopackIgnore: true*/ p, "utf8")) as {
       since?: number;
       days?: Record<string, { events: Record<string, number>; visitors: string[]; pageviews: number }>;
     };
@@ -59,7 +59,7 @@ function scheduleSave() {
     try {
       const out: Record<string, unknown> = {};
       for (const [d, b] of days) out[d] = { events: b.events, visitors: [...b.visitors], pageviews: b.pageviews };
-      fs.writeFileSync(p, JSON.stringify({ since: startedAt.value, days: out }));
+      fs.writeFileSync(/*turbopackIgnore: true*/ p, JSON.stringify({ since: startedAt.value, days: out }));
     } catch {
       /* analytics must never break the site */
     }

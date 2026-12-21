@@ -10,12 +10,12 @@ export default function AuroraBackground() {
 
   const stars = useMemo(
     () =>
-      Array.from({ length: 14 }, () => ({
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: 1 + Math.random() * 2,
-        duration: 2 + Math.random() * 4,
-        delay: Math.random() * 4,
+      Array.from({ length: 14 }, (_, i) => ({
+        left: (13 + i * 37.21) % 100,
+        top: (7 + i * i * 9.17) % 100,
+        size: 1 + (i * 0.73) % 2,
+        duration: 2 + (i * 1.39) % 4,
+        delay: (i * 0.63) % 4,
       })),
     []
   );

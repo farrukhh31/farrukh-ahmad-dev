@@ -1,196 +1,244 @@
 "use client";
+import { ParticleTools, useParticles } from "@/components/Launch/ParticleTools";
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  Download,
+  Gamepad2,
+  MapPin,
+  Mail,
+  Sun,
+  Moon,
+  Hand,
+  Compass,
+  RotateCcw,
+  ChevronsUp,
+  ChevronDown,
+  Orbit,
+  MoveHorizontal,
+} from "lucide-react";
+import { ZONES } from "@/lib/game/zones";
+import { useGame } from "@/lib/game/store";
+import Horizon from "./Horizon";
+const AvatarPreview = dynamic(() => import("./AvatarPreview"), { ssr: false });
 
-import ModeLink from "@/components/PlayCTA/ModeLink";
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronsRight, Compass, Gamepad2, Layers, Map as MapIcon, Trophy } from "lucide-react";
-import Logo from "./Logo";
-import { initSfx, sfx } from "@/lib/game/audio";
-import { ACHIEVEMENTS, TOTAL_SKILLS, TOTAL_ZONES } from "@/lib/game/achievements";
-import { useEnterTransition } from "./EnterTransition";
-
-type Props = {
-  onEnter: () => void;
-};
-
-const STATS = [
-  { icon: MapIcon, label: "Zones", value: TOTAL_ZONES, color: "#22d3ee" },
-  { icon: Layers, label: "Skills", value: TOTAL_SKILLS, color: "#34d399" },
-  { icon: Trophy, label: "Trophies", value: ACHIEVEMENTS.length, color: "#fbbf24" },
-];
-
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.6, ease: "easeOut" as const },
-});
-
-export default function LaunchCard({ onEnter }: Props) {
-  const { go, overlay } = useEnterTransition();
-
+function LocalTime() {
+  const [time, set] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Karachi",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+    const sync = () => set(fmt.format(new Date()));
+    sync();
+    const id = setInterval(sync, 15000);
+    return () => clearInterval(id);
+  }, []);
   return (
-    <>
-      {overlay}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 36 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ duration: 0.9, ease: "easeOut" }}
-        className="hud-glow relative w-full max-w-2xl"
-      >
-        {/* animated gradient frame with cut corners */}
-        <div className="aura-card hud-clip">
-          <div className="hud-clip hud-scan relative overflow-hidden bg-[#050914]/[0.98] px-5 pb-6 pt-4 sm:px-9 sm:pb-8 sm:pt-5">
-            {/* ambient glows */}
-            <span aria-hidden className="aura-blob pointer-events-none absolute -right-14 -top-16 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
-            <span aria-hidden className="aura-blob pointer-events-none absolute -bottom-20 -left-14 h-56 w-56 rounded-full bg-violet-500/25 blur-3xl [animation-delay:-4s]" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-cyan-300/70 to-transparent" />
+    <span className="port-time">
+      <MapPin size={14} />
+      Karachi, PK <time>{time}</time>
+    </span>
+  );
+}
 
-            {/* HUD status bar */}
-            <motion.div
-              {...rise(0.15)}
-              className="relative flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.28em] text-slate-500"
+export default function LaunchCard({ onEnter }: { onEnter: () => void }) {
+  const particles = useParticles();
+  const [night, setNight] = useState(false);
+  const [wave, setWave] = useState(0),
+    [boost, setBoost] = useState(0),
+    [reset, setReset] = useState(0);
+  const [zone, setZone] = useState(ZONES[0]);
+  const [ready, setReady] = useState(false);
+  const visited = useGame((s) => s.visited);
+  const reduced = useGame((s) => s.motionPref === "reduce");
+  const [lighting, changeLighting] = useState(false);
+  const params = new URLSearchParams();
+  if (zone.id !== "plaza") {
+    params.set("zone", zone.id);
+    params.set("view", "panel");
+  }
+  if (lighting) params.set("light", night ? "night" : "day");
+  const href = "/play" + (params.size ? "?" + params : "");
+  const count = ZONES.filter((z) => visited[z.id]).length;
+  return (
+    <div
+      className="island-shell"
+      onPointerMove={(e) => {
+        if (
+          e.pointerType !== "mouse" ||
+          reduced ||
+          e.buttons ||
+          matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        const el = e.currentTarget,
+          r = el.getBoundingClientRect();
+        el.style.setProperty(
+          "--pitch",
+          (0.5 - (e.clientY - r.top) / r.height) * 3 + "deg",
+        );
+        el.style.setProperty(
+          "--yaw",
+          ((e.clientX - r.left) / r.width - 0.5) * 4 + "deg",
+        );
+      }}
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty("--pitch");
+        e.currentTarget.style.removeProperty("--yaw");
+      }}
+    >
+      <article className="island-pass" data-night={night} data-calm={reduced}>
+        <header className="port-bar">
+          <strong>
+            <i aria-hidden />
+            REDSHIFT
+          </strong>
+          <div>
+            <LocalTime />
+            <button
+              aria-label={night ? "Show daytime" : "Show nighttime"}
+              title="Change lighting"
+              onClick={() => {
+                setNight(!night);
+                changeLighting(true);
+              }}
             >
-              <span className="inline-flex items-center gap-2 text-emerald-300/90">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400/70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                </span>
-                System online
-              </span>
-              <span>FA // Portfolio</span>
-            </motion.div>
-
-            {/* player identity */}
-            <div className="relative mt-6 flex flex-col items-center gap-5 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
-              <div className="shrink-0">
-                <Logo />
-              </div>
-
-              <div className="min-w-0 flex-1">
-                <motion.p {...rise(0.35)} className="font-mono text-[10px] uppercase tracking-[0.35em] text-cyan-300/80">
-                  Player one · Ready
-                </motion.p>
-
-                <motion.h1
-                  {...rise(0.5)}
-                  className="mt-1 bg-linear-to-r from-white via-cyan-200 to-violet-300 bg-clip-text text-3xl font-black leading-tight tracking-tight text-transparent sm:text-4xl md:text-[2.75rem]"
-                >
-                  Farrukh Ahmad
-                </motion.h1>
-
-                <motion.div {...rise(0.65)} className="mt-3 flex flex-wrap justify-center gap-1.5 sm:justify-start">
-                  {["Full Stack", "Game Dev", "DevOps"].map((role) => (
-                    <span
-                      key={role}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-300"
-                    >
-                      {role}
-                    </span>
-                  ))}
-                </motion.div>
-              </div>
+              {night ? <Sun /> : <Moon />}
+            </button>
+          </div>
+        </header>
+        <div className="port-window">
+          <Horizon />
+          <div className="port-copy">
+            <div className="port-kicker">
+              Full stack <i /> Game dev <i /> DevOps
             </div>
-
-            {/* profile sync bar */}
-            <motion.div {...rise(0.8)} className="relative mt-6">
-              <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500">
-                <span>Profile sync</span>
-                <span className="text-cyan-300">100%</span>
-              </div>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/8">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ delay: 1, duration: 1.4, ease: "easeOut" }}
-                  className="bar-shine h-full rounded-full bg-linear-to-r from-cyan-400 via-sky-400 to-violet-500 shadow-[0_0_14px_rgba(34,211,238,.7)]"
-                />
-              </div>
-            </motion.div>
-
-            {/* stat tiles */}
-            <motion.div {...rise(0.95)} className="relative mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-              {STATS.map(({ icon: Icon, label, value, color }) => (
-                <div
-                  key={label}
-                  className="rounded-xl border border-white/8 bg-white/[0.035] px-2 py-2.5 text-center sm:py-3"
-                >
-                  <Icon size={14} className="mx-auto" style={{ color }} />
-                  <p className="mt-1 text-xl font-bold leading-none text-white sm:text-2xl">{value}</p>
-                  <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.25em] text-slate-500">{label}</p>
-                </div>
-              ))}
-            </motion.div>
-
-            <motion.p {...rise(1.05)} className="relative mx-auto mt-5 max-w-lg text-center text-sm leading-6 text-slate-400">
-              Modern web apps, immersive game experiences and scalable software, built with clean design and
-              thoughtful engineering.
-            </motion.p>
-
-            {/* mode select */}
-            <motion.div {...rise(1.2)} className="relative">
-              <div className="mt-6 flex items-center gap-3">
-                <span className="h-px flex-1 bg-linear-to-r from-transparent to-white/15" />
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.35em] text-slate-400">Select mode</p>
-                <span className="h-px flex-1 bg-linear-to-l from-transparent to-white/15" />
-              </div>
-
-              <div className="mt-4 grid gap-3 text-left sm:grid-cols-2">
-                <ModeLink
-                  href="/tour"
-                  onClick={(e) => go(e, "tour", "/tour")}
-                  className="group relative overflow-hidden rounded-2xl border border-cyan-400/25 bg-linear-to-br from-cyan-500/15 to-sky-500/5 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-cyan-300/70 hover:shadow-[0_18px_40px_-18px_rgba(34,211,238,.6)] sm:p-5"
-                >
-                  <span className="absolute right-4 top-3 font-mono text-[11px] font-bold tracking-widest text-cyan-300/40">01</span>
-                  <Compass size={24} className="text-cyan-300 transition-transform duration-500 group-hover:rotate-45" />
-                  <p className="mt-3 text-base font-semibold text-white">Scroll the tour</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">A guided flight over the archipelago. Just scroll.</p>
-                  <p className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.25em] text-cyan-300">
-                    Guided <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-                  </p>
-                </ModeLink>
-
-                <ModeLink
-                  href="/play"
-                  onClick={(e) => go(e, "play", "/play")}
-                  className="group relative overflow-hidden rounded-2xl border border-violet-400/25 bg-linear-to-br from-violet-500/15 to-fuchsia-500/5 p-4 transition duration-300 hover:-translate-y-0.5 hover:border-violet-300/70 hover:shadow-[0_18px_40px_-18px_rgba(139,92,246,.7)] sm:p-5"
-                >
-                  <span className="absolute right-4 top-3 font-mono text-[11px] font-bold tracking-widest text-violet-300/40">02</span>
-                  <Gamepad2 size={24} className="text-violet-300 transition-transform duration-500 group-hover:-rotate-12" />
-                  <p className="mt-3 text-base font-semibold text-white">Explore the archipelago</p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">Walk the islands, collect skills and earn XP.</p>
-                  <p className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.25em] text-violet-300">
-                    Free roam <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
-                  </p>
-                </ModeLink>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  initSfx();
-                  sfx.click();
-                  onEnter();
-                }}
-                className="group mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+            <h1 tabIndex={-1}>
+              Farrukh <br />
+              Ahmad<span>.</span>
+            </h1>
+            <p>Explore my work on rocket boots, or let me show you around.</p>
+            <label className="port-pick">
+              <Orbit size={17} />
+              <span>Start at</span>
+              <b>{zone.name}</b>
+              <ChevronDown size={15} />
+              <select
+                aria-label="Starting station"
+                value={zone.id}
+                onChange={(e) =>
+                  setZone(
+                    ZONES.find((z) => z.id === e.target.value) ?? ZONES[0],
+                  )
+                }
               >
-                <ChevronsRight size={15} className="transition-transform group-hover:translate-x-1" />
-                Skip · Recruiter mode, just the facts
-              </button>
-            </motion.div>
-
-            {/* footer */}
-            <motion.div
-              {...rise(1.4)}
-              className="relative mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-600"
-            >
-              <span>Next.js</span>
-              <span>•</span>
-              <span>TypeScript</span>
-              <span>•</span>
-              <span>Framer Motion</span>
-            </motion.div>
+                {ZONES.map((z) => (
+                  <option key={z.id} value={z.id}>
+                    {z.name} · {z.section}
+                    {visited[z.id] ? " ✓" : ""}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="port-paths">
+              <Link prefetch={false} href={href}>
+                <Gamepad2 />
+                Enter spaceport
+                <ArrowRight />
+              </Link>
+              <Link
+                prefetch={false}
+                href={
+                  lighting
+                    ? "/tour?light=" + (night ? "night" : "day")
+                    : "/tour"
+                }
+              >
+                <Compass />
+                Guided tour
+              </Link>
+            </div>
+          </div>
+          <div className="port-view" data-ready={ready}>
+            <AvatarPreview
+              night={night}
+              wave={wave}
+              boost={boost}
+              reset={reset}
+              subject={particles.subject}
+              pulse={particles.pulse}
+              select={particles.select}
+              onReady={setReady}
+              calm={reduced}
+            />
+            {ready && (
+              <div className="port-tools" data-active={!!particles.subject}>
+                {particles.subject && (
+                  <small className="bead-hint">
+                    Sweep to scatter · Hold for more
+                  </small>
+                )}
+                {!particles.subject && (
+                  <>
+                    <span>
+                      <MoveHorizontal />
+                      Drag to rotate
+                    </span>
+                    <button
+                      aria-label="Wave"
+                      title="Wave"
+                      onClick={() => setWave((n) => n + 1)}
+                    >
+                      <Hand />
+                    </button>
+                    <button
+                      aria-label="Test rocket boots"
+                      title="Test rocket boots"
+                      onClick={() => setBoost((n) => n + 1)}
+                    >
+                      <ChevronsUp />
+                    </button>
+                    <button
+                      aria-label="Reset 3D view"
+                      title="Reset 3D view"
+                      onClick={() => setReset((n) => n + 1)}
+                    >
+                      <RotateCcw />
+                    </button>
+                  </>
+                )}
+                <ParticleTools tools={particles} />
+              </div>
+            )}
           </div>
         </div>
-      </motion.div>
-    </>
+        <footer className="port-foot">
+          <button onClick={onEnter}>
+            Standard portfolio <ArrowUpRight />
+          </button>
+          <a href="#Recruiter" onClick={onEnter}>
+            Recruiter <ArrowUpRight />
+          </a>
+          {count > 0 && (
+            <span className="port-progress">
+              {count} / {ZONES.length} visited
+            </span>
+          )}
+          <a href="/Farrukh_Ahmad_Resume.pdf" download>
+            <Download />
+            Résumé
+          </a>
+          <a href="mailto:afarrukh553@gmail.com">
+            <Mail />
+            Email
+          </a>
+        </footer>
+      </article>
+    </div>
   );
 }

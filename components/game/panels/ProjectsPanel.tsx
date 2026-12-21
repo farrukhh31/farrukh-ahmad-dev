@@ -1,9 +1,14 @@
 "use client";
+import { askProject } from "@/components/Companion/state";
+import { useGame } from "@/lib/game/store";
+import PlayDemo from "@/components/Arcade/PlayDemo";
 
-import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, Code2, ExternalLink, Play, Search } from "lucide-react";
+import { useShelf } from "./shelf";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { Projects, type Project } from "@/components/Projects/Projects-s";
-import { Card, Chip, Eyebrow, SafeImg } from "./shared";
+import { useSelection } from "./selection";
+import { SafeImg } from "./shared";
 
 type Filter = "all" | Project["category"];
 type Sort = "featured" | "az" | "custom";
@@ -18,128 +23,298 @@ const CATEGORY = {
 function VideoBox({ src }: { src: string }) {
   const [failed, setFailed] = useState(false);
   if (failed) {
-    return <p className="mt-3 rounded-xl border border-dashed border-white/10 p-3 text-xs text-slate-500">Video file not found at {src}. Add it to /public/videos to enable playback.</p>;
+    return (
+      <p className="mt-3 rounded-xl border border-dashed border-white/10 p-3 text-xs text-slate-500">
+        Video file not found at {src}. Add it to /public/videos to enable
+        playback.
+      </p>
+    );
   }
-  return <video src={src} controls preload="metadata" onError={() => setFailed(true)} className="mt-3 aspect-video w-full rounded-xl bg-black" />;
+  return (
+    <video
+      src={src}
+      controls
+      preload="metadata"
+      onError={() => setFailed(true)}
+      className="mt-3 aspect-video w-full rounded-xl bg-black"
+    />
+  );
 }
 
 export default function ProjectsPanel() {
+  const { saved, toggle } = useShelf();
+  const [only, setOnly] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("featured");
-  const [order, setOrder] = useState<string[]>(() => Projects.map((p) => p.slug));
+  const [order, setOrder] = useState<string[]>(() =>
+    Projects.map((p) => p.slug),
+  );
   const [playing, setPlaying] = useState<string | null>(null);
 
-  const categories = useMemo(() => Array.from(new Set(Projects.map((p) => p.category))), []);
+  const categories = useMemo(
+    () => Array.from(new Set(Projects.map((p) => p.category))),
+    [],
+  );
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     let out = Projects.filter(
       (p) =>
+        (!only || saved.includes(p.slug)) &&
         (filter === "all" || p.category === filter) &&
-        (!q || [p.title, p.description, ...p.technologies].join(" ").toLowerCase().includes(q)),
+        (!q ||
+          [p.title, p.description, ...p.technologies]
+            .join(" ")
+            .toLowerCase()
+            .includes(q)),
     );
-    if (sort === "az") out = [...out].sort((a, b) => a.title.localeCompare(b.title));
-    else if (sort === "featured") out = [...out].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-    else out = [...out].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+    if (sort === "az")
+      out = [...out].sort((a, b) => a.title.localeCompare(b.title));
+    else if (sort === "featured")
+      out = [...out].sort(
+        (a, b) => Number(!!b.featured) - Number(!!a.featured),
+      );
+    else
+      out = [...out].sort(
+        (a, b) => order.indexOf(a.slug) - order.indexOf(b.slug),
+      );
     return out;
-  }, [query, filter, sort, order]);
+  }, [query, filter, sort, order, only, saved]);
 
-  const move = (slug: string, dir: -1 | 1) =>
-    setOrder((o) => {
-      const i = o.indexOf(slug);
-      const j = i + dir;
-      if (i < 0 || j < 0 || j >= o.length) return o;
-      const next = [...o];
-      [next[i], next[j]] = [next[j], next[i]];
-      return next;
-    });
-
+  const selected = useSelection((s) => s.project),
+    p = list.find((x) => x.slug === selected) ?? list[0];
+  const [alt, showAlt] = useState(false);
+  const index = list.indexOf(p);
+  useEffect(() => {
+    if (p && selected !== p.slug) useSelection.setState({ project: p.slug });
+  }, [p, selected]);
+  function select(slug: string) {
+    useSelection.setState({ project: slug });
+    setPlaying(null);
+    showAlt(false);
+  }
   return (
     <div>
-      <Eyebrow color="#f472b6">Insert coin</Eyebrow>
-      <h3 className="mt-2 text-xl font-semibold text-white">{Projects.length} cabinets on the floor</h3>
-
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <label className="relative min-w-[180px] flex-1">
-          <span className="sr-only">Search projects</span>
-          <Search size={14} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+      <div className="tools">
+        <label className="lookup">
+          <Search size={16} />
           <input
+            type="search"
+            aria-label="Search projects"
+            placeholder="Search projects or tech"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects or tech…"
-            className="w-full rounded-2xl border border-white/10 bg-white/5 py-2.5 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 transition focus:border-pink-400/60 focus:bg-white/[0.07] focus:outline-none focus:ring-4 focus:ring-pink-400/10"
           />
         </label>
-        <label className="flex items-center gap-2 text-xs text-slate-400">
-          Order
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="rounded-xl border border-white/10 bg-slate-900 px-2.5 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-pink-400/30">
-            <option value="featured">Featured first</option>
-            <option value="az">A → Z</option>
-            <option value="custom">My custom order</option>
-          </select>
-        </label>
+        <select
+          aria-label="Order projects"
+          value={sort}
+          onChange={(e) => setSort(e.target.value as Sort)}
+        >
+          <option value="featured">Featured first</option>
+          <option value="az">A to Z</option>
+          <option value="custom">Custom order</option>
+        </select>
+        <button aria-pressed={only} onClick={() => setOnly(!only)}>
+          ★ Saved ({saved.length})
+        </button>
       </div>
-
-      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        <Chip active={filter === "all"} onClick={() => setFilter("all")}>All ({Projects.length})</Chip>
-        {categories.map((c) => (
-          <Chip key={c} color={CATEGORY[c].color} active={filter === c} onClick={() => setFilter(c)}>
-            {CATEGORY[c].label} ({Projects.filter((p) => p.category === c).length})
-          </Chip>
+      <div className="tabs">
+        {(["all", ...categories] as Filter[]).map((c) => (
+          <button
+            key={c}
+            aria-pressed={filter === c}
+            onClick={() => setFilter(c)}
+          >
+            {c === "all" ? "All projects" : CATEGORY[c].label}
+          </button>
         ))}
       </div>
-      {sort === "custom" && <p className="mt-2 text-xs text-slate-500">Use the arrows on each card to reorder your list.</p>}
+      {only && saved.length > 0 && (
+        <div className="rs-strip">
+          <button
+            onClick={() => {
+              const projects = Projects.filter((p) =>
+                saved.includes(p.slug),
+              ).map((p) =>
+                [
+                  p.title,
+                  p.technologies.join(" · "),
+                  p.demo || p.github || location.origin + "/#" + p.slug,
+                ].join("\n"),
+              );
+              const url = URL.createObjectURL(
+                new Blob([projects.join("\n\n")], { type: "text/plain" }),
+              );
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = "Farrukh-shortlist.txt";
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 3000);
+            }}
+          >
+            Export saved list ↓
+          </button>
+        </div>
+      )}
+      {list.length === 0 && (
+        <p className="mt-8 text-center text-sm text-slate-500">
+          No projects match that search.
+        </p>
+      )}
 
-      {list.length === 0 && <p className="mt-8 text-center text-sm text-slate-500">No projects match that search.</p>}
-
-      <ul className="mt-5 grid gap-4 md:grid-cols-2">
-        {list.map((p, i) => {
-          const cat = CATEGORY[p.category];
-          const hero = i === 0 && sort === "featured" && !!p.featured && list.length > 1;
-          return (
-            <Card as="li" tilt key={p.slug} accent={cat.color} index={Math.min(i, 8)} className={`flex flex-col ${hero ? "md:col-span-2" : ""}`}>
-              <div className={`relative overflow-hidden ${hero ? "md:flex" : ""}`}>
-                <div className={`relative overflow-hidden ${hero ? "md:w-[46%] md:shrink-0" : ""}`}>
-                  <SafeImg src={p.image} alt={p.title} color={cat.color} className={`w-full ${hero ? "h-48 md:h-full md:min-h-[260px]" : "h-40"}`} />
-                  <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060a16]/80 via-transparent to-transparent" />
-                  <div className="absolute left-3 top-3 flex items-center gap-2">
-                    <Chip color={cat.color}>{cat.label}</Chip>
-                    {p.featured && <span className="rounded-full bg-amber-300/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-950">Featured</span>}
-                  </div>
-                </div>
-
-                <div className="min-w-0 flex-1 p-4 sm:p-5">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className={`font-semibold tracking-tight text-white ${hero ? "text-xl" : "text-base"}`}>{p.title}</h3>
-                    {sort === "custom" && (
-                      <div className="flex shrink-0 gap-1">
-                        <button onClick={() => move(p.slug, -1)} aria-label={`Move ${p.title} up`} className="grid h-7 w-7 place-items-center rounded-lg bg-white/5 text-slate-300 hover:bg-white/10"><ArrowUp size={13} /></button>
-                        <button onClick={() => move(p.slug, 1)} aria-label={`Move ${p.title} down`} className="grid h-7 w-7 place-items-center rounded-lg bg-white/5 text-slate-300 hover:bg-white/10"><ArrowDown size={13} /></button>
-                      </div>
-                    )}
-                  </div>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">{p.description}</p>
-                  {p.highlight && <p className="mt-2 border-l-2 pl-3 text-xs italic leading-relaxed text-slate-400" style={{ borderColor: `${cat.color}88` }}>{p.highlight}</p>}
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    {p.technologies.map((t) => <Chip key={t}>{t}</Chip>)}
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2 text-xs">
-                    {p.video && (
-                      <button onClick={() => setPlaying(playing === p.slug ? null : p.slug)} className="flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-semibold text-white transition hover:brightness-125" style={{ background: `linear-gradient(135deg, ${cat.color}66, ${cat.color}33)`, boxShadow: `0 0 20px ${cat.color}33` }}>
-                        <Play size={12} /> {playing === p.slug ? "Hide video" : (p.videoLabel ?? "Watch video")}
-                      </button>
-                    )}
-                    {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-slate-200 transition hover:bg-white/10"><Code2 size={12} /> Source</a>}
-                    {p.demo && <a href={p.demo} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-slate-200 transition hover:bg-white/10"><ExternalLink size={12} /> Live demo</a>}
-                  </div>
-                  {p.video && playing === p.slug && <VideoBox src={p.video} />}
-                </div>
+      {p && (
+        <>
+          <div
+            className="station-strip"
+            role="group"
+            aria-label="Project previews"
+          >
+            {list.map((item, i) => (
+              <button
+                key={item.slug}
+                aria-pressed={item === p}
+                title={item.title}
+                onClick={() => select(item.slug)}
+              >
+                <SafeImg src={item.image} alt="" />
+                <span>
+                  {String(i + 1).padStart(2, "0")} ·{" "}
+                  {item.title.split(" - ")[0]}
+                </span>
+              </button>
+            ))}
+          </div>
+          <div className="spread showcase" key={p.slug}>
+            <div>
+              {playing === p.slug && p.video ? (
+                <VideoBox src={p.video} />
+              ) : (
+                <SafeImg
+                  key={p.slug + alt}
+                  className="feature"
+                  src={alt && p.hoverImage ? p.hoverImage : p.image}
+                  alt={p.title}
+                />
+              )}
+              <div className="actions">
+                <button
+                  aria-label="Previous project"
+                  onClick={() =>
+                    select(list[(index + list.length - 1) % list.length].slug)
+                  }
+                >
+                  ←
+                </button>
+                <small>
+                  {index + 1} / {list.length}
+                </small>
+                <button
+                  aria-label="Next project"
+                  onClick={() => select(list[(index + 1) % list.length].slug)}
+                >
+                  →
+                </button>
+                {p.hoverImage && playing !== p.slug && (
+                  <button onClick={() => showAlt(!alt)}>
+                    {alt ? "Cover" : "Second view"}
+                  </button>
+                )}
+                {p.video && (
+                  <button
+                    onClick={() =>
+                      setPlaying(playing === p.slug ? null : p.slug)
+                    }
+                  >
+                    {playing === p.slug ? "Close video" : "Watch demo"}
+                  </button>
+                )}
               </div>
-            </Card>
-          );
-        })}
-      </ul>
+            </div>
+            <div className="inspect">
+              <div className="kicker">{CATEGORY[p.category].label}</div>
+              <h3>{p.title.split(" - ")[0]}</h3>
+              <p>{p.description}</p>
+              <h4>Technology</h4>
+              <p>{p.technologies.join(" · ")}</p>
+              {p.highlight && (
+                <details>
+                  <summary>Development notes</summary>
+                  <p>{p.highlight}</p>
+                </details>
+              )}
+              <div className="actions">
+                <button onClick={()=>{useGame.getState().openZonePanel(null);askProject(p.slug)}}>Ask Orbit</button>
+                <PlayDemo slug={p.slug} onOpen={()=>setPlaying(null)}/>
+                <button
+                  className="primary"
+                  aria-pressed={saved.includes(p.slug)}
+                  onClick={() => toggle(p.slug)}
+                >
+                  {saved.includes(p.slug) ? "★ Saved" : "☆ Save"}
+                </button>
+                {p.github && (
+                  <a href={p.github} target="_blank" rel="noreferrer">
+                    Source ↗
+                  </a>
+                )}
+                {p.demo && (
+                  <a href={p.demo} target="_blank" rel="noreferrer">
+                    Live demo ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+          {list.map((item, i) => (
+            <div className="project-row" key={item.slug}>
+              <button
+                className="line"
+                aria-pressed={item === p}
+                onClick={(e) => {
+                  select(item.slug);
+                  e.currentTarget.closest(".rs-content")?.scrollTo(0, 0);
+                }}
+              >
+                {String(i + 1).padStart(2, "0")} &nbsp; {item.title}
+                <small>↗</small>
+              </button>
+              {sort === "custom" && (
+                <>
+                  {([-1, 1] as const).map((d) => (
+                    <button
+                      key={d}
+                      aria-label={
+                        "Move " + item.title + (d === 1 ? " down" : " up")
+                      }
+                      disabled={!list[i + d]}
+                      onClick={() => {
+                        const target = list[i + d].slug;
+                        setOrder((o) =>
+                          o.map((x) =>
+                            x === item.slug
+                              ? target
+                              : x === target
+                                ? item.slug
+                                : x,
+                          ),
+                        );
+                      }}
+                    >
+                      {d === 1 ? (
+                        <ArrowDown size={16} />
+                      ) : (
+                        <ArrowUp size={16} />
+                      )}
+                    </button>
+                  ))}
+                </>
+              )}
+            </div>
+          ))}
+        </>
+      )}
     </div>
   );
 }

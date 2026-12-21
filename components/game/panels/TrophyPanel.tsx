@@ -1,63 +1,139 @@
 "use client";
-
-import { ExternalLink, Lock, Trophy } from "lucide-react";
+import { useState } from "react";
+import { Search, Award } from "lucide-react";
 import { certificates } from "@/components/certificates/certificatesData";
-import { Card, Chip, Eyebrow, ProgressBar, Ring } from "./shared";
-
-const GOLD = "#f59e0b";
-
+const archive = [...certificates].sort(
+  (a, b) => Number(!!b.pdf && b.pdf !== "#") - Number(!!a.pdf && a.pdf !== "#"),
+);
 export default function TrophyPanel() {
-  const done = certificates.filter((c) => c.status === "completed").length;
+  const [q, search] = useState(""),
+    [done, filter] = useState(false),
+    [id, pick] = useState(""),
+    [zoom, setZoom] = useState(false);
+  const list = archive.filter(
+    (c) =>
+      (!done || c.status === "completed") &&
+      [c.title, c.issuer, c.year, ...c.skills]
+        .join(" ")
+        .toLowerCase()
+        .includes(q.toLowerCase().trim()),
+  );
+  const c = list.find((v) => v.id === id) ?? list[0];
+  const file = c?.pdf && c.pdf !== "#" ? c.pdf : null;
   return (
     <div>
-      <Card accent={GOLD} lift={false} className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-5">
-          <Ring value={(done / Math.max(1, certificates.length)) * 100} color={GOLD} size={84} stroke={7} label="Trophies unlocked">
-            <span className="text-base">{done}/{certificates.length}</span>
-          </Ring>
-          <div className="min-w-[180px] flex-1">
-            <Eyebrow color={GOLD}>Trophy room</Eyebrow>
-            <p className="mt-2 text-lg font-semibold text-white">{done} unlocked, {certificates.length - done} to go</p>
-            <p className="mt-1 text-xs text-slate-400">Completed certificates shine. In-progress ones stay locked until they are earned.</p>
+      <div className="tools">
+        <label className="lookup">
+          <Search size={16} />
+          <input
+            type="search"
+            value={q}
+            aria-label="Search credentials"
+            onChange={(e) => search(e.target.value)}
+            placeholder="Issuer, skill or year"
+          />
+        </label>
+        <button aria-pressed={done} onClick={() => filter(!done)}>
+          Completed only
+        </button>
+      </div>
+      {c ? (
+        <>
+          <div className="station-stats">
+            <strong>
+              {list.indexOf(c) + 1} / {list.length}
+            </strong>{" "}
+            credentials
+            <button
+              onClick={() => {
+                pick(
+                  list[(list.indexOf(c) - 1 + list.length) % list.length].id,
+                );
+                setZoom(false);
+              }}
+            >
+              ← Previous
+            </button>
+            <button
+              onClick={() => {
+                pick(list[(list.indexOf(c) + 1) % list.length].id);
+                setZoom(false);
+              }}
+            >
+              Next →
+            </button>
           </div>
-        </div>
-      </Card>
-
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-        {certificates.map((c, i) => {
-          const ok = c.status === "completed";
-          return (
-            <Card as="li" tilt key={c.id} accent={ok ? GOLD : "#64748b"} index={Math.min(i, 10)} className={`p-4 ${ok ? "sheen" : "opacity-80"}`}>
-              <div className="flex items-start gap-3">
-                <span
-                  className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl"
-                  style={ok ? { background: "linear-gradient(135deg,#fde68a,#f59e0b)", color: "#451a03", boxShadow: "0 0 24px rgba(245,158,11,.45)" } : { background: "rgba(255,255,255,.06)", color: "#64748b" }}
+          <div className="spread showcase" key={c.id}>
+            <div>
+              {file ? (
+                <button
+                  className="paper"
+                  aria-label="Toggle certificate zoom"
+                  aria-pressed={zoom}
+                  onClick={() => setZoom(!zoom)}
                 >
-                  {ok ? <Trophy size={19} /> : <Lock size={17} />}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold leading-snug text-white">{c.title}</h3>
-                  <p className="mt-0.5 text-xs text-slate-400">{c.issuer} · {c.year}</p>
-                </div>
-              </div>
-              <p className="mt-3 text-xs leading-relaxed text-slate-400">{c.description}</p>
-              {!ok && typeof c.progress === "number" && (
-                <div className="mt-3">
-                  <div className="mb-1 flex justify-between text-[10px] text-slate-500"><span>In progress</span><span className="font-mono">{c.progress}%</span></div>
-                  <ProgressBar value={c.progress} color="#94a3b8" label={`${c.title} progress`} height={4} />
-                </div>
+                  <img src={file} alt={c.title} />
+                </button>
+              ) : (
+                <Award size={130} className="mx-auto opacity-50" />
               )}
-              <div className="mt-3 flex flex-wrap gap-1.5">{c.skills.slice(0, 4).map((s) => <Chip key={s}>{s}</Chip>)}</div>
-              <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
-                <span className="truncate font-mono">{ok ? (c.credentialId ?? "Completed") : (c.expectedCompletion ?? "In progress")}</span>
-                {ok && c.pdf && c.pdf !== "#" && (
-                  <a href={c.pdf} target="_blank" rel="noreferrer" className="flex shrink-0 items-center gap-1 text-amber-300 hover:underline">View <ExternalLink size={11} /></a>
+            </div>
+            <div className="inspect">
+              <div className="kicker">
+                {c.year} · {c.status.replace("-", " ")}
+              </div>
+              <h3>{c.title}</h3>
+              <strong>{c.issuer}</strong>
+              <p className="mt-4">{c.description}</p>
+              <h4>Skills</h4>
+              <div className="actions">
+                {c.skills.map((skill) => (
+                  <button
+                    title={"Filter by " + skill}
+                    key={skill}
+                    onClick={() => search(q === skill ? "" : skill)}
+                    aria-pressed={q === skill}
+                  >
+                    {skill}
+                  </button>
+                ))}
+              </div>
+              <div className="actions">
+                <button
+                  onClick={() => {
+                    pick(list[(list.indexOf(c) + 1) % list.length].id);
+                    setZoom(false);
+                  }}
+                >
+                  Next credential →
+                </button>
+                {file && (
+                  <a href={file} target="_blank" rel="noreferrer">
+                    Open original ↗
+                  </a>
                 )}
               </div>
-            </Card>
-          );
-        })}
-      </ul>
+            </div>
+          </div>
+          {list.map((v) => (
+            <button
+              className="line"
+              key={v.id}
+              aria-pressed={v === c}
+              onClick={(e) => {
+                pick(v.id);
+                setZoom(false);
+                e.currentTarget.closest(".rs-content")?.scrollTo(0, 0);
+              }}
+            >
+              {v.title}
+              <small>{v.year}</small>
+            </button>
+          ))}
+        </>
+      ) : (
+        <p className="empty">No matching credentials.</p>
+      )}
     </div>
   );
 }

@@ -1,16 +1,26 @@
 /**
  * Generative background music, synthesised live with Web Audio (no audio files to license or download).
  *
- * Three styles, switchable from the HUD music button or Settings:
+ * Four styles, switchable from the HUD music button or Settings:
  *  - Lo-fi chill: swung drums, warm electric-piano chords, soft bass and a wandering melody.
  *  - Synthwave:   four-on-the-floor kick, driving saw bass and a bright arpeggio.
  *  - Ambient:     the original slow pads with a sparse music-box melody, no drums.
  * Everything runs through a shared reverb and echo, so it sits quietly under the game and the tour.
  */
 
-export type MusicTrack = "lofi" | "synth" | "calm";
+export type MusicTrack = "nocturne" | "orbit" | "lofi" | "synth" | "calm";
 
 export const MUSIC_TRACKS: { id: MusicTrack; label: string; hint: string }[] = [
+  {
+    id: "orbit",
+    label: "Orbital dawn",
+    hint: "Glass keys, warm sub and drifting pads",
+  },
+  {
+    id: "nocturne",
+    label: "Afterglow",
+    hint: "Slow pulse, cascading bells and low strings",
+  },
   { id: "lofi", label: "Lo-fi chill", hint: "Warm keys and a soft beat" },
   { id: "synth", label: "Synthwave", hint: "Upbeat night-drive arpeggios" },
   { id: "calm", label: "Ambient", hint: "Slow pads, no drums" },
@@ -24,7 +34,7 @@ export interface MusicPref {
 }
 
 const KEY = "farrukh-music";
-const DEFAULT_PREF: MusicPref = { on: true, vol: 0.7, track: "lofi" };
+const DEFAULT_PREF: MusicPref = { on: true, vol: 0.56, track: "orbit" };
 let pref: MusicPref = DEFAULT_PREF;
 let loaded = false;
 const listeners = new Set<() => void>();
@@ -38,8 +48,13 @@ function load() {
       const p = JSON.parse(raw) as Partial<MusicPref>;
       pref = {
         on: p.on !== false,
-        vol: typeof p.vol === "number" ? Math.min(1, Math.max(0, p.vol)) : DEFAULT_PREF.vol,
-        track: MUSIC_TRACKS.some((t) => t.id === p.track) ? (p.track as MusicTrack) : DEFAULT_PREF.track,
+        vol:
+          typeof p.vol === "number"
+            ? Math.min(1, Math.max(0, p.vol))
+            : DEFAULT_PREF.vol,
+        track: MUSIC_TRACKS.some((t) => t.id === p.track)
+          ? (p.track as MusicTrack)
+          : DEFAULT_PREF.track,
       };
     }
   } catch {
@@ -83,10 +98,10 @@ export function setMusicTrack(track: MusicTrack) {
   load();
   commit({ ...pref, track, on: true });
 }
-/** Lo-fi -> Synthwave -> Ambient -> off -> Lo-fi ... (used by the HUD music button). */
+/** Orbital dawn -> Lo-fi -> Synthwave -> Ambient -> off -> Orbital dawn ... (used by the HUD music button). */
 export function cycleMusic() {
   load();
-  if (!pref.on) return commit({ ...pref, on: true, track: "lofi" });
+  if (!pref.on) return commit({ ...pref, on: true, track: "orbit" });
   const i = MUSIC_TRACKS.findIndex((t) => t.id === pref.track);
   if (i >= MUSIC_TRACKS.length - 1) return commit({ ...pref, on: false });
   commit({ ...pref, track: MUSIC_TRACKS[i + 1].id });
@@ -119,7 +134,8 @@ function impulse(c: AudioContext, seconds: number) {
   const buf = c.createBuffer(2, len, c.sampleRate);
   for (let ch = 0; ch < 2; ch++) {
     const d = buf.getChannelData(ch);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    for (let i = 0; i < len; i++)
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
   }
   return buf;
 }
@@ -218,7 +234,15 @@ function kick(t: number, v = 1) {
   o.stop(t + 0.34);
 }
 
-function noiseHit(t: number, dur: number, type: BiquadFilterType, freq: number, q: number, vol: number, rev: number) {
+function noiseHit(
+  t: number,
+  dur: number,
+  type: BiquadFilterType,
+  freq: number,
+  q: number,
+  vol: number,
+  rev: number,
+) {
   if (!ctx || !noiseBuf) return;
   const s = ctx.createBufferSource();
   s.buffer = noiseBuf;
@@ -270,7 +294,11 @@ function keys(midi: number, t: number, dur: number, vol: number) {
   g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   lp.connect(g);
-  const parts: [OscillatorType, number, number][] = [["sine", 1, 1], ["triangle", 1, 0.35], ["sine", 2, 0.16]];
+  const parts: [OscillatorType, number, number][] = [
+    ["sine", 1, 1],
+    ["triangle", 1, 0.35],
+    ["sine", 2, 0.16],
+  ];
   for (const [type, mult, gain] of parts) {
     const o = c.createOscillator();
     o.type = type;
@@ -284,7 +312,14 @@ function keys(midi: number, t: number, dur: number, vol: number) {
   route(g, 0.5, 0.15);
 }
 
-function bass(midi: number, t: number, dur: number, type: OscillatorType, vol: number, cutoff: number) {
+function bass(
+  midi: number,
+  t: number,
+  dur: number,
+  type: OscillatorType,
+  vol: number,
+  cutoff: number,
+) {
   if (!ctx) return;
   const o = ctx.createOscillator();
   o.type = type;
@@ -327,7 +362,14 @@ function arp(midi: number, t: number, dur: number, vol: number) {
   route(g, 0.35, 0.4);
 }
 
-function pad(notes: number[], t: number, len: number, vol: number, cutoff: number, types: [OscillatorType, OscillatorType] = ["triangle", "sine"]) {
+function pad(
+  notes: number[],
+  t: number,
+  len: number,
+  vol: number,
+  cutoff: number,
+  types: [OscillatorType, OscillatorType] = ["triangle", "sine"],
+) {
   if (!ctx) return;
   const c = ctx;
   const end = t + len + 2;
@@ -384,7 +426,7 @@ function pluck(midi: number, t: number, vel = 1) {
   b.stop(t + 3.5);
 }
 
-/* ---- the three styles. Every track is 16 steps per bar; `step` is called once per step. ---- */
+/* ---- the four styles. Every track is 16 steps per bar; `step` is called once per step. ---- */
 
 interface TrackDef {
   bpm: number;
@@ -421,6 +463,42 @@ const CALM = [
 const C_PENT = [72, 74, 76, 79, 81, 84, 86];
 
 const TRACKS: Record<MusicTrack, TrackDef> = {
+  nocturne: {
+    bpm: 66,
+    swing: 0.1,
+    trim: 0.86,
+    step(s, bar, t, sd) {
+      const ch = LOFI[Math.floor(bar / 2) % LOFI.length];
+      if (!s) {
+        pad(ch.keys, t, 17 * sd, 0.015, 920);
+        bass(ch.bass, t, 12 * sd, "sine", 0.11, 340);
+      }
+      if (s === 0 || s === 8) kick(t, 0.32);
+      if ([0, 5, 9, 12, 14].includes(s))
+        keys(ch.keys[(bar + s) % ch.keys.length] + 12, t, sd * 5, 0.024);
+      if (s % 4 === 3) hat(t, 0.12);
+    },
+  },
+  orbit: {
+    bpm: 84,
+    swing: 0.09,
+    trim: 0.85,
+    step(s, bar, t, sd) {
+      const ch = LOFI[bar % LOFI.length];
+      if (!s) {
+        pad(ch.keys, t, 15 * sd, 0.013, 1250);
+        bass(ch.bass, t, 10 * sd, "sine", 0.13, 420);
+      }
+      if (s === 0 || s === 10) kick(t, 0.48);
+      if (s === 4 || s === 12) hat(t, 0.26);
+      if ([0, 3, 7, 10, 14].includes(s)) {
+        const note =
+          ch.keys[([0, 3, 7, 10, 14].indexOf(s) + bar) % ch.keys.length];
+        keys(note + 12, t, sd * 4, 0.025);
+        if (s === 7 || s === 14) pluck(note + 12, t + sd * 0.5, 0.36);
+      }
+    },
+  },
   lofi: {
     bpm: 76,
     swing: 0.28,
@@ -431,13 +509,19 @@ const TRACKS: Record<MusicTrack, TrackDef> = {
         ch.keys.forEach((m, i) => keys(m, t + i * 0.014, sd * 7, 0.034));
         bass(ch.bass, t, sd * 6, "sine", 0.17, 420);
       }
-      if (s === 6) ch.keys.slice(1).forEach((m, i) => keys(m, t + i * 0.012, sd * 3.5, 0.022));
+      if (s === 6)
+        ch.keys
+          .slice(1)
+          .forEach((m, i) => keys(m, t + i * 0.012, sd * 3.5, 0.022));
       if (s === 10) bass(ch.bass + 7, t, sd * 3, "sine", 0.1, 420);
       if (s === 0 || s === 10) kick(t, s === 0 ? 1 : 0.75);
       if (s === 4 || s === 12) snare(t, 0.8);
       if (s % 2 === 0) hat(t, 0.6 + (s % 4 === 0 ? 0.3 : 0), s === 14);
       if (s % 4 === 2 && Math.random() < 0.3) {
-        melody = Math.min(D_MINOR_PENT.length - 1, Math.max(0, melody + Math.round((Math.random() - 0.5) * 4)));
+        melody = Math.min(
+          D_MINOR_PENT.length - 1,
+          Math.max(0, melody + Math.round((Math.random() - 0.5) * 4)),
+        );
         keys(D_MINOR_PENT[melody] + 12, t, sd * 5, 0.022);
       }
     },
@@ -448,8 +532,17 @@ const TRACKS: Record<MusicTrack, TrackDef> = {
     trim: 0.8,
     step(s, bar, t, sd) {
       const ch = SYNTH[bar % SYNTH.length];
-      if (s === 0) pad(ch.pad, t, sd * 16, 0.011, 800, ["sawtooth", "triangle"]);
-      if (s % 2 === 0) bass(ch.bass + (s % 8 === 6 ? 12 : 0), t, sd * 1.7, "sawtooth", 0.07, 540);
+      if (s === 0)
+        pad(ch.pad, t, sd * 16, 0.011, 800, ["sawtooth", "triangle"]);
+      if (s % 2 === 0)
+        bass(
+          ch.bass + (s % 8 === 6 ? 12 : 0),
+          t,
+          sd * 1.7,
+          "sawtooth",
+          0.07,
+          540,
+        );
       const note = ch.tones[ARP_PATTERN[s % 8]] + (s >= 8 ? 12 : 0);
       arp(note, t, sd * 1.8, s % 2 === 0 ? 0.026 : 0.017);
       if (s % 4 === 0) kick(t, 0.85);
@@ -468,7 +561,10 @@ const TRACKS: Record<MusicTrack, TrackDef> = {
         bass(ch.bass, t, 8, "sine", 0.11, 600);
       }
       if (s % 4 === 3 && s > 0 && Math.random() < 0.62) {
-        melody = Math.min(C_PENT.length - 1, Math.max(0, melody + Math.round((Math.random() - 0.5) * 4)));
+        melody = Math.min(
+          C_PENT.length - 1,
+          Math.max(0, melody + Math.round((Math.random() - 0.5) * 4)),
+        );
         pluck(C_PENT[melody], t, 0.7 + Math.random() * 0.5);
       }
     },
@@ -523,7 +619,8 @@ function applyPref() {
 /** Lower the music while a panel or dialog is open so it never competes with reading. */
 export function duckMusic(on: boolean, amount = 0.35) {
   duck = on ? amount : 1;
-  if (ctx && bus && pref.on) bus.gain.setTargetAtTime(level(), ctx.currentTime, 0.35);
+  if (ctx && bus && pref.on)
+    bus.gain.setTargetAtTime(level(), ctx.currentTime, 0.35);
 }
 
 export function disposeMusic() {

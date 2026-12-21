@@ -1,0 +1,110 @@
+/* Keep the content and the native scroll and pointer controls usable on their own. */
+html:has(.folio) {scrollbar-color:#df824d #0b1422}
+html:has(.folio)::-webkit-scrollbar-thumb {background:linear-gradient(#ffbe85,#ff7846);border:2px solid #0b1422;border-radius:20px}
+.folio .nv-skip {position:fixed;left:12px;top:-120px;padding:12px 18px;z-index:110;background:var(--sheet);border-radius:10px}
+.folio .nv-skip:focus {top:12px}
+.nv-dock,.nv-scroll {display:none}
+.nv-social {display:flex;gap:5px}
+.folio .nv-social :is(button,a),.folio .nv-scroll a,.folio .nv-tools header button {
+  display:grid;place-items:center;position:relative;width:38px;height:38px;
+  padding:0;border:1px solid transparent;border-radius:11px;color:var(--muted);
+}
+.folio .nv-social :is(button,a):is(:hover,:focus-visible),
+.folio .nv-scroll a:is(:hover,:focus-visible),.folio .nv-tools header button:hover,
+.folio .fx-nav .folio-icons button:hover {
+  background:var(--aura);color:var(--hot);border-color:var(--line)
+}
+.folio .fx-nav .folio-icons button{border-radius:11px;justify-content:center}
+.folio .nv-social button{color:var(--hot)}
+.nv-social :is(a,button)::after,.nv-scroll a::after{
+  content:attr(aria-label);position:absolute;left:calc(100% + 12px);top:50%;
+  translate:0 -50%;font:550 12px var(--mono);padding:7px 10px;
+  border-radius:9px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);
+  pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .14s;z-index:1;
+}
+.nv-scroll a::after{left:auto;right:calc(100% + 12px)}
+.nv-social :is(a,button):is(:hover,:focus-visible)::after,.nv-scroll a:is(:hover,:focus-visible)::after{opacity:1}
+@media (min-width:1160px) and (min-height:630px) {
+  .nv-dock,.nv-scroll {
+    display:flex;flex-direction:column;align-items:center;
+    position:fixed;top:50%;transform:translateY(-50%);z-index:32;
+    background:var(--glass);border:1px solid var(--line);
+    box-shadow:var(--deck-shadow);border-radius:18px;padding:4px;
+    backdrop-filter:blur(18px);
+  }
+  .nv-dock{left:clamp(5px,calc(2.75vw - 25px),19px)}
+  .nv-scroll{right:clamp(5px,calc(2.75vw - 25px),19px)}
+  .nv-dock .nv-social{flex-direction:column}
+  .nv-dock::before{content:"";height:9px;width:17px;transform:skew(-28deg);margin:11px 0 10px;background:var(--flight-logo)}
+  .nv-scroll>span:first-child{color:var(--hot);font:600 11px var(--mono);padding:10px 0 4px}
+  .nv-scroll a:last-child{color:var(--ice);background:var(--sheet);border-color:var(--line)}
+  .nv-spacer{height:38px}
+  .nv-track{
+    appearance:none;writing-mode:vertical-lr;direction:ltr;
+    height:clamp(120px,22dvh,260px);width:32px;cursor:ns-resize;
+    background:linear-gradient(to bottom,var(--orange) var(--read,0%),var(--line) var(--read,0%)) center/3px 100% no-repeat;
+    margin-block:4px;accent-color:var(--orange)
+  }
+  .nv-track:focus-visible{outline:2px solid var(--hot);border-radius:9px}
+  .nv-track::-webkit-slider-thumb{
+    appearance:none;width:15px;height:11px;border:2px solid var(--sheet);border-radius:4px;
+    background:var(--deck-glow);box-shadow:0 0 10px #ff874873
+  }
+  .nv-track::-moz-range-thumb{width:12px;height:8px;background:var(--deck-glow);border:2px solid var(--sheet);border-radius:4px}
+}
+.folio dialog.nv-tools{width:min(94vw,530px);padding:0 22px 20px;max-height:86dvh;overscroll-behavior:contain}
+.nv-tools header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--sheet);padding:15px 0;border-bottom:1px solid var(--line)}
+.nv-tools strong{font-size:23px;letter-spacing:-.04em}
+.nv-tools small{display:block;color:var(--hot);margin:19px 0 9px;font:550 11px var(--mono);text-transform:uppercase;letter-spacing:.11em}
+.nv-options,.nv-saved{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nv-saved{grid-template-columns:1fr;max-height:158px;overflow:auto}
+.folio .nv-tools section :is(button,a){
+  padding:12px;display:flex;justify-content:flex-start;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:12px;background:var(--glass);
+  text-align:left;font-size:14px;line-height:1.35;
+}
+.nv-tools section :is(b,svg:last-child:not(:first-child)){margin-left:auto;color:var(--ice);font:12px var(--mono)}
+.folio .nv-tools section :is(button,a):hover{color:var(--hot);border-color:var(--hot)}
+.nv-tools button:disabled{opacity:.62;cursor:default}
+.folio .nv-tools .nv-social{padding:4px;gap:8px;justify-content:space-between;background:var(--glass);border:1px solid var(--line);border-radius:14px}
+.nv-tools .nv-social :is(button,a)::after{top:0;left:auto;right:0;translate:0 -100%}
+.nv-tools .nv-social a:first-child::after{left:0;right:auto}
+.folio .nv-tools p{font-size:12px;color:var(--muted);margin-top:14px}
+.nv-ring{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .nv-ring {
+    display:block;position:fixed;top:0;left:0;pointer-events:none;
+    z-index:85;opacity:0;transition:opacity .12s;will-change:transform
+  }
+  .nv-ring::before {
+    content:"";position:absolute;translate:-50% -50%;width:23px;height:23px;
+    border-radius:50%;border:1px solid var(--hot);opacity:.72;
+    transition:width .16s,height .16s,background-color .16s
+  }
+  .nv-ring[data-snap=true]::before{width:38px;height:38px;background:var(--aura);box-shadow:0 0 12px #ff925623}
+  .folio:has(dialog[open]) .nv-ring{visibility:hidden}
+  .folio :is(.nv-social,.nv-scroll,.folio-icons,.folio-actions,.folio-pilot,.rv-actions) :is(a,button){
+    transition:translate .14s ease-out,background-color .16s,color .16s,transform .2s
+  }
+}
+@media(max-width:1320px){.folio .fx-nav kbd{display:none}}
+@media(min-width:951px) and (max-width:1120px){
+  .folio .fx-nav .folio-wrap{width:98%;padding-inline:10px;gap:4px}
+  .folio .fx-nav nav{gap:1px}
+  .folio .fx-nav nav a{font-size:12px;padding:8px 5px}
+  .folio .fx-nav .folio-icons{gap:1px}
+  .folio .fx-nav .folio-icons a{padding-inline:9px}
+  .folio .fx-nav .folio-logo strong{font-size:13px}
+}
+@media(max-width:760px){
+  .folio .fx-nav .folio-icons button{width:40px;height:42px;padding:0}
+  .folio .fx-nav .folio-wrap{padding-inline:10px;gap:2px}
+}
+@media(max-width:420px){
+  .nv-options{grid-template-columns:1fr}
+  .folio dialog.nv-tools{padding-inline:14px}
+  .folio .nv-tools .nv-social{gap:1px}
+}
+@media(max-width:345px){
+  .folio .fx-nav .folio-logo strong{display:none}
+}

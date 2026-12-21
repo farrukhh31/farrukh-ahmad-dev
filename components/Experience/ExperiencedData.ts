@@ -11,6 +11,15 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
+    id: "aerox",
+    year: "2026",
+    role: "Game Development Intern",
+    company: "AeroX ERP",
+    description: "Game development and digital twin work in Unity and Unreal Engine.",
+    technologies: ["Unity", "C#", "Unreal Engine", "C++"],
+    type: "work",
+  },
+  {
     id: "zenvyrolabs",
     year: "2026",
     role: "Full Stack Web Development Intern",
@@ -25,7 +34,7 @@ export const experience: ExperienceItem[] = [
     id: "devops-internship",
     year: "2025",
     role: "DevOps Intern",
-    company: "Internship",
+    company: "SPS",
     description:
       "Learned Docker, Jenkins, Linux, CI/CD pipelines and deployment automation while working on practical DevOps projects.",
     technologies: ["Docker", "Jenkins", "Linux", "CI/CD", "Kubernetes"],
@@ -36,7 +45,7 @@ export const experience: ExperienceItem[] = [
     id: "sps-frontend",
     year: "2025",
     role: "Frontend Developer",
-    company: " Internship",
+    company: "DevHub Corp",
     description:
       "Built responsive interfaces using HTML, CSS and JavaScript while learning UI development and best practices.",
     technologies: ["HTML", "CSS", "JavaScript"],

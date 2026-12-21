@@ -1,12 +1,24 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { Download, ShieldCheck, SquarePen, Volume2, VolumeX } from "lucide-react";
+import {
+  Download,
+  ShieldCheck,
+  SquarePen,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
 import { isZoneId, travelToZone } from "@/lib/game/travel";
 import { useGame } from "@/lib/game/store";
-import { ZONE_BY_ID, type ZoneId } from "@/lib/game/zones";
-import { AssistantOrb, ChatThread, Composer, IconBtn, LangSwitch } from "@/components/chat/ChatUI";
+import { type ZoneId } from "@/lib/game/zones";
+import {
+  AssistantOrb,
+  ChatThread,
+  Composer,
+  IconBtn,
+  LangSwitch,
+} from "@/components/chat/ChatUI";
 import { useChatController } from "@/components/chat/useChatController";
 
 /**
@@ -36,7 +48,12 @@ export default function OraclePanel() {
   };
 
   return (
-    <div className="chat-root chat-panel" data-variant="panel" dir={c.lang === "ur" ? "rtl" : "ltr"} style={{ ["--chat-accent" as string]: ZONE_BY_ID.oracle.color }}>
+    <div
+      className="chat-root chat-panel"
+      data-variant="panel"
+      dir={c.lang === "ur" ? "rtl" : "ltr"}
+      style={{ ["--chat-accent" as string]: "#ff9968" }}
+    >
       <div className="chat-bar" dir="ltr">
         <span className="chat-panel__orb" aria-hidden>
           <AssistantOrb size={30} state={c.orb} />
@@ -48,8 +65,16 @@ export default function OraclePanel() {
         </p>
         <div className="chat-bar__actions">
           {c.speaker.supported && (
-            <IconBtn label={autoRead ? t.readAloudOff : t.readAloud} onClick={toggleRead} pressed={autoRead}>
-              {autoRead ? <Volume2 size={15} aria-hidden /> : <VolumeX size={15} aria-hidden />}
+            <IconBtn
+              label={autoRead ? t.readAloudOff : t.readAloud}
+              onClick={toggleRead}
+              pressed={autoRead}
+            >
+              {autoRead ? (
+                <Volume2 size={15} aria-hidden />
+              ) : (
+                <VolumeX size={15} aria-hidden />
+              )}
             </IconBtn>
           )}
           {c.msgs.length > 0 && (
@@ -65,7 +90,25 @@ export default function OraclePanel() {
         </div>
       </div>
 
-      <ChatThread c={c} contextKey={null} sourceMode="travel" onSource={goto} canNavigate={canNavigate} />
+      {c.msgs.length > 0 && (
+        <div className="rs-strip">
+          {(c.lang === "ur"
+            ? ["سی جی پی اے", "پروجیکٹس", "مہارت", "تجربہ"]
+            : ["CGPA", "Internships", "Audio Spectrum Analyzer", "Technical skills"]
+          ).map((q) => (
+            <button disabled={c.busy} key={q} onClick={() => c.submit(q)}>
+              {q}
+            </button>
+          ))}
+        </div>
+      )}
+      <ChatThread
+        c={c}
+        contextKey={null}
+        sourceMode="travel"
+        onSource={goto}
+        canNavigate={canNavigate}
+      />
       <Composer c={c} inputRef={inputRef} />
     </div>
   );

@@ -10,7 +10,7 @@ import { Gamepad2 } from "lucide-react";
  */
 export default function PlayPill() {
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.1rem,env(safe-area-inset-bottom))] z-40 flex justify-center lg:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-40 flex justify-center lg:hidden">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
